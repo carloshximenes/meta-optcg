@@ -82,6 +82,7 @@ export function allDecks(tournaments) {
 export function since(iso, now = Date.now()) {
   if (!iso) return null;
   const min = Math.max(0, Math.round((now - new Date(iso).getTime()) / 60000));
+  if (min < 1) return 'agora';
   if (min < 60) return `há ${min} min`;
   const h = Math.round(min / 60);
   if (h < 48) return `há ${h} h`;

@@ -96,7 +96,7 @@ function Header({ edition, editions, page }) {
             <select
               value={edition ?? ''}
               onChange={onEdition}
-              className="h-10 appearance-none rounded-xl border border-line bg-sheet py-0 pl-3 pr-8 text-sm font-semibold text-ink"
+              className="h-11 appearance-none rounded-xl border border-line bg-sheet py-0 pl-3 pr-8 text-sm font-semibold text-ink"
             >
               {editions.map((e, i) => (
                 <option key={e} value={e}>

@@ -87,9 +87,9 @@ export function Icon({ name, className = 'h-5 w-5', filled = false }) {
   );
 }
 
-export function Section({ title, aside, action, children, className = '' }) {
+export function Section({ id, title, aside, action, children, className = '' }) {
   return (
-    <section className={`mt-9 ${className}`}>
+    <section id={id} className={`mt-9 scroll-mt-20 ${className}`}>
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <h2 className="shrink-0 font-display text-xl text-ink">{title}</h2>
         {aside && <span className="text-xs text-ink-3">{aside}</span>}
@@ -194,7 +194,7 @@ export function DateBadge({ iso }) {
   const { day, month } = dateParts(iso);
   return (
     <div className="flex h-12 w-11 shrink-0 flex-col items-center justify-center rounded-xl border border-line bg-sheet">
-      <span className="text-[0.75rem] font-bold uppercase leading-none text-accent">{month}</span>
+      <span className="text-[0.75rem] font-bold uppercase leading-none text-ink-3">{month}</span>
       <span className="font-display text-xl tabular-nums">{day}</span>
     </div>
   );
@@ -225,7 +225,7 @@ export function DeckGrid({ deck, leader, cards }) {
       {groups.flatMap((g) => [
         <div key={`h-${g.key}`} className="col-span-full mt-1.5 flex items-center gap-2 first:mt-0">
           <span className="text-xs font-bold uppercase tracking-[0.08em] text-ink-2">{GROUP_PT[g.key]}</span>
-          {g.key !== 'Leader' && <span className="rounded-md bg-accent/15 px-1.5 text-xs font-bold tabular-nums text-accent">{g.count}</span>}
+          {g.key !== 'Leader' && <span className="rounded-md bg-white/[0.08] px-1.5 text-xs font-bold tabular-nums text-ink">{g.count}</span>}
           <span className="h-px flex-1 bg-line" />
         </div>,
         ...g.cards.map((c) => <CardTile key={c.code} code={c.code} qty={c.qty} cards={cards} highlight={c.code === leader} />),
@@ -233,6 +233,9 @@ export function DeckGrid({ deck, leader, cards }) {
     </div>
   );
 }
+
+/** Pontos de quebra naturais em nomes de carta (depois de "." e "&", antes de "("). */
+const breakable = (name) => String(name).replace(/([.&])/g, '$1\u200b').replace(/\(/g, '\u200b(');
 
 export function CardTile({ code, qty, cards, highlight = false, caption }) {
   const [erro, setErro] = useState(false);
@@ -244,12 +247,18 @@ export function CardTile({ code, qty, cards, highlight = false, caption }) {
         className={`relative aspect-[600/838] overflow-hidden rounded-lg border border-line ${ok ? 'bg-paper' : 'bg-sheet-2'} ${highlight ? 'outline-[3px] outline-offset-1 outline-mark' : ''}`}
       >
         {!ok && !erro && (
-          <span className="absolute inset-x-1 top-1/2 -translate-y-1/2 rounded-xl bg-paper/80 px-1 py-0.5 text-center text-xs font-semibold leading-tight break-words text-ink-2">{name}</span>
+          <span className="absolute inset-x-1 top-1/2 -translate-y-1/2 px-0.5 text-center text-xs font-semibold leading-tight text-ink-2 [overflow-wrap:anywhere]">
+            {breakable(name)}
+            <span className="mt-0.5 block font-normal text-ink-3">{code}</span>
+          </span>
         )}
         {!erro ? (
           <img src={cardImage(code, cards)} alt={name} loading="lazy" onLoad={() => setOk(true)} onError={() => setErro(true)} className={`relative h-full w-full object-cover ${ok ? '' : 'opacity-0'}`} />
         ) : (
-          <div className="flex h-full items-center justify-center bg-sheet p-1 text-center text-xs leading-tight text-ink-2">{name}</div>
+          <div className="flex h-full flex-col items-center justify-center bg-sheet p-1 text-center text-xs leading-tight text-ink-2 [overflow-wrap:anywhere]">
+            {breakable(name)}
+            <span className="mt-0.5 text-ink-3">{code}</span>
+          </div>
         )}
         {qty != null && (
           <span className="absolute bottom-0 right-0 flex h-6 min-w-6 items-center justify-center rounded-tl-lg bg-paper/90 px-1.5 font-display text-sm tabular-nums text-ink">
@@ -373,7 +382,7 @@ export function HowToRead({ cuts, small = 10, className = '' }) {
         <dt className="font-bold">Conversão</dt>
         <dd className="text-ink-2">
           No top ÷ jogado, só nos torneios em que pelo menos 90% dos jogadores têm líder registrado. Com menos de {small} participações nessa base, aparece como
-          "(base N)" em vermelho e vai para o fim quando a lista é ordenada por conversão.
+          "amostra pequena" e vai para o fim quando a lista é ordenada por conversão.
         </dd>
         <dt className="font-bold">% do top</dt>
         <dd className="text-ink-2">Fatia das vagas de top cut da edição que o líder ocupou.</dd>

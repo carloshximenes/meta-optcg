@@ -22,6 +22,6 @@ STORY: The player opens the site and sees the ranking of leaders topping the edi
 
 FIRST VIEWPORT: Translucent navy header (wordmark, edition select). "Meta agora OP18" heading, data line with tournaments, top cut spots and last check. Segmented "Todos os torneios / Só oficiais". Ranking panel with rows ~80px: rank, thumb, name + colour dots, split-colour bar, code/T8/conversion line, share % right. Six or more rows at 390x844. Bottom tab bar Meta / Torneios / Líderes with active pill.
 
-FORM: seed: none (pinned) — user: "Use esses 2 sites como referencias de design system: https://chinoizecupstats.com/ https://oplaytcg.com/en"
+FORM: seed: none (pinned) — world pinned by the user: "Use esses 2 sites como referencias de design system: https://chinoizecupstats.com/ https://oplaytcg.com/en". First surface pinned by confirmed answers: "Celular primeiro", PRODUCT.md top priority "Ver o que está topando", and "Tudo" (address every critique finding, including F2's "Meta agora" first screen).
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

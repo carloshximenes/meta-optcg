@@ -35,7 +35,7 @@ const winnerOf = (t) => t.results.find((r) => r.placement === 1) ?? t.results[0]
 function EventTag({ type }) {
   if (!type || !EVENT_PT[type]) return null;
   const tone =
-    type === 'Large Official Event' ? 'border-line bg-accent text-paper' : type === 'Small Official Event' ? 'border-line text-ink' : 'border-line text-ink-2';
+    type === 'Large Official Event' ? 'bg-white/[0.14] text-ink' : type === 'Small Official Event' ? 'bg-white/[0.08] text-ink-2' : 'border border-line text-ink-3';
   return <span className={`rounded-md px-1.5 py-0.5 text-xs font-semibold ${tone}`}>{EVENT_PT[type]}</span>;
 }
 
@@ -46,7 +46,7 @@ function Conversion({ l }) {
   return (
     <span title={`${l.participationsBase} participações em torneios com dados completos`}>
       conv. <b className="text-ink">{pct(l.conversion, 1)}</b>
-      {small && <span className="ml-1 text-accent">(base {l.participationsBase})</span>}
+      {small && <span className="ml-1 text-ink-3">· amostra pequena</span>}
     </span>
   );
 }
@@ -58,7 +58,7 @@ function LeaderRow({ l, rank, cards, edition, value, valueLabel, meter, meterMax
   const colors = leaderColors(l.leader, cards);
   return (
     <Link to={`/${edition}/lider/${l.leader}`} className="group flex items-center gap-2.5 px-2.5 py-2.5 hover:bg-sheet-2">
-      <span className={`w-5 shrink-0 text-center font-display text-2xl tabular-nums ${rank === 1 ? 'text-accent' : 'text-ink'}`}>{rank}</span>
+      <span className={`w-5 shrink-0 text-center font-display text-2xl tabular-nums ${rank === 1 ? 'text-mark' : 'text-ink'}`}>{rank}</span>
       <LeaderThumb code={l.leader} cards={cards} size="h-11 w-11" />
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1.5">
@@ -158,7 +158,7 @@ export function Dashboard({ edition, cards, data }) {
               cards={cards}
               edition={edition}
               value={pct(topTotal ? l.topCut / topTotal : 0)}
-              valueLabel={`${l.topCut}× no top`}
+              valueLabel="das vagas"
               meter={l.topCut}
               meterMax={top[0]?.topCut}
             />
@@ -176,7 +176,7 @@ export function Dashboard({ edition, cards, data }) {
                   cards={cards}
                   edition={edition}
                   value={pct(topTotal ? l.topCut / topTotal : 0)}
-                  valueLabel={`${l.topCut}× no top`}
+                  valueLabel="das vagas"
                   meter={l.topCut}
                   meterMax={top[0]?.topCut}
                 />
@@ -191,7 +191,7 @@ export function Dashboard({ edition, cards, data }) {
 
         {report.length > 0 && (
           <Section title="Leitura do meta">
-            <div className="max-w-prose space-y-3 text-[0.95rem] leading-relaxed text-ink-2">
+            <div className="max-w-prose space-y-3 text-[0.95rem] leading-relaxed text-pretty text-ink-2">
               {report.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
@@ -253,12 +253,13 @@ function TournamentRow({ t, edition, cards }) {
         <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-2">
           <EventTag type={t.eventType} />
           <span>{t.players ? `${nf.format(t.players)} jogadores` : 'jogadores n/d'}</span>
-          <span>· Top {t.results.length}</span>
+          <span aria-hidden>·</span>
+          <span>Top {t.results.length}</span>
         </div>
         {w && (
           <div className="mt-2 flex min-w-0 items-center gap-2 text-sm">
             <LeaderThumb code={w.leader} cards={cards} size="h-7 w-7" />
-            <Icon name="torneios" className="h-4 w-4 shrink-0 text-accent" />
+            <Icon name="torneios" className="h-4 w-4 shrink-0 text-mark" />
             <span className="truncate">
               <b>{w.player}</b> <span className="text-ink-2">· {leaderName(w.leader, cards)}</span>
             </span>
@@ -288,7 +289,7 @@ function Chips({ options, value, onChange, label }) {
               type="button"
               aria-pressed={on}
               onClick={() => onChange(o.key)}
-              className={`h-10 whitespace-nowrap rounded-xl border border-line px-3 text-sm font-bold ${on ? 'bg-accent text-paper' : 'bg-sheet text-ink hover:bg-sheet-2'}`}
+              className={`min-h-11 whitespace-nowrap rounded-xl border border-line px-3 text-sm font-bold ${on ? 'bg-accent text-paper' : 'bg-sheet text-ink hover:bg-sheet-2'}`}
             >
               {o.label}
             </button>
@@ -303,7 +304,7 @@ function PageTitle({ children, sub }) {
   return (
     <div>
       <h1 className="font-display text-[2.2rem]">{children}</h1>
-      {sub && <p className="mt-1 text-sm text-ink-2">{sub}</p>}
+      {sub && <p className="mt-1 text-sm text-pretty text-ink-2">{sub}</p>}
     </div>
   );
 }
@@ -366,6 +367,9 @@ function ResultRow({ r, cards, edition, open, onToggle, tournament }) {
           {tournament ? (
             <Link to={`/${edition}/torneio/${tournament.id}`} className="block truncate text-xs text-ink-2 hover:underline">
               {dateBR(tournament.date)} · {tournament.name}
+              <span className="block truncate text-ink-3">
+                {[EVENT_PT[tournament.eventType], tournament.players && `${nf.format(tournament.players)} jog.`].filter(Boolean).join(' · ')}
+              </span>
             </Link>
           ) : (
             <div className="text-xs text-ink-2">
@@ -443,8 +447,8 @@ export function Tournament({ edition, cards, data, id }) {
       <h1 className="mt-1 font-display text-[1.9rem] leading-[1.05]">{t.name}</h1>
       <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink-2">
         <span>{dateBR(t.date)}</span>
-        {t.players && <span>· {nf.format(t.players)} jogadores</span>}
-        {t.rounds && <span>· {t.rounds} rodadas</span>}
+        {t.players && <><span aria-hidden>·</span><span>{nf.format(t.players)} jogadores</span></>}
+        {t.rounds && <><span aria-hidden>·</span><span>{t.rounds} rodadas</span></>}
         <EventTag type={t.eventType} />
         {t.source && (
           <a href={t.source} target="_blank" rel="noreferrer" className="inline-flex items-center gap-0.5 font-semibold text-accent hover:underline">
@@ -458,7 +462,7 @@ export function Tournament({ edition, cards, data, id }) {
         className="mt-5"
         aside={
           withDeck.length > 0 && (
-            <button type="button" onClick={() => setOpen(allOpen ? new Set() : new Set(withDeck))} className="min-h-9 font-bold text-accent hover:underline">
+            <button type="button" onClick={() => setOpen(allOpen ? new Set() : new Set(withDeck))} className="min-h-11 font-bold text-accent hover:underline">
               {allOpen ? 'Fechar todas' : 'Abrir todas as listas'}
             </button>
           )
@@ -618,7 +622,8 @@ export function Leaders({ edition, cards, data }) {
                     {c.key === 'conversion' && l.conversion != null ? (
                       <span title={`${l.participationsBase} participações na base`}>
                         {pct(l.conversion, 1)}
-                        <span className={`ml-1 text-xs ${l.participationsBase < SMALL_SAMPLE ? 'text-accent' : 'text-ink-3'}`}>/{l.participationsBase}</span>
+                        <span className="ml-1 text-xs text-ink-3">/{l.participationsBase}</span>
+                        {l.participationsBase < SMALL_SAMPLE && <span className="block text-xs font-normal text-ink-3">amostra pequena</span>}
                       </span>
                     ) : (
                       fmt(l, c.key)
@@ -699,19 +704,28 @@ export function Leader({ edition, cards, data, code }) {
             type="button"
             aria-pressed={isFav}
             onClick={() => toggleFav(code)}
-            className={`mt-2 inline-flex h-10 items-center gap-1.5 rounded-xl border border-line px-3 text-sm font-bold ${isFav ? 'bg-accent text-paper' : 'bg-sheet hover:bg-sheet-2'}`}
+            className={`mt-2 inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-line px-3 text-sm font-bold ${isFav ? 'bg-accent text-paper' : 'bg-sheet hover:bg-sheet-2'}`}
           >
             <Icon name="star" filled={isFav} className={`h-4 w-4 ${isFav ? 'text-mark' : ''}`} />
             {isFav ? 'Nos favoritos' : 'Favoritar'}
           </button>
+          {consensus?.decks > 0 && (
+            <button
+              type="button"
+              onClick={() => document.getElementById('consenso')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+              className="ml-2 mt-2 inline-flex min-h-11 items-center rounded-xl border border-line bg-sheet px-3 text-sm font-bold hover:bg-sheet-2"
+            >
+              Lista consenso
+            </button>
+          )}
           <div className="mt-3 grid grid-cols-3 gap-x-3 gap-y-2 sm:grid-cols-5">
-            <Figure value={l.topCut} label="no top" strong />
+            <Figure value={l.topCut} label="no top" />
             <Figure value={l.top8 ?? '—'} label="top 8" />
             <Figure value={l.wins} label="títulos" />
-            <Figure value={played(l)} label="jogado" />
+            <Figure value={played(l)} label="participações" />
             <Figure
               value={pct(l.conversion, 1)}
-              label={l.conversion == null ? 'conversão (sem base)' : l.participationsBase < SMALL_SAMPLE ? `conv. · amostra pequena (${l.participationsBase})` : `conversão · base ${l.participationsBase}`}
+              label={l.conversion == null ? 'conversão (sem base)' : l.participationsBase < SMALL_SAMPLE ? `conversão (amostra pequena: ${l.participationsBase})` : `conversão (${l.participationsBase})`}
             />
           </div>
         </div>
@@ -726,7 +740,7 @@ export function Leader({ edition, cards, data, code }) {
               <button
                 type="button"
                 onClick={() => setOpenRaw(allOpen ? '' : listKeys.join('|'))}
-                className="ml-2 min-h-9 font-bold text-accent hover:underline"
+                className="ml-2 min-h-11 font-bold text-accent hover:underline"
               >
                 {allOpen ? 'Fechar todas' : 'Abrir todas'}
               </button>
@@ -746,10 +760,10 @@ export function Leader({ edition, cards, data, code }) {
         )}
       </Section>
 
-      <Section title="Lista consenso" aside={consensus?.decks ? `${consensus.decks} listas do top` : null}>
+      <Section id="consenso" title="Lista consenso" aside={consensus?.decks ? `${consensus.decks} listas do top` : null}>
         {consensus?.decks ? (
           <>
-            <p className="mb-4 max-w-prose text-sm text-ink-2">
+            <p className="mb-4 max-w-prose text-sm text-pretty text-ink-2">
               O número no canto é a média de cópias; embaixo, em quantas listas do top a carta aparece. Comece pelo núcleo e ajuste com as opções.
             </p>
             <ConsensusGroup title="Núcleo" hint="90% ou mais das listas" cards={core} cardsMap={cards} />
