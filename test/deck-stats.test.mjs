@@ -41,3 +41,16 @@ test('deckStats de deck vazio não quebra', () => {
   assert.equal(s.avgCost, null);
   assert.deepEqual(s.curve, Array(11).fill(0));
 });
+
+test('deckGroups separa em Líder, Personagens, Eventos e Stages, por custo', async () => {
+  const { deckGroups } = await import('../site/src/deck-stats.js');
+  const g = deckGroups(deck, 'L', cards);
+  assert.deepEqual(g.map((x) => [x.key, x.count]), [
+    ['Leader', 1],
+    ['Character', 10],
+    ['Event', 3],
+    ['Stage', 1],
+    ['Other', 2],
+  ]);
+  assert.deepEqual(g[1].cards.map((c) => c.code), ['A', 'B', 'C']); // custo 1, 5, 10
+});
