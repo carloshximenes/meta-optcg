@@ -5,6 +5,11 @@ on:
     # De hora em hora, das 8h às 23h de Brasília (UTC−3 → 11h–02h UTC).
     - cron: '0 0-2,11-23 * * *'
   workflow_dispatch:
+    inputs:
+      format:
+        description: 'Edição (igual ao ?format= da URL do site, ex.: OP18). Várias separadas por vírgula.'
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -49,6 +54,9 @@ jobs:
       - name: Sincronizar
         id: sync
         run: npm run sync
+        env:
+          # Execução manual: campo "Edição". Agendada: variável do repositório EDICAO.
+          FORMAT: ${{ inputs.format || vars.EDICAO }}
 
       - name: Publicar imagens dos torneios novos
         if: steps.sync.outputs.image_count > 0
@@ -67,5 +75,5 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "dados: ${{ steps.sync.outputs.total_new }} torneio(s) novo(s)"
+          git commit -m "dados ${{ steps.sync.outputs.formats }}: ${{ steps.sync.outputs.total_new }} torneio(s) novo(s)"
           git push
