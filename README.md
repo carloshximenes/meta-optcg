@@ -5,19 +5,19 @@ Acompanha o meta de One Piece TCG a partir dos torneios publicados no [Egman Dec
 De hora em hora (8h às 23h, horário de Brasília), o GitHub Actions:
 
 1. busca a lista de torneios e de cartas do site;
-2. guarda cada torneio novo em `data/tournaments/<id>.json` (o histórico completo);
-3. reconstrói a base `data/meta.sqlite` e as estatísticas `data/stats/<formato>.json`;
-4. gera as imagens dos torneios novos do formato acompanhado (resumo + decklists do Top 8), disponíveis para download na execução por 7 dias;
+2. guarda **só os torneios da edição informada** (obrigatória, sem padrão), cada edição na sua pasta: `data/<EDIÇÃO>/tournaments/<id>.json`;
+3. reconstrói a base `data/<EDIÇÃO>/meta.sqlite` e as estatísticas `data/<EDIÇÃO>/stats.json`;
+4. gera as imagens dos torneios novos (resumo + decklists do Top 8, em JPEG), disponíveis para download na execução por 7 dias;
 5. faz commit dos dados, só quando há novidade.
 
 ## Onde estão os dados
 
 | Arquivo | O que tem |
 |---|---|
-| `data/tournaments/*.json` | Um arquivo por torneio, exatamente como veio do site |
-| `data/cards.json` | Código, nome, categoria, cor e imagem de cada carta |
-| `data/stats/OP18.json` | Por líder: participações, Top 32/16/8/4, títulos, conversão e lista consenso |
-| `data/meta.sqlite` | Tudo acima em tabelas (abra com [DB Browser for SQLite](https://sqlitebrowser.org) ou similar) |
+| `data/OP18/tournaments/*.json` | Um arquivo por torneio da edição, exatamente como veio do site |
+| `data/OP18/stats.json` | Por líder: participações, Top 32/16/8/4, títulos, conversão e lista consenso |
+| `data/OP18/meta.sqlite` | Tudo acima em tabelas (abra com [DB Browser for SQLite](https://sqlitebrowser.org) ou similar) |
+| `data/cards.json` | Código, nome, categoria, cor e imagem de cada carta (compartilhado entre edições) |
 
 ### Como ler as estatísticas
 
@@ -47,17 +47,25 @@ WHERE r.leader = 'OP09-042' AND t.format = 'OP18' ORDER BY t.date DESC, r.placem
 
 | Campo | Padrão | Para que serve |
 |---|---|---|
-| `format` | `OP18` | Formato acompanhado (troque quando sair o próximo) |
 | `minCoverage` | `0.9` | Cobertura mínima de líderes registrados para entrar na conversão |
 | `imageMaxAgeDays` | `3` | Só gera imagens de torneios com até N dias |
+
+## Edição (obrigatória)
+
+Não existe edição padrão: ela sempre tem de ser informada, senão a execução falha sem alterar nada.
+
+- **Execuções automáticas (de hora em hora):** crie a variável **`EDICAO`** em **Settings → Secrets and variables → Actions → aba Variables → New repository variable** (ex.: `OP18`; várias separadas por vírgula, ex.: `OP18,OP19`). Para trocar de edição, edite a variável.
+- **Execução manual:** **Actions → Sincronizar torneios → Run workflow** pede o campo **Edição** (obrigatório). Vale só para aquela execução.
+
+O nome tem de ser igual ao `?format=` da URL do site (`OP18`, `EB05`, `OP17.5`...). Se não existir nenhum torneio com esse nome, o resumo da execução avisa. Cada edição ganha sua pasta em `data/`.
 
 ## Rodar localmente
 
 ```bash
 npm ci
 npm test
-MOCK_DIR=test/fixtures SKIP_IMAGES=1 npm run sync   # sem internet, com dados de teste
-npm run sync                                         # contra o site de verdade
+FORMAT=OP18 MOCK_DIR=test/fixtures SKIP_IMAGES=1 npm run sync   # sem internet, com dados de teste
+FORMAT=OP18 npm run sync                             # contra o site de verdade
 ```
 
 Precisa de Node.js 22.5 ou mais novo (usa o `node:sqlite` embutido).
