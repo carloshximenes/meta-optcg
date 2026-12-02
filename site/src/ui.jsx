@@ -1,0 +1,156 @@
+// Componentes visuais reaproveitados pelas páginas.
+import { useState } from 'react';
+import { cardImage, colorFill, leaderColors, leaderName, deckSorted, dateParts } from './data.js';
+
+export const Link = ({ to, className = '', children, ...rest }) => (
+  <a href={`#${to}`} className={className} {...rest}>
+    {children}
+  </a>
+);
+
+export function Section({ title, action, children, className = '' }) {
+  return (
+    <section className={`mt-10 ${className}`}>
+      <div className="mb-4 flex items-end justify-between gap-4">
+        <h2 className="text-xl font-semibold tracking-tight text-white">{title}</h2>
+        {action}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+export const Panel = ({ className = '', children }) => (
+  <div className={`rounded-2xl border border-white/10 bg-zinc-900/70 ${className}`}>{children}</div>
+);
+
+export function SectionLink({ to, children }) {
+  return (
+    <Link to={to} className="text-sm font-medium text-blue-400 hover:text-blue-300">
+      {children} →
+    </Link>
+  );
+}
+
+export function ColorDots({ code, cards }) {
+  const cs = leaderColors(code, cards);
+  return (
+    <span className="inline-flex shrink-0 gap-0.5" aria-hidden>
+      {(cs.length ? cs : ['#52525b']).map((c, i) => (
+        <span key={i} className="h-2.5 w-2.5 rounded-full" style={{ background: c }} />
+      ))}
+    </span>
+  );
+}
+
+/** Miniatura do líder: recorte da arte da carta. */
+export function LeaderThumb({ code, cards, size = 'h-10 w-10' }) {
+  const [erro, setErro] = useState(false);
+  if (!code || erro) {
+    return <div className={`${size} shrink-0 rounded-lg bg-zinc-800`} style={{ background: code ? colorFill(code, cards) : undefined }} />;
+  }
+  return (
+    <img
+      src={cardImage(code, cards)}
+      alt=""
+      loading="lazy"
+      onError={() => setErro(true)}
+      className={`${size} shrink-0 rounded-lg object-cover object-[50%_22%] ring-1 ring-white/10`}
+    />
+  );
+}
+
+export function LeaderLabel({ code, cards, edition, small = false }) {
+  const content = (
+    <span className="inline-flex min-w-0 items-center gap-2">
+      <ColorDots code={code} cards={cards} />
+      <span className={`truncate ${small ? 'text-sm' : ''}`}>{leaderName(code, cards)}</span>
+      {code && <span className="shrink-0 text-xs text-zinc-500">{code}</span>}
+    </span>
+  );
+  return code ? (
+    <Link to={`/${edition}/lider/${code}`} className="min-w-0 hover:text-blue-300">
+      {content}
+    </Link>
+  ) : (
+    content
+  );
+}
+
+export function StatCard({ label, value, hint, icon }) {
+  return (
+    <div className="rounded-xl border border-white/10 bg-zinc-950/60 p-4 backdrop-blur">
+      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">
+        {icon && <span className="text-blue-400">{icon}</span>}
+        {label}
+      </div>
+      <div className="mt-1 text-3xl font-bold tabular-nums text-white">{value}</div>
+      {hint && <div className="mt-0.5 text-xs text-zinc-500">{hint}</div>}
+    </div>
+  );
+}
+
+export function Bar({ value, max = 1, fill = '#3e63dd', className = 'h-2' }) {
+  const w = max > 0 ? Math.max(2, (value / max) * 100) : 0;
+  return (
+    <div className={`w-full overflow-hidden rounded-full bg-white/5 ${className}`}>
+      <div className="h-full rounded-full" style={{ width: `${w}%`, background: fill }} />
+    </div>
+  );
+}
+
+export function DateBadge({ iso }) {
+  const { day, month } = dateParts(iso);
+  return (
+    <div className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-xl border border-white/10 bg-zinc-950/60">
+      <span className="text-[10px] font-semibold uppercase text-blue-400">{month}</span>
+      <span className="text-lg font-bold leading-none text-white">{day}</span>
+    </div>
+  );
+}
+
+export function Placement({ n }) {
+  const medal = { 1: 'text-amber-300', 2: 'text-zinc-300', 3: 'text-orange-400' }[n] ?? 'text-zinc-500';
+  return <span className={`w-8 shrink-0 text-center text-lg font-bold tabular-nums ${medal}`}>{n}</span>;
+}
+
+/** Grade de cartas de uma decklist, com a quantidade de cada uma. */
+export function DeckGrid({ deck, leader, cards }) {
+  return (
+    <div className="grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-8">
+      {deckSorted(deck, leader).map((c) => (
+        <CardTile key={c.code} code={c.code} qty={c.qty} cards={cards} highlight={c.code === leader} />
+      ))}
+    </div>
+  );
+}
+
+export function CardTile({ code, qty, cards, highlight = false, caption }) {
+  const [erro, setErro] = useState(false);
+  return (
+    <figure className="min-w-0">
+      <div
+        className={`relative aspect-[600/838] overflow-hidden rounded-lg bg-zinc-800 ${highlight ? 'ring-2 ring-amber-300' : 'ring-1 ring-white/10'}`}
+        title={cards?.[code]?.name ?? code}
+      >
+        {!erro ? (
+          <img src={cardImage(code, cards)} alt={cards?.[code]?.name ?? code} loading="lazy" onError={() => setErro(true)} className="h-full w-full object-cover" />
+        ) : (
+          <div className="flex h-full items-center justify-center p-1 text-center text-[10px] text-zinc-400">
+            {cards?.[code]?.name ?? code}
+          </div>
+        )}
+        {qty != null && (
+          <span className="absolute bottom-1 right-1 flex h-6 min-w-6 items-center justify-center rounded-full border border-amber-300/80 bg-black/85 px-1.5 text-xs font-bold text-white">
+            {qty}
+          </span>
+        )}
+      </div>
+      {caption && <figcaption className="mt-1 truncate text-center text-[11px] text-zinc-400">{caption}</figcaption>}
+    </figure>
+  );
+}
+
+export function EmptyState({ children }) {
+  return <Panel className="p-8 text-center text-zinc-400">{children}</Panel>;
+}
