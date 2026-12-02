@@ -54,6 +54,21 @@ test('Ranked informa quando não há levantamentos', () => {
   assert.match(render(pages.Ranked, { snapshots: [], cards: {} }), /nenhum levantamento/i);
 });
 
+test('ranking Ranked mostra as cores de cada líder junto ao nome', () => {
+  const snapshot = JSON.parse(readFileSync('data/ranked/OP18/2026-11-26.json', 'utf8'));
+  const html = render(pages.Ranked, { snapshots: [snapshot], cards: {
+    'OP17-039': { name: 'Rocks.D.Xebec', colors: ['Blue'] },
+    'OP18-060': { name: 'Saint Gunko', colors: ['Purple', 'Black'] },
+  } });
+  const table = html.match(/<table[^>]*><caption[^>]*>Ranking de líderes do simulador[\s\S]*?<\/table>/)?.[0];
+  assert.ok(table);
+  const singleColor = table.match(/<tr>(?:(?!<\/tr>)[\s\S])*?Rocks\.D\.Xebec[\s\S]*?<\/tr>/)?.[0];
+  const twoColors = table.match(/<tr>(?:(?!<\/tr>)[\s\S])*?Saint Gunko[\s\S]*?<\/tr>/)?.[0];
+  assert.match(singleColor, /background:#5aa6f2/);
+  assert.match(twoColors, /background:#aa7bfe/);
+  assert.match(twoColors, /background:#8b95a7/);
+});
+
 test('matriz Ranked identifica líderes por imagens nas linhas e colunas sem perder os nomes acessíveis', () => {
   const snapshot = JSON.parse(readFileSync('data/ranked/OP18/2026-11-26.json', 'utf8'));
   const html = render(pages.Ranked, { snapshots: [snapshot], cards: { 'OP18-060': { name: 'Saint Gunko', colors: ['Purple'] } } });
@@ -63,9 +78,11 @@ test('matriz Ranked identifica líderes por imagens nas linhas e colunas sem per
   const row = matrix.match(/<th[^>]*scope="row"[^>]*title="Saint Gunko OP18-060"[\s\S]*?<\/th>/)?.[0];
   for (const header of [column, row]) {
     assert.ok(header);
-    assert.match(header, /<img[^>]*\/images\/leaders\/squares\/OP18-060\.webp/);
+    assert.match(header, /<img[^>]*\/images\/leaders\/squares\/OP18-060\.webp[^>]*h-12 w-12/);
+    assert.match(header, /aria-hidden="true"[^>]*>OP18-060<\/span>/);
     assert.match(header, /<span class="sr-only">Saint Gunko OP18-060<\/span>/);
   }
+  assert.match(matrix, /<table class="[^"]*\bw-full\b/);
   assert.match(matrix, /56,7%/);
 });
 

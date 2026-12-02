@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { dateBR, leaderName } from './data.js';
-import { EmptyState, LeaderThumb, Section } from './ui.jsx';
+import { ColorDots, EmptyState, LeaderThumb, Section } from './ui.jsx';
 
 const number = new Intl.NumberFormat('pt-BR');
 const decimal = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -59,7 +59,10 @@ export function Ranked({ snapshots, cards }) {
                     <span className="flex items-center gap-2">
                       <LeaderThumb code={row.leader} cards={cards} />
                       <span className="whitespace-nowrap">
-                        <span className="block font-bold">{leaderName(row.leader, cards)}</span>
+                        <span className="flex items-center gap-1.5 font-bold">
+                          <ColorDots code={row.leader} cards={cards} />
+                          {leaderName(row.leader, cards)}
+                        </span>
                         <span className="block text-xs text-ink-3">{row.leader}</span>
                       </span>
                     </span>
@@ -80,14 +83,15 @@ export function Ranked({ snapshots, cards }) {
       <Section title="Confrontos" aside="Taxa de vitória no simulador">
         <p className="mb-3 text-sm text-ink-2">Cada valor é a taxa de vitória do líder da linha contra o líder da coluna. Deslize para ver os confrontos.</p>
         <div role="region" aria-label="Matriz de confrontos Ranked" tabIndex={0} className="overflow-x-auto rounded-xl border border-line bg-sheet">
-          <table className="border-collapse text-left text-xs tabular-nums">
+          <table className="w-full border-collapse text-left text-xs tabular-nums">
             <caption className="sr-only">Taxa de vitória dos líderes das linhas contra os líderes das colunas</caption>
             <thead>
               <tr>
-                <th scope="col" className="sticky left-0 z-10 min-w-16 border-b border-r border-line bg-sheet-2 px-2 py-2 text-center">Líder / contra</th>
+                <th scope="col" className="sticky left-0 z-10 min-w-20 border-b border-r border-line bg-sheet-2 px-2 py-2 text-center">Líder / contra</th>
                 {current.matchups.columns.map((code) => (
-                  <th key={code} scope="col" title={`${leaderName(code, cards)} ${code}`} className="min-w-16 border-b border-line bg-sheet-2 px-2 py-2 text-center">
-                    <span className="inline-flex"><LeaderThumb code={code} cards={cards} /></span>
+                  <th key={code} scope="col" title={`${leaderName(code, cards)} ${code}`} className="min-w-20 border-b border-line bg-sheet-2 px-2 py-2 text-center">
+                    <span className="inline-flex"><LeaderThumb code={code} cards={cards} size="h-12 w-12" /></span>
+                    <span aria-hidden="true" className="block whitespace-nowrap text-xs font-normal text-ink-3">{code}</span>
                     <span className="sr-only">{leaderName(code, cards)} {code}</span>
                   </th>
                 ))}
@@ -97,7 +101,8 @@ export function Ranked({ snapshots, cards }) {
               {current.matchups.rows.map((row) => (
                 <tr key={row.leader}>
                   <th scope="row" title={`${leaderName(row.leader, cards)} ${row.leader}`} className="sticky left-0 z-10 border-b border-r border-line bg-sheet px-2 py-2 text-center">
-                    <span className="inline-flex"><LeaderThumb code={row.leader} cards={cards} /></span>
+                    <span className="inline-flex"><LeaderThumb code={row.leader} cards={cards} size="h-12 w-12" /></span>
+                    <span aria-hidden="true" className="block whitespace-nowrap text-xs font-normal text-ink-3">{row.leader}</span>
                     <span className="sr-only">{leaderName(row.leader, cards)} {row.leader}</span>
                   </th>
                   {row.winRates.map((value, index) => (
