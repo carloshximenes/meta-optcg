@@ -1,0 +1,197 @@
+{
+  "id": "1d918ed0-f6e5-4c98-a270-23a2061d9855",
+  "game_id": "optcg",
+  "tournament_name": "LR Event Management UK's Prague Regionals",
+  "format": "OP17",
+  "set_group": "OP17",
+  "program_id": null,
+  "start_date": "2026-09-27",
+  "source": null,
+  "player_count": 1024,
+  "rounds": 10,
+  "pie_chart_urls": [
+    "tournament-images/optcg/optcg_1d918ed0-f6e5-4c98-a270-23a2061d9855_1790619385500.png"
+  ],
+  "video_url": null,
+  "video_label": null,
+  "leader_breakdown": [],
+  "top_cut_breakdown": [
+    {
+      "count": 3,
+      "deck_type": "OP09-062",
+      "deck_type_secondary": []
+    },
+    {
+      "count": 2,
+      "deck_type": "OP15-058",
+      "deck_type_secondary": []
+    },
+    {
+      "count": 1,
+      "deck_type": "OP17-058",
+      "deck_type_secondary": []
+    },
+    {
+      "count": 1,
+      "deck_type": "ST30-001",
+      "deck_type_secondary": []
+    },
+    {
+      "count": 1,
+      "deck_type": "OP14-020",
+      "deck_type_secondary": []
+    }
+  ],
+  "event_type": "Large Official Event",
+  "created_at": "2026-09-28T18:08:02.591796+00:00",
+  "tournament_results": [
+    {
+      "id": "abb9cfb3-f4e4-461b-97dc-bbe29476821c",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP09-062",
+      "placement": 1,
+      "social_url": null,
+      "deck_colors": [
+        "Purple",
+        "Yellow"
+      ],
+      "player_name": "Bixes",
+      "result_order": 1,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP09-062:1,ST34-003:2,OP17-113:4,OP11-106:2,OP17-074:4,OP17-107:4,OP17-109:4,OP17-102:4,OP17-106:4,EB04-058:2,OP14-108:2,OP17-114:4,OP17-110:2,OP16-119:4,OP17-112:4,OP09-078:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "1467278a-dcf6-4ac7-9dac-2472f27879d9",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP15-058",
+      "placement": 2,
+      "social_url": null,
+      "deck_colors": [
+        "Purple"
+      ],
+      "player_name": "Jpegz",
+      "result_order": 2,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP15-058:1,OP12-071:4,OP15-061:4,OP15-066:2,OP15-067:4,OP15-071:3,ST10-010:3,OP09-072:1,OP10-067:1,OP07-064:1,OP15-118:3,OP13-076:1,OP15-074:3,OP15-075:4,OP15-076:4,OP15-077:4,OP15-078:4,OP05-077:2,OP09-077:2&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "6487549c-f3aa-4030-b091-1901c1fe9b14",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP15-058",
+      "placement": 4,
+      "social_url": null,
+      "deck_colors": [
+        "Purple"
+      ],
+      "player_name": "Leo",
+      "result_order": 4,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP15-058:1,OP12-071:4,OP15-061:4,OP15-067:4,OP15-071:4,ST10-010:3,OP09-072:1,OP10-067:1,OP07-064:1,OP15-118:4,OP13-076:1,OP15-074:4,OP15-075:4,OP15-076:4,OP15-077:3,OP15-078:4,OP05-077:2,OP09-077:2&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "c43d9be6-0e52-4a19-ad7b-7fbd736727f1",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "ST30-001",
+      "placement": 6,
+      "social_url": null,
+      "deck_colors": [
+        "Red",
+        "Green"
+      ],
+      "player_name": "fredloi",
+      "result_order": 6,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=ST30-001:1,OP01-016:4,OP12-006:1,EB02-017:4,EB04-002:4,ST30-012:4,OP12-015:4,ST21-014:4,ST31-001:4,OP04-016:4,OP12-037:2,OP13-040:2,OP14-019:3,OP17-017:4,OP06-017:2,ST31-005:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "a645141c-8428-4920-b3b1-a2da85145d3a",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP17-058",
+      "placement": 3,
+      "social_url": null,
+      "deck_colors": [
+        "Purple"
+      ],
+      "player_name": "Fede Moltres ",
+      "result_order": 3,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP17-058:1,EB04-032:4,OP17-073:4,OP17-074:4,OP06-076:1,EB04-031:4,OP17-061:4,OP17-065:1,ST34-004:4,OP17-062:4,OP17-063:3,OP15-078:4,OP17-076:1,OP07-077:4,OP17-077:4,OP07-076:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "5ac235af-2c8c-4c55-b7c3-886b11d096fc",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP09-062",
+      "placement": 5,
+      "social_url": null,
+      "deck_colors": [
+        "Purple",
+        "Yellow"
+      ],
+      "player_name": "Yuree",
+      "result_order": 5,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP09-062:1,ST34-003:4,OP17-113:3,OP17-074:4,OP17-107:4,OP17-109:4,OP12-112:4,OP17-102:4,OP17-106:4,EB04-058:2,OP17-114:4,OP17-110:2,OP16-119:4,OP17-112:4,OP09-078:3&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "4aa5b71c-55f6-4380-863b-cfcd05512083",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP09-062",
+      "placement": 7,
+      "social_url": null,
+      "deck_colors": [
+        "Purple",
+        "Yellow"
+      ],
+      "player_name": "chciwy benek",
+      "result_order": 7,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP09-062:1,ST34-003:4,OP17-113:4,OP17-074:4,OP17-107:4,OP17-109:4,OP12-112:2,OP17-102:4,OP17-106:4,EB04-058:2,OP17-114:4,OP17-110:2,OP16-119:4,OP17-112:4,OP09-078:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "412a4339-50bb-4c65-94d1-b0618618d950",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP14-020",
+      "placement": 8,
+      "social_url": null,
+      "deck_colors": [
+        "Green"
+      ],
+      "player_name": "Yorre",
+      "result_order": 8,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP14-020:1,ST32-001:4,OP07-022:4,OP12-034:4,OP06-033:4,ST32-002:4,OP12-023:4,OP17-031:4,OP13-031:4,OP17-022:4,OP01-055:3,OP06-038:3,OP14-038:3,OP08-036:2,OP14-039:3&type=optcg"
+      ],
+      "deck_type_secondary": null
+    }
+  ]
+}

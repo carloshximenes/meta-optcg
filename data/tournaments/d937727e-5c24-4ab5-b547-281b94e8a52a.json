@@ -1,0 +1,354 @@
+{
+  "id": "d937727e-5c24-4ab5-b547-281b94e8a52a",
+  "game_id": "optcg",
+  "tournament_name": "Zulu’s November 7th Win-A-Box",
+  "format": "OP-04.1",
+  "set_group": "OP04",
+  "program_id": null,
+  "start_date": "2023-11-07",
+  "source": "Zulu’s Game Cafe",
+  "player_count": 64,
+  "rounds": 6,
+  "pie_chart_urls": [
+    "tournament-images/optcg/optcg-zulu-s-november-7th-win-a-box_2023-11-07.webp"
+  ],
+  "video_url": null,
+  "video_label": null,
+  "leader_breakdown": [
+    {
+      "count": 15,
+      "deck_type": "OP03-099"
+    },
+    {
+      "count": 8,
+      "deck_type": "OP04-019"
+    },
+    {
+      "count": 5,
+      "deck_type": "OP03-040"
+    },
+    {
+      "count": 4,
+      "deck_type": "ST03-001"
+    },
+    {
+      "count": 4,
+      "deck_type": "OP04-040"
+    },
+    {
+      "count": 3,
+      "deck_type": "OP02-071"
+    },
+    {
+      "count": 3,
+      "deck_type": "ST02-001"
+    },
+    {
+      "count": 3,
+      "deck_type": "OP03-001"
+    },
+    {
+      "count": 19,
+      "deck_type": "Other"
+    }
+  ],
+  "top_cut_breakdown": null,
+  "event_type": null,
+  "created_at": "2026-03-24T23:14:56.154415+00:00",
+  "tournament_results": [
+    {
+      "id": "be51927b-65ba-41a1-9079-b457d541f28f",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP04-019",
+      "placement": 2,
+      "social_url": null,
+      "deck_colors": [
+        "Green",
+        "Purple"
+      ],
+      "player_name": "Juan Villalovos",
+      "result_order": 1,
+      "deck_list_url": [
+        "https://onepiece-cardgame.dev/builder?d=1D%2913%215833119%2A%292%2828-4-6%2840%28412%21453%2175%2A%2941%2119-5%2A4ST042%2103%2805%2A4ST052%21043%2112%281-0%284%21%294OP0-%283%01-%29%28%21_"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "3f4ccea7-0391-4b5a-a463-ce579e8bd025",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP03-099",
+      "placement": 4,
+      "social_url": null,
+      "deck_colors": [
+        "Yellow"
+      ],
+      "player_name": "Abraham Narez",
+      "result_order": 3,
+      "deck_list_url": [
+        "https://onepiece-cardgame.dev/builder?d=2D4OP031%290992%2102-8.2.3.4.53%2116%2821232123P1%2A4OP04-0-4-52%21122%2114%2A4ST071%290072%29010%21%291%284%21%2930-%280.%281%01.-%29%28%21_"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "c597ba78-5e8b-4cde-b927-9cc481fc8c97",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP04-019",
+      "placement": 6,
+      "social_url": null,
+      "deck_colors": [
+        "Green",
+        "Purple"
+      ],
+      "player_name": "Luke Garland",
+      "result_order": 5,
+      "deck_list_url": [
+        "https://onepiece-cardgame.dev/builder?d=1D%2813%215823119%2A%2822-4%29363%2140%2941.75.89%2A%2831%2125%2A%2841%2119%29241-1%2935%2A4ST04.05%2A4ST05%2904.06%291%2930%284OP0%294%21-%21283%213.2%21%01.-%29%28%21_"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "176ecd78-197a-4504-a2f5-28ee614e2d9c",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP01-002",
+      "placement": 7,
+      "social_url": null,
+      "deck_colors": [
+        "Green",
+        "Red"
+      ],
+      "player_name": "Adrian Chouza",
+      "result_order": 6,
+      "deck_list_url": [
+        "https://onepiece-cardgame.dev/builder?d=2D4OP011%2102%2806%2910%2911%28251%2129%2835%2841%28471%21482%2155%2A4ST01%2906%28112%2112%2A4ST02%2904432007P1%2809%21300%284%21%293%21%01%29%28%21_"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "a6e46473-da94-4ff8-a04d-e1b2112bbd2b",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP03-099",
+      "placement": 8,
+      "social_url": null,
+      "deck_colors": [
+        "Yellow"
+      ],
+      "player_name": "Cory Hasson",
+      "result_order": 7,
+      "deck_list_url": [
+        "https://onepiece-cardgame.dev/builder?d=2D4OP03%282099P%28.8-08P14%21%29%21%28-%28P%28A4-14P14A52A63%212%292%29P1%2A4OP044.04.44.53.71%21%29A4%2A4ST07230007230010%21301%2813%29123-%2821.%210A%211%01A.-%29%28%21_"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "007c1aa5-4d06-4526-8d17-bd2871e03438",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP01-060",
+      "placement": 9,
+      "social_url": null,
+      "deck_colors": [
+        "Blue"
+      ],
+      "player_name": "Holden Miller",
+      "result_order": 8,
+      "deck_list_url": [
+        "https://onepiece-cardgame.dev/builder?d=2D%2811%2960P13%2970P14%2973P1.74.774%2978P1%2A%2822%2154%2A%283.44%2A%284-56%2A1P-30%2A4ST03.04.05-08-12-142%2117%21300%284OP0%29320-3%21.4%21%01.-%29%28%21_"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "c9d350f3-8984-4a5e-b1a2-f9af04314cb1",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP02-071",
+      "placement": 11,
+      "social_url": null,
+      "deck_colors": [
+        "Purple"
+      ],
+      "player_name": "Bilal Mian",
+      "result_order": 10,
+      "deck_list_url": [
+        "https://onepiece-cardgame.dev/builder?d=2D%2911%2196430114%2A%2921%2871P14%2873P12%2181-834%2885P14%2886P1330120%2A%293-60-683%2169-72%2A4ST043%21032%2104-05%21300%28320%294OP0-4%21%01-%29%28%21_"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "f761b866-147a-4c5a-b399-dcc2f0526965",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP04-019",
+      "placement": 12,
+      "social_url": null,
+      "deck_colors": [
+        "Green",
+        "Purple"
+      ],
+      "player_name": "Ernesto Narez",
+      "result_order": 11,
+      "deck_list_url": [
+        "https://onepiece-cardgame.dev/builder?d=1D%281.47-5823119%2A%282%2928.34%2936%2940-41.45-75A89%2A%284A19A24-31.35%2A4ST04A03-05%2A4ST05%2904.12%291%2930%284OP0%294%21-2%21.3%21A1%21%01A.-%29%28%21_"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "56469fb1-4c2a-4de0-8929-351e08df8612",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP03-099",
+      "placement": 13,
+      "social_url": null,
+      "deck_colors": [
+        "Yellow"
+      ],
+      "player_name": "Adam Abou Ardat",
+      "result_order": 12,
+      "deck_list_url": [
+        "https://onepiece-cardgame.dev/builder?d=2D4OP03%282099P11%2921%298%282108P%28-2%282112P14%21%284-44-53-63%212%28%2123%2A4OP044%2904%2943%2953%2971-23-4%2A4ST07230007%280010%2A4ST09%280014%21301%2813%29%210-%211%01-%29%28%21_"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "239f6a10-4d07-47e4-ba79-c7dcac1a8999",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP03-099",
+      "placement": 14,
+      "social_url": null,
+      "deck_colors": [
+        "Yellow"
+      ],
+      "player_name": "Justin Flores",
+      "result_order": 13,
+      "deck_list_url": [
+        "https://onepiece-cardgame.dev/builder?d=2D4OP03132099P12%2102-2-3-4-5%29162%2121%2923%2A4OP.0%28.5%2907%2914%2A4ST07430007230010%21301%284%21%293%21-%281.04%280%01.-%29%28%21_"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "7aca80b2-f544-4763-9cf6-7ffbba905956",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "ST03-001",
+      "placement": 15,
+      "social_url": null,
+      "deck_colors": [
+        "Blue"
+      ],
+      "player_name": "Finest Meridor",
+      "result_order": 14,
+      "deck_list_url": [
+        "https://onepiece-cardgame.dev/builder?d=1D-1%2970%2973%2874%28753%2179%2A-3%29443%2147%295713122%2A-4%2844%2948%2956%2857%2A4ST031%2101%2805%2907%28093%211%2830%282%21%294%21-4OP0%01-%29%28%21_"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "f4d67394-f665-4698-9d64-02779ce4708a",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP03-099",
+      "placement": 16,
+      "social_url": null,
+      "deck_colors": [
+        "Yellow"
+      ],
+      "player_name": "Sabyn Marrs",
+      "result_order": 15,
+      "deck_list_url": [
+        "https://onepiece-cardgame.dev/builder?d=2D4OP031300992%28-%2884%29-%293132113P14%2943%2953%2964%21212%21-%2A4OP044%2804%2843%2852%2872%292%2A4ST07430007-0010%21301%28%210%29%211-23%01-%29%28%21_"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "be54b0b5-8f30-4892-b501-ccf3b9eb3407",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP03-022",
+      "placement": 5,
+      "social_url": null,
+      "deck_colors": [
+        "Green",
+        "Yellow"
+      ],
+      "player_name": "Daniel Gartshein",
+      "result_order": 4,
+      "deck_list_url": [
+        "https://onepiece-cardgame.dev/builder?d=2D-14%28334%2847%2A-3132022P12%28262%2828%2908.10929395.23%2A-4%2904.0592.17%2A4ST074%28072%281%29301%28300%294%21-4OP0.2%219%291%019.-%29%28%21_"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "c653f5d2-09c0-408a-aa10-37ed8f593d81",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "ST02-001",
+      "placement": 3,
+      "social_url": null,
+      "deck_colors": [
+        "Green"
+      ],
+      "player_name": "Joelsen Same",
+      "result_order": 2,
+      "deck_list_url": [
+        "https://onepiece-cardgame.dev/builder?d=2D%281232033P11%2151-58%2A%282-28%2934%2936%2940%2941-43%2A%283232025P1%2A%284%29312%2132%2A1P-29%2A4ST021%2101-04432007P1%2908%21300%284OP0%294%21-3%21%01-%29%28%21_"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "bd7b34ea-dff9-4383-855b-b2ae19e3f524",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP04-040",
+      "placement": 10,
+      "social_url": null,
+      "deck_colors": [
+        "Blue",
+        "Yellow"
+      ],
+      "player_name": "Garrett Farrington",
+      "result_order": 9,
+      "deck_list_url": [
+        "https://onepiece-cardgame.dev/builder?d=1D%281%2970%29733%2177%2A%2822%2168%2A%283%294-%21572312233123%2A%2841%21403%2156-100-10423105-112%2A4ST03%2913%2A4ST07%2907%2130%284OP0%294%21-43%01-%29%28%21_"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "e11a13df-0f5a-457c-adaf-4dd1b5d67d15",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP02-025",
+      "placement": 1,
+      "social_url": null,
+      "deck_colors": [
+        "Green"
+      ],
+      "player_name": "Phi Nguyen",
+      "result_order": 0,
+      "deck_list_url": [
+        "https://onepiece-cardgame.dev/builder?d=1D-1.3.5.9%2941%2843%2847%2852%2854%28571%215843121%2A-21%2125%2929%2831%2834%2942%2A-4.1%2A4ST023%2113%2130%282%21%294%21-4OP0.%293%01.-%29%28%21_"
+      ],
+      "deck_type_secondary": null
+    }
+  ]
+}

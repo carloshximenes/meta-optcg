@@ -1,0 +1,317 @@
+{
+  "id": "37badc6c-bee4-4edd-972b-64e5a0587021",
+  "game_id": "optcg",
+  "tournament_name": "Top Cut Event’s November Online Treasure Cup",
+  "format": "PRB02 ENG",
+  "set_group": "OP12",
+  "program_id": null,
+  "start_date": "2025-11-02",
+  "source": "Top Cut Events",
+  "player_count": 512,
+  "rounds": 9,
+  "pie_chart_urls": [
+    "tournament-images/optcg/optcg-top-cut-event-s-november-online-treasure-cup_2025-11-02.webp"
+  ],
+  "video_url": null,
+  "video_label": null,
+  "leader_breakdown": null,
+  "top_cut_breakdown": null,
+  "event_type": "Large Official Event",
+  "created_at": "2026-03-24T23:14:19.182838+00:00",
+  "tournament_results": [
+    {
+      "id": "388299b0-35f4-43ab-8e71-94839e5cb26d",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP12-001",
+      "placement": 8,
+      "social_url": null,
+      "deck_colors": [
+        "Red"
+      ],
+      "player_name": "TheLownen",
+      "result_order": 7,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP12-001:1,OP10-019:1,ST21-017:2,OP12-019:3,OP12-018:4,OP12-017:4,OP12-016:4,OP12-015:4,EB01-003:2,OP10-005:4,OP01-025:2,OP12-014:4,ST01-011:4,OP03-008:4,OP01-016:4,OP12-006:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "c0e67a3c-ac0e-4977-9988-ef2861cd5ca3",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP12-020",
+      "placement": 9,
+      "social_url": null,
+      "deck_colors": [
+        "Green"
+      ],
+      "player_name": "Joseph Vu",
+      "result_order": 8,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP12-020:1,PRB02-006:1,OP06-118:1,OP12-039:3,OP12-038:1,OP12-037:2,OP12-030:4,ST24-005:3,OP12-031:4,EB01-012:4,OP12-036:3,OP12-026:4,OP12-029:4,OP10-032:4,OP12-027:4,OP12-034:4,OP12-028:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "6d4a1ce8-c6c6-4af0-a9b0-1d4f4d5065a2",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP12-020",
+      "placement": 10,
+      "social_url": null,
+      "deck_colors": [
+        "Green"
+      ],
+      "player_name": "Shaqthegenie",
+      "result_order": 9,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP12-020:1,OP06-118:1,OP12-037:2,OP05-037:1,EB01-012:4,OP01-057:2,OP08-036:3,OP10-032:3,OP12-039:3,ST12-003:3,OP12-030:4,OP12-034:4,OP12-036:3,OP12-031:4,OP12-029:4,OP12-028:4,OP12-027:2,OP12-024:3&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "a0eea64a-ac6f-4476-a4e6-d715aac73ecc",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP12-020",
+      "placement": 11,
+      "social_url": null,
+      "deck_colors": [
+        "Green"
+      ],
+      "player_name": "Peter C",
+      "result_order": 10,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP12-020:1,EB01-012:2,OP12-036:4,ST12-007:4,OP03-030:4,OP03-033:4,OP12-039:4,OP12-034:4,OP12-028:4,OP12-029:4,OP05-037:1,OP12-030:3,OP12-031:4,OP12-026:4,OP12-027:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "95865388-2999-44ff-8cc8-f47cdd8186bd",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "EB02-010",
+      "placement": 12,
+      "social_url": null,
+      "deck_colors": [
+        "Green",
+        "Purple"
+      ],
+      "player_name": "Charles",
+      "result_order": 11,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=EB02-010:1,PRB02-012:4,OP12-037:3,OP01-119:3,OP03-072:2,OP09-078:4,OP05-076:2,ST18-005:2,EB02-061:3,EB02-041:4,EB02-035:4,EB02-019:3,ST18-004:4,ST18-001:4,OP07-064:4,EB02-017:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "deaf3fe6-128e-44fd-907f-1ce1436543b0",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "ST22-001",
+      "placement": 13,
+      "social_url": null,
+      "deck_colors": [
+        "Blue"
+      ],
+      "player_name": "grimmmmmm",
+      "result_order": 12,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=ST22-001:1,ST22-003:4,ST22-005:1,OP08-047:4,ST22-010:4,OP08-052:4,OP06-047:1,OP08-040:4,PRB02-008:4,ST22-012:2,OP08-044:3,ST22-011:4,ST22-002:4,ST22-007:3,OP12-058:4,OP08-053:3,ST22-016:1&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "21710f03-deb9-486f-9f6e-fb7679db6e6b",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP09-042",
+      "placement": 14,
+      "social_url": null,
+      "deck_colors": [
+        "Blue"
+      ],
+      "player_name": "Pyro",
+      "result_order": 13,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP09-042:1,OP12-049:2,OP06-047:2,OP07-056:3,OP09-057:4,OP06-058:2,OP09-056:4,ST25-005:4,ST25-002:4,ST25-001:4,OP09-048:2,OP10-058:4,P-084:3,OP10-046:4,ST25-003:4,OP09-051:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "ca601459-c8b8-4d89-a869-682b2fa5f6cf",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP11-040",
+      "placement": 16,
+      "social_url": null,
+      "deck_colors": [
+        "Blue",
+        "Purple"
+      ],
+      "player_name": "eba",
+      "result_order": 15,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP11-040:1,OP10-079:4,OP02-089:1,OP01-119:4,OP06-119:4,OP09-119:1,OP11-080:4,OP09-078:4,OP04-056:1,OP07-064:1,OP10-072:3,OP05-070:1,EB01-061:4,ST18-001:4,OP05-067:4,OP01-070:3,OP11-118:2,OP11-054:4,OP06-047:1&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "c5be990e-1a93-426e-9862-d105cc80f2d8",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP11-040",
+      "placement": 15,
+      "social_url": null,
+      "deck_colors": [
+        "Blue",
+        "Purple"
+      ],
+      "player_name": "Ninssasin",
+      "result_order": 14,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP11-040:1,OP05-070:2,OP01-070:4,OP10-072:4,OP09-119:1,OP11-118:1,OP06-058:1,OP10-079:3,OP01-119:4,OP11-080:4,OP09-078:4,OP04-056:1,EB01-061:4,ST18-001:4,OP05-067:4,OP06-119:4,OP11-054:4,OP06-047:1&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "8b40a382-1d89-4b6b-a966-9862495eef94",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP11-040",
+      "placement": 1,
+      "social_url": null,
+      "deck_colors": [
+        "Blue",
+        "Purple"
+      ],
+      "player_name": "DavyD.Xebec",
+      "result_order": 0,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP11-040:1,ST18-001:4,OP01-073:1,OP05-067:4,EB01-061:4,OP06-047:1,OP05-070:4,OP10-072:1,OP11-054:3,OP10-071:1,OP06-119:4,OP01-070:3,OP09-119:3,OP01-119:2,OP11-118:1,OP11-080:4,OP09-078:4,OP08-076:2,OP10-079:1,OP04-056:2,OP06-058:1&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "0e495a01-96d1-4fdb-beaf-a4a7c5e48b7f",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP12-020",
+      "placement": 2,
+      "social_url": null,
+      "deck_colors": [
+        "Green"
+      ],
+      "player_name": "Russell",
+      "result_order": 1,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP12-020:1,OP12-030:3,ST24-005:4,OP12-031:4,OP12-036:2,OP12-026:2,OP08-036:2,EB01-012:4,OP10-032:4,OP12-039:4,OP12-029:4,OP12-027:4,OP01-057:2,OP12-037:2,OP12-034:4,OP12-028:4,OP05-037:1&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "df48fbe1-a2b1-45cf-bb2e-2bda378bab15",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP12-020",
+      "placement": 3,
+      "social_url": null,
+      "deck_colors": [
+        "Green"
+      ],
+      "player_name": "BreaD",
+      "result_order": 2,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP12-020:1,OP12-036:4,EB01-015:1,ST24-005:4,OP10-032:3,OP05-037:3,OP12-034:4,OP12-030:4,OP12-029:4,OP12-039:4,EB01-012:4,OP12-031:4,OP12-028:4,OP12-027:4,OP12-026:3&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "2476a660-654e-47be-9010-5460e2554652",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP09-081",
+      "placement": 4,
+      "social_url": null,
+      "deck_colors": [
+        "Black"
+      ],
+      "player_name": "Dangief",
+      "result_order": 3,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP09-081:1,PRB02-015:1,OP09-096:4,OP09-086:4,OP10-082:4,OP10-086:2,OP09-097:2,ST27-005:3,OP07-096:3,OP09-090:4,OP11-083:4,OP09-083:4,OP09-093:3,OP09-099:4,OP09-095:4,OP09-089:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "a9ad57f0-9efd-4cff-a6b3-516b5fff6873",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP11-040",
+      "placement": 5,
+      "social_url": null,
+      "deck_colors": [
+        "Blue",
+        "Purple"
+      ],
+      "player_name": "ZelCoM Night",
+      "result_order": 4,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP11-040:1,OP01-070:4,OP06-119:4,OP01-119:4,EB01-061:4,ST18-001:4,OP05-070:1,OP05-067:4,OP06-047:1,OP07-064:2,OP09-078:4,OP10-079:4,OP10-072:3,OP11-118:3,OP11-080:4,OP11-054:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "512773a9-0231-4f61-ac5e-3ba8fbbe3522",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP11-040",
+      "placement": 6,
+      "social_url": null,
+      "deck_colors": [
+        "Blue",
+        "Purple"
+      ],
+      "player_name": "ewin",
+      "result_order": 5,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP11-040:1,OP10-079:4,OP01-119:4,OP09-119:1,OP06-119:4,OP11-080:4,OP09-078:4,OP01-070:4,OP11-118:2,OP10-046:1,OP07-064:3,OP05-070:1,OP11-054:4,OP06-047:2,EB01-061:4,OP05-067:4,ST18-001:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "20e93771-84b1-4dec-b7d8-38db495144e3",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP07-019",
+      "placement": 7,
+      "social_url": null,
+      "deck_colors": [
+        "Green"
+      ],
+      "player_name": "Brian",
+      "result_order": 6,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP07-019:1,ST02-007:4,OP12-027:4,PRB02-004:4,OP10-032:4,PRB02-006:3,ST24-005:4,OP08-030:2,OP12-118:3,EB01-012:4,OP08-023:4,OP06-035:4,OP01-051:2,OP12-030:3,ST16-004:2,OP04-031:3&type=optcg"
+      ],
+      "deck_type_secondary": null
+    }
+  ]
+}

@@ -1,0 +1,645 @@
+{
+  "id": "e5132100-8e94-4043-9811-38efcc125e0f",
+  "game_id": "optcg",
+  "tournament_name": "NoHEROES’ June 9th Online Regionals",
+  "format": "EB01",
+  "set_group": "OP06",
+  "program_id": null,
+  "start_date": "2024-06-11",
+  "source": "noHEROES",
+  "player_count": 993,
+  "rounds": 10,
+  "pie_chart_urls": [
+    "tournament-images/optcg/optcg-noheroes-june-9th-online-regionals_2024-06-11.webp"
+  ],
+  "video_url": null,
+  "video_label": null,
+  "leader_breakdown": [
+    {
+      "count": 227,
+      "deck_type": "OP06-080"
+    },
+    {
+      "count": 147,
+      "deck_type": "OP05-041"
+    },
+    {
+      "count": 141,
+      "deck_type": "ST10-001"
+    },
+    {
+      "count": 71,
+      "deck_type": "OP05-098"
+    },
+    {
+      "count": 53,
+      "deck_type": "OP02-001"
+    },
+    {
+      "count": 48,
+      "deck_type": "ST11-001"
+    },
+    {
+      "count": 45,
+      "deck_type": "OP03-099"
+    },
+    {
+      "count": 41,
+      "deck_type": "OP06-022"
+    }
+  ],
+  "top_cut_breakdown": null,
+  "event_type": null,
+  "created_at": "2026-03-24T23:14:47.281966+00:00",
+  "tournament_results": [
+    {
+      "id": "de344b0e-e22f-4c44-be81-04020487995d",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP06-080",
+      "placement": 9,
+      "social_url": null,
+      "deck_colors": [
+        "Black"
+      ],
+      "player_name": "Joe McGee",
+      "result_order": 8,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP06-080:1,OP02-106:4,OP06-091:4,OP03-089:3,ST06-010:2,ST06-008:2,ST06-006:1,EB01-046:1,OP06-081:4,OP06-090:4,OP06-093:4,OP05-093:3,OP02-114:2,OP05-091:2,OP04-083:3,OP06-086:4,ST06-015:4,OP02-117:3&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "edf1b0c0-cd2d-4359-9859-2d069e8099c1",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP06-080",
+      "placement": 10,
+      "social_url": null,
+      "deck_colors": [
+        "Black"
+      ],
+      "player_name": "Andres Sempere Rico",
+      "result_order": 9,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP06-080:1,OP02-106:4,OP06-091:4,OP03-089:3,ST06-010:2,ST06-008:3,EB01-046:2,OP06-081:4,OP06-090:4,OP06-093:4,OP05-093:3,OP02-114:2,OP05-091:2,OP04-083:2,OP06-086:4,ST06-015:4,OP02-117:3&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "f4e47391-8aab-4137-a319-f1b64b06247a",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP06-080",
+      "placement": 12,
+      "social_url": null,
+      "deck_colors": [
+        "Black"
+      ],
+      "player_name": "Sedat Dag",
+      "result_order": 11,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP06-080:1,OP02-106:4,OP06-091:3,OP03-089:4,ST06-010:3,ST06-006:2,ST06-008:2,EB01-046:2,OP06-081:4,OP06-090:4,OP06-093:4,OP05-091:3,OP02-114:2,OP05-093:2,OP06-086:4,ST06-015:4,OP02-117:3&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "c59ae3b7-9e25-45a6-ac73-1070dafb70cd",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP06-080",
+      "placement": 13,
+      "social_url": null,
+      "deck_colors": [
+        "Black"
+      ],
+      "player_name": "Roberto Sanguedolce",
+      "result_order": 12,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP06-080:1,OP02-106:4,OP06-091:4,ST06-010:3,OP03-089:3,ST06-006:1,OP06-081:4,OP06-090:4,OP06-093:4,OP02-114:3,OP05-093:3,OP02-096:2,OP04-083:3,OP06-086:4,ST06-015:4,OP02-117:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "ed949f29-4954-4f07-922d-f9390290a6ae",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP05-041",
+      "placement": 14,
+      "social_url": null,
+      "deck_colors": [
+        "Black",
+        "Blue"
+      ],
+      "player_name": "Tristan Behrens",
+      "result_order": 13,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP05-041:1,OP02-106:4,OP06-050:4,OP03-089:4,ST06-010:2,ST06-008:4,EB01-046:2,OP05-091:4,OP02-096:3,OP05-093:3,OP02-114:1,EB01-049:4,OP04-083:1,OP06-086:4,ST06-015:2,OP02-117:1,OP06-056:3,OP05-057:2,ST06-017:2&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "8c22f12f-69a1-414f-8b28-8edc54e1c9e0",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "ST11-001",
+      "placement": 15,
+      "social_url": null,
+      "deck_colors": [
+        "Green"
+      ],
+      "player_name": "Pere Arbós Parets",
+      "result_order": 14,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=ST11-001:1,OP02-034:4,OP02-028:4,OP02-036:4,ST11-002:4,ST12-003:4,OP02-040:4,OP02-043:4,EB01-014:4,OP02-041:4,OP05-037:1,ST11-004:4,ST11-003:3,OP01-058:2,ST11-005:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "599a86cc-6876-4681-8eab-d5476398a72c",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP06-080",
+      "placement": 16,
+      "social_url": null,
+      "deck_colors": [
+        "Black"
+      ],
+      "player_name": "Marko Koprčina",
+      "result_order": 15,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP06-080:1,OP02-106:4,OP06-091:3,OP03-089:4,ST06-010:2,ST06-006:2,ST06-008:2,OP06-081:4,OP06-090:4,OP06-093:4,OP05-093:3,OP02-114:2,OP05-091:2,OP04-083:2,OP06-086:4,OP03-078:1,ST06-015:4,OP02-117:3&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "83725b28-c1d4-4ea2-8ee6-9b1c22319a11",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP06-080",
+      "placement": 17,
+      "social_url": null,
+      "deck_colors": [
+        "Black"
+      ],
+      "player_name": "Roberto Léon Bennasar",
+      "result_order": 16,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP06-080:1,OP02-106:4,OP06-091:4,OP03-089:3,ST06-010:2,OP06-087:1,OP06-081:4,OP06-090:4,OP06-093:4,OP02-096:3,OP02-114:3,OP05-093:3,OP04-083:3,OP06-086:4,ST06-015:4,OP02-117:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "dd49f07e-c2c2-4db0-8451-7cd5b93bd4a3",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP06-080",
+      "placement": 18,
+      "social_url": null,
+      "deck_colors": [
+        "Black"
+      ],
+      "player_name": "Roberto Rondino",
+      "result_order": 17,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP06-080:1,OP02-106:4,OP06-091:4,OP03-089:4,ST06-010:2,ST06-008:2,EB01-046:2,OP06-081:4,OP06-090:4,OP06-093:4,OP05-093:3,OP02-114:2,OP05-091:2,OP04-083:2,OP06-086:4,ST06-015:4,OP02-117:3&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "accb1906-ff8c-43ae-950c-d36016e5d29f",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "ST13-003",
+      "placement": 19,
+      "social_url": null,
+      "deck_colors": [
+        "Black",
+        "Yellow"
+      ],
+      "player_name": "Luca Menghini",
+      "result_order": 18,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=ST13-003:1,ST13-013:4,EB01-056:4,ST13-012:3,OP06-106:4,ST13-007:4,ST13-010:4,ST13-014:3,OP06-093:1,OP04-083:4,ST13-011:4,ST13-015:3,ST13-008:2,OP06-086:4,ST13-019:4,OP05-115:2&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "08c89458-fa10-4b3c-b741-b9b03f6056a5",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP05-041",
+      "placement": 21,
+      "social_url": null,
+      "deck_colors": [
+        "Black",
+        "Blue"
+      ],
+      "player_name": "Hanno Hügelschäfer",
+      "result_order": 20,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP05-041:1,OP02-106:4,OP06-050:4,OP03-089:4,ST06-010:2,ST06-008:4,OP05-091:4,OP02-096:3,OP05-093:3,OP06-047:2,OP02-114:1,EB01-049:4,OP04-083:1,OP06-086:4,OP05-057:4,OP06-056:3,ST06-017:3&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "855b7c0c-f3c1-42bc-96db-54db6a8b0cc0",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP05-041",
+      "placement": 22,
+      "social_url": null,
+      "deck_colors": [
+        "Black",
+        "Blue"
+      ],
+      "player_name": "Bartosz Kosmacz",
+      "result_order": 21,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP05-041:1,OP02-106:4,OP06-050:4,OP03-089:4,ST06-010:2,ST06-008:4,EB01-046:2,OP02-096:4,OP05-091:4,OP05-093:3,EB01-049:4,OP04-083:1,OP06-086:4,ST06-015:2,OP05-057:3,OP06-056:3,ST06-017:2&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "b2a7a4e6-45b6-4c0b-abf8-113e38705318",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP02-001",
+      "placement": 23,
+      "social_url": null,
+      "deck_colors": [
+        "Red"
+      ],
+      "player_name": "Georgios Anastasiadis",
+      "result_order": 22,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP02-001:1,OP01-016:4,OP02-015:4,OP03-003:4,OP05-010:2,OP01-013:4,OP02-008:4,OP02-018:4,EB01-003:4,OP03-013:4,ST01-012:3,OP02-013:2,OP02-004:3,OP04-016:2,OP01-029:4,ST01-014:2&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "0e2271c3-800d-4822-a076-456b42289acf",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP06-080",
+      "placement": 24,
+      "social_url": null,
+      "deck_colors": [
+        "Black"
+      ],
+      "player_name": "Diyar Özdemir",
+      "result_order": 23,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP06-080:1,OP02-106:4,OP06-091:3,OP03-089:4,ST06-010:2,ST06-008:3,ST06-006:2,EB01-046:1,OP06-081:4,OP06-090:4,OP06-093:4,OP02-114:3,OP05-093:3,OP05-091:2,OP06-086:4,ST06-015:4,OP02-117:3&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "679d8a67-eacb-4bd2-9bab-cc98f30e40cb",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP05-041",
+      "placement": 25,
+      "social_url": null,
+      "deck_colors": [
+        "Black",
+        "Blue"
+      ],
+      "player_name": "Tom Kaiser",
+      "result_order": 24,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP05-041:1,OP02-106:4,OP06-050:4,ST06-010:2,OP03-089:2,ST06-008:4,EB01-046:3,OP05-091:4,OP05-093:3,OP02-096:2,OP02-114:1,EB01-049:4,OP04-083:1,OP05-051:1,OP06-086:4,ST06-015:3,OP02-117:2,OP06-056:3,OP05-057:2,ST06-017:1&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "153890c4-3e1f-49ca-9546-554ebcf89383",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP02-001",
+      "placement": 26,
+      "social_url": null,
+      "deck_colors": [
+        "Red"
+      ],
+      "player_name": "Oliver Klimczak",
+      "result_order": 25,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP02-001:1,OP01-016:4,OP02-015:4,OP03-003:4,OP05-010:2,OP01-013:4,P-006:1,OP02-008:4,OP02-018:3,EB01-003:3,ST01-012:3,OP03-013:2,OP02-007:2,ST10-004:1,OP02-013:2,OP02-004:3,OP04-016:2,OP01-029:4,ST01-014:1,OP01-026:1&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "cc22d612-bcf9-4c3b-918d-4460ca54ffcf",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP05-041",
+      "placement": 28,
+      "social_url": null,
+      "deck_colors": [
+        "Black",
+        "Blue"
+      ],
+      "player_name": "David Soengas",
+      "result_order": 27,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP05-041:1,OP02-106:4,OP06-050:4,OP03-089:3,ST06-010:1,ST06-008:3,EB01-046:2,OP05-091:4,OP05-093:3,OP02-096:2,OP02-114:1,OP06-047:1,EB01-049:3,OP04-083:2,OP03-079:1,OP05-051:1,OP06-086:4,ST06-015:3,OP02-117:2,OP05-057:4,OP06-056:1,ST06-017:1&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "78380347-b1d5-4faa-8994-4cd45e615c3a",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP06-080",
+      "placement": 29,
+      "social_url": null,
+      "deck_colors": [
+        "Black"
+      ],
+      "player_name": "Giorgos Giannikos",
+      "result_order": 28,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP06-080:1,OP02-106:4,OP06-091:3,OP03-089:4,ST06-010:2,ST06-008:3,ST06-006:2,OP06-081:4,OP06-090:4,OP06-093:4,OP02-114:3,OP05-093:3,OP05-091:1,OP04-083:2,OP06-086:4,ST06-015:4,OP02-117:3&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "872e3ec9-42a5-410d-9dfd-792600f5ec23",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP05-041",
+      "placement": 30,
+      "social_url": null,
+      "deck_colors": [
+        "Black",
+        "Blue"
+      ],
+      "player_name": "Ismael Martínez",
+      "result_order": 29,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP05-041:1,OP02-106:4,OP06-050:3,OP03-089:4,ST06-010:2,ST06-008:3,EB01-046:2,OP05-091:4,OP05-093:4,OP02-096:2,EB01-049:4,OP04-083:2,OP06-086:4,ST06-015:3,OP02-117:2,OP05-057:4,OP06-056:2,ST06-017:1&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "3a115640-8a37-4b8f-9458-330fd8ab74f6",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP03-099",
+      "placement": 32,
+      "social_url": null,
+      "deck_colors": [
+        "Yellow"
+      ],
+      "player_name": "Daniel Ravn",
+      "result_order": 31,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP03-099:1,OP03-112:4,EB01-056:4,OP06-101:4,OP05-106:1,OP03-113:4,OP04-100:4,OP04-104:4,OP05-102:4,OP05-105:4,ST07-010:3,OP03-123:1,OP03-114:4,OP06-115:2,OP05-115:2,OP03-121:1,OP06-116:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "3a8a5086-df90-4b21-bd3d-d56a70c88c89",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "ST10-001",
+      "placement": 20,
+      "social_url": null,
+      "deck_colors": [
+        "Purple",
+        "Red"
+      ],
+      "player_name": "Nicola Kunzelmann",
+      "result_order": 19,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=ST10-001:1,OP01-006:4,P-013:4,OP06-016:3,OP01-013:2,OP06-009:3,OP01-025:2,EB01-006:2,ST10-008:4,OP06-069:4,EB01-003:4,EB01-061:4,ST05-002:2,P-017:2,ST10-010:2,ST10-012:2,OP05-074:4,OP04-064:2&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "bc9c1ca6-3d83-433f-9143-cd374ae4828e",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP05-041",
+      "placement": 31,
+      "social_url": null,
+      "deck_colors": [
+        "Black",
+        "Blue"
+      ],
+      "player_name": "Mirko Zanelli",
+      "result_order": 30,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP05-041:1,OP02-106:4,OP06-050:4,OP03-089:4,ST06-010:1,EB01-046:4,ST06-008:3,OP05-091:4,OP02-096:2,OP05-093:2,EB01-049:3,OP04-083:2,OP06-086:4,ST06-015:3,OP05-057:4,OP06-056:3,ST06-017:3&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "9465e1cd-a747-4e37-a35a-c156493aa2e6",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP05-041",
+      "placement": 8,
+      "social_url": null,
+      "deck_colors": [
+        "Black",
+        "Blue"
+      ],
+      "player_name": "Hrvoje Hedžet",
+      "result_order": 7,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP05-041:1,OP02-106:4,OP06-050:4,P-053:1,OP03-089:3,ST06-010:2,ST06-008:3,EB01-046:3,OP05-091:4,OP02-096:3,OP05-093:3,OP02-114:1,EB01-049:3,OP05-051:1,OP06-086:4,ST06-015:4,OP02-117:1,OP05-057:4,OP06-056:1,ST06-017:1&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "e23b4e2f-fc1a-467b-93b5-0457d5504ef2",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP06-080",
+      "placement": 27,
+      "social_url": null,
+      "deck_colors": [
+        "Black"
+      ],
+      "player_name": "Luis Caja",
+      "result_order": 26,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP06-080:1,OP02-106:4,OP06-091:4,OP03-089:3,ST06-010:2,ST06-008:3,EB01-046:1,OP06-081:4,OP06-090:4,OP06-093:4,OP05-093:3,OP02-096:2,OP05-091:2,OP02-114:1,OP04-083:2,OP06-086:4,ST06-015:4,OP02-117:3&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "042e1a2b-b219-477b-8978-7c9fc77e2cb3",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP05-098",
+      "placement": 1,
+      "social_url": null,
+      "deck_colors": [
+        "Yellow"
+      ],
+      "player_name": "Enes Minkara",
+      "result_order": 0,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP05-098:1,OP06-101:4,OP06-106:4,OP04-100:4,OP06-104:4,OP03-108:2,OP05-105:4,ST13-011:3,OP05-100:4,ST07-010:2,OP03-123:2,OP04-112:4,OP06-115:3,OP05-115:3,OP03-121:2,OP06-116:3,EB01-060:2&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "c7897d15-8692-4dfc-a104-bccd0c169d67",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP05-041",
+      "placement": 2,
+      "social_url": null,
+      "deck_colors": [
+        "Black",
+        "Blue"
+      ],
+      "player_name": "Pau Aracil Boigues",
+      "result_order": 1,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP05-041:1,OP02-106:4,OP06-050:4,OP03-089:3,ST06-010:2,ST06-008:3,EB01-046:3,OP05-091:4,OP05-093:3,OP02-096:2,OP06-047:1,EB01-049:4,OP04-083:1,OP06-086:4,ST06-015:3,OP02-117:1,OP05-057:4,OP06-056:2,ST06-017:2&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "5e5d4b32-4000-4d7f-a13c-ad7c41e36e8b",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "ST11-001",
+      "placement": 3,
+      "social_url": null,
+      "deck_colors": [
+        "Green"
+      ],
+      "player_name": "Julian Meininger",
+      "result_order": 2,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=ST11-001:1,OP02-034:4,EB01-017:3,OP02-028:4,OP02-036:4,ST11-002:4,ST12-003:2,OP02-040:4,EB01-014:4,OP02-043:2,OP02-041:4,OP01-051:4,ST11-004:4,ST11-003:3,ST11-005:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "e9f9202d-6867-45d3-a334-c77df077d4b4",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP05-041",
+      "placement": 4,
+      "social_url": null,
+      "deck_colors": [
+        "Black",
+        "Blue"
+      ],
+      "player_name": "Antonelo Vukić",
+      "result_order": 3,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP05-041:1,OP02-106:4,OP06-050:4,OP03-089:4,ST06-010:2,ST06-008:3,EB01-046:3,OP05-091:4,OP05-093:3,OP02-096:2,OP02-114:1,EB01-049:4,OP05-051:1,OP06-086:4,ST06-015:4,OP02-117:2,OP05-057:3,OP06-056:2&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "fcdab8a2-509b-4495-a501-67d7eed184ef",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP06-080",
+      "placement": 5,
+      "social_url": null,
+      "deck_colors": [
+        "Black"
+      ],
+      "player_name": "Alex Bairaktaridis",
+      "result_order": 4,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP06-080:1,OP02-106:4,OP06-091:3,OP03-089:4,ST06-010:2,ST06-008:3,ST06-006:2,OP06-081:4,OP06-090:4,OP06-093:4,OP02-114:3,OP05-093:3,OP05-091:2,OP04-083:1,OP06-086:4,ST06-015:4,OP02-117:3&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "a6d5a28c-7cf5-4e40-a50b-028f47913530",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP06-080",
+      "placement": 6,
+      "social_url": null,
+      "deck_colors": [
+        "Black"
+      ],
+      "player_name": "Davide Zavaglia",
+      "result_order": 5,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP06-080:1,OP02-106:4,OP06-091:4,OP03-089:3,ST06-010:2,ST06-008:3,OP06-081:4,OP06-090:4,OP06-093:4,OP05-091:3,OP05-093:3,OP02-114:2,OP04-083:3,OP06-086:4,ST06-015:4,OP02-117:3&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "dbceb250-dacd-4eb5-8efe-0193856bb147",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP06-080",
+      "placement": 7,
+      "social_url": null,
+      "deck_colors": [
+        "Black"
+      ],
+      "player_name": "Keno Mandrysch",
+      "result_order": 6,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP06-080:1,OP02-106:4,OP06-091:4,OP03-089:3,ST06-010:2,EB01-046:2,ST06-006:1,OP06-081:4,OP06-090:4,OP06-093:4,OP05-093:3,OP02-096:2,OP02-114:2,OP05-091:2,OP04-083:2,OP06-086:4,ST06-015:4,OP02-117:3&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "30ebde94-f6a8-4ce3-b770-d33a2e374ee5",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "ST13-003",
+      "placement": 11,
+      "social_url": null,
+      "deck_colors": [
+        "Black",
+        "Yellow"
+      ],
+      "player_name": "Jeremy Wattellier",
+      "result_order": 10,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=ST13-003:1,ST13-013:4,EB01-056:4,OP06-106:4,ST13-007:4,ST13-010:4,ST13-014:3,OP06-093:4,OP04-083:4,ST13-011:4,ST13-008:3,ST13-015:3,OP06-086:4,ST13-019:3,OP05-115:2&type=optcg"
+      ],
+      "deck_type_secondary": null
+    }
+  ]
+}

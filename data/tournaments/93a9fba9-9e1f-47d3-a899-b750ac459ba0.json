@@ -1,0 +1,317 @@
+{
+  "id": "93a9fba9-9e1f-47d3-a899-b750ac459ba0",
+  "game_id": "optcg",
+  "tournament_name": "Japan Season 2 Area Finals",
+  "format": "JPN OP14",
+  "set_group": "OP14",
+  "program_id": null,
+  "start_date": "2026-01-11",
+  "source": "Bandai",
+  "player_count": 240,
+  "rounds": null,
+  "pie_chart_urls": [
+    "tournament-images/optcg/optcg-japan-season-2-area-finals_2026-01-11.webp"
+  ],
+  "video_url": null,
+  "video_label": null,
+  "leader_breakdown": null,
+  "top_cut_breakdown": null,
+  "event_type": "Unofficial Event",
+  "created_at": "2026-03-24T23:15:09.456404+00:00",
+  "tournament_results": [
+    {
+      "id": "161f1197-d54e-4e07-a189-21076aef5c41",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP14-020",
+      "placement": 16,
+      "social_url": null,
+      "deck_colors": [
+        "Green"
+      ],
+      "player_name": "ばく",
+      "result_order": 9,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP14-020:1,OP14-119:3,OP12-034:4,OP14-029:4,ST24-004:4,OP12-037:4,OP13-040:3,OP07-026:3,PRB02-006:4,OP14-039:2,EB01-015:1,OP14-027:1,OP01-057:1,OP04-035:1,ST24-002:4,OP14-032:3,OP14-033:4,OP13-031:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "dbba766e-a8a7-484c-bcc6-fc8a3e4bedef",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP14-020",
+      "placement": 16,
+      "social_url": null,
+      "deck_colors": [
+        "Green"
+      ],
+      "player_name": "うしぺー",
+      "result_order": 10,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP14-020:1,OP14-119:2,OP12-034:4,OP14-029:4,ST24-004:4,OP12-037:4,OP13-040:3,ST02-007:4,OP07-026:3,OP13-031:4,PRB02-006:4,OP14-039:4,OP14-023:2,OP14-033:4,EB01-015:2,OP14-027:2&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "3c2abe8a-3651-4e9f-b858-aa09ab3196a3",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP14-020",
+      "placement": 16,
+      "social_url": null,
+      "deck_colors": [
+        "Green"
+      ],
+      "player_name": "まどか",
+      "result_order": 11,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP14-020:1,OP14-119:2,OP12-034:4,OP14-029:4,ST24-004:4,OP12-037:3,OP13-040:2,ST02-007:4,OP07-026:4,PRB02-006:4,ST16-004:1,OP14-039:3,EB01-015:4,OP14-027:4,OP01-057:1,OP04-035:2,OP06-038:3,OP01-051:1&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "96a053fd-aba8-4192-b720-7f2996ee214a",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP13-002",
+      "placement": 32,
+      "social_url": null,
+      "deck_colors": [
+        "Blue",
+        "Red"
+      ],
+      "player_name": "けんけん",
+      "result_order": 12,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP13-002:1,OP13-042:4,PRB02-008:4,ST22-002:3,ST22-015:4,OP08-047:4,OP13-016:4,OP13-043:4,OP13-054:4,OP04-056:3,OP13-007:2,OP10-045:2,OP06-047:2,OP09-118:1,ST23-001:2,OP02-008:2,OP03-003:1,OP08-040:2,OP13-046:1,ST03-009:1&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "770f5495-d28a-4ad2-ab49-709cc24c18ef",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP13-002",
+      "placement": 32,
+      "social_url": null,
+      "deck_colors": [
+        "Blue",
+        "Red"
+      ],
+      "player_name": "ぼん",
+      "result_order": 13,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP13-002:1,OP13-042:4,PRB02-008:3,ST22-002:4,ST22-015:4,OP08-047:3,OP13-016:4,OP13-043:4,OP13-054:4,OP04-056:3,OP01-029:3,OP13-007:3,OP10-045:3,OP01-027:2,OP13-046:3,OP02-008:3&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "57d1c0df-5835-4ac3-8445-2fa3db5ad21a",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP14-020",
+      "placement": 32,
+      "social_url": null,
+      "deck_colors": [
+        "Green"
+      ],
+      "player_name": "子犬",
+      "result_order": 14,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP14-020:1,OP14-119:3,OP12-034:4,OP14-029:4,ST24-004:4,OP12-037:2,OP13-040:3,OP13-031:3,PRB02-006:4,OP14-039:4,OP14-033:2,ST24-002:4,EB01-015:3,OP12-118:3,OP14-027:3,OP06-038:2,OP04-035:1,OP01-057:1&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "02562d57-b9c5-4b00-bf9c-03545da9d744",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP14-020",
+      "placement": 32,
+      "social_url": null,
+      "deck_colors": [
+        "Green"
+      ],
+      "player_name": "カナ",
+      "result_order": 15,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP14-020:1,OP14-119:4,OP12-034:4,OP14-029:4,ST24-004:3,OP12-037:2,OP13-040:4,ST02-007:4,OP07-026:4,OP13-031:4,PRB02-006:4,ST16-004:1,OP14-039:4,OP14-023:4,OP14-033:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "f05bc4de-4bfb-4b8e-8d9a-6f3185a5257c",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP13-002",
+      "placement": 16,
+      "social_url": null,
+      "deck_colors": [
+        "Blue",
+        "Red"
+      ],
+      "player_name": "_Nukesaku_",
+      "result_order": 8,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP13-002:1,OP13-042:4,PRB02-008:4,ST22-002:4,ST22-015:4,OP08-047:4,OP13-016:4,OP13-043:4,OP13-054:4,OP04-056:3,OP13-007:3,OP10-045:3,OP01-027:1,OP02-013:1,OP02-004:1,OP06-047:1,OP09-118:2,ST23-001:2,OP02-008:1&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "c5c75951-0c6f-43bf-a5a9-3c5411ef0f48",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP14-020",
+      "placement": 1,
+      "social_url": null,
+      "deck_colors": [
+        "Green"
+      ],
+      "player_name": "つー",
+      "result_order": 0,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP14-020:1,OP14-119:3,OP12-034:4,OP14-033:3,OP14-023:4,OP10-032:4,OP14-029:4,OP08-023:4,OP14-027:4,ST24-004:4,OP06-038:4,OP12-037:3,OP13-040:3,OP04-035:2,OP14-039:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "7276330f-01e2-4625-9067-aa188f184bbb",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP14-020",
+      "placement": 2,
+      "social_url": null,
+      "deck_colors": [
+        "Green"
+      ],
+      "player_name": "松",
+      "result_order": 1,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP14-020:1,OP14-119:1,OP12-034:4,OP14-029:4,OP14-027:4,ST24-004:4,OP06-038:4,OP12-037:3,OP13-040:4,ST02-007:4,OP07-026:2,OP12-118:2,OP13-031:2,ST24-002:4,EB01-015:4,PRB02-006:3,ST16-004:1&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "c0158171-19ed-4e8b-95c8-5c2434193c82",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP14-041",
+      "placement": 4,
+      "social_url": null,
+      "deck_colors": [
+        "Blue",
+        "Yellow"
+      ],
+      "player_name": "トト&この・ちっち",
+      "result_order": 2,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP14-103:3,OP14-113:4,OP14-114:4,OP14-105:4,OP14-107:4,OP14-108:3,OP06-106:4,OP14-041:1,OP14-112:4,ST17-004:4,EB03-053:4,OP12-119:4,OP06-047:2,OP07-057:2,OP07-056:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "2003e2c6-826c-4a7f-8e32-e1ae405c3aab",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP14-041",
+      "placement": 4,
+      "social_url": null,
+      "deck_colors": [
+        "Blue",
+        "Yellow"
+      ],
+      "player_name": "Ebisui",
+      "result_order": 3,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP14-103:3,OP14-113:4,OP14-114:4,OP14-105:4,OP14-107:4,OP14-108:4,OP06-106:4,OP14-041:1,OP14-112:4,ST17-004:3,OP12-119:4,OP06-047:4,OP07-057:3,OP07-056:3,OP14-118:2&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "7d2edfb0-508e-4dfb-b6a5-474ad51036cc",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP13-079",
+      "placement": 8,
+      "social_url": null,
+      "deck_colors": [
+        "Black"
+      ],
+      "player_name": "とーじー",
+      "result_order": 4,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP13-079:1,OP13-080:4,OP13-082:4,OP13-083:4,OP13-084:4,OP13-086:4,OP13-089:4,OP13-091:4,OP13-092:4,OP13-098:4,OP13-099:1,OP13-096:4,OP05-097:1,OP13-097:2,OP05-082:2,OP14-096:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "ac059826-7aa8-4f3e-8eb7-e118f8f58b47",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP14-020",
+      "placement": 8,
+      "social_url": null,
+      "deck_colors": [
+        "Green"
+      ],
+      "player_name": "いるか",
+      "result_order": 5,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP14-020:1,OP14-119:2,OP12-034:4,OP14-029:4,ST24-004:4,OP12-037:3,OP13-040:2,OP07-026:3,OP13-031:4,OP14-039:4,OP14-023:2,OP14-033:4,OP14-027:1,ST02-007:4,EB01-015:2,ST24-002:2,PRB02-006:4,OP01-057:1&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "6c3054ab-5f4f-47b5-b1d3-b7e067436eac",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP12-041",
+      "placement": 16,
+      "social_url": null,
+      "deck_colors": [
+        "Blue",
+        "Purple"
+      ],
+      "player_name": "しょー",
+      "result_order": 6,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP13-043:3,OP12-070:4,OP12-041:1,OP03-044:3,OP12-071:3,OP12-063:2,EB03-031:4,OP02-068:1,OP12-059:4,OP11-060:4,OP12-079:4,OP09-078:4,OP12-060:4,OP12-078:1,OP04-056:2,OP06-058:2,OP12-066:2,OP11-061:1,OP13-076:1,ST18-001:1&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "fd0543c9-a521-4f8c-a395-3f731e31b8aa",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP14-020",
+      "placement": 16,
+      "social_url": null,
+      "deck_colors": [
+        "Green"
+      ],
+      "player_name": "Luka",
+      "result_order": 7,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP14-020:1,OP14-119:3,OP12-034:4,OP14-029:4,ST24-004:4,OP12-037:4,OP13-040:2,OP07-026:3,OP13-031:4,PRB02-006:4,OP14-039:4,OP14-023:4,OP14-033:4,ST24-002:4,OP06-038:1,OP04-035:1&type=optcg"
+      ],
+      "deck_type_secondary": null
+    }
+  ]
+}

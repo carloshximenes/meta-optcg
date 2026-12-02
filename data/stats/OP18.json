@@ -1,0 +1,2905 @@
+{
+ "format": "OP18",
+ "minCoverage": 0.9,
+ "tournaments": 11,
+ "lastTournamentDate": "2026-12-01",
+ "leaders": [
+  {
+   "leader": "OP09-042",
+   "participations": 219,
+   "participationsBase": 202,
+   "topCut": 31,
+   "top32": 10,
+   "top16": 20,
+   "top8": 19,
+   "top4": 8,
+   "wins": 3,
+   "conversion": 0.104,
+   "name": "Buggy"
+  },
+  {
+   "leader": "OP17-039",
+   "participations": 191,
+   "participationsBase": 173,
+   "topCut": 20,
+   "top32": 6,
+   "top16": 10,
+   "top8": 11,
+   "top4": 5,
+   "wins": 1,
+   "conversion": 0.0809,
+   "name": "Rocks.D.Xebec"
+  },
+  {
+   "leader": "OP18-060",
+   "participations": 131,
+   "participationsBase": 119,
+   "topCut": 19,
+   "top32": 1,
+   "top16": 13,
+   "top8": 12,
+   "top4": 4,
+   "wins": 3,
+   "conversion": 0.1513,
+   "name": "Saint Gunko"
+  },
+  {
+   "leader": "ST10-002",
+   "participations": 109,
+   "participationsBase": 100,
+   "topCut": 17,
+   "top32": 5,
+   "top16": 11,
+   "top8": 7,
+   "top4": 3,
+   "wins": 0,
+   "conversion": 0.12,
+   "name": "Monkey.D.Luffy"
+  },
+  {
+   "leader": "OP15-058",
+   "participations": 65,
+   "participationsBase": 59,
+   "topCut": 16,
+   "top32": 6,
+   "top16": 7,
+   "top8": 9,
+   "top4": 5,
+   "wins": 1,
+   "conversion": 0.1695,
+   "name": "Enel"
+  },
+  {
+   "leader": "OP18-021",
+   "participations": 77,
+   "participationsBase": 77,
+   "topCut": 11,
+   "top32": 1,
+   "top16": 4,
+   "top8": 10,
+   "top4": 6,
+   "wins": 2,
+   "conversion": 0.1299,
+   "name": "Franky"
+  },
+  {
+   "leader": "OP13-001",
+   "participations": 44,
+   "participationsBase": 40,
+   "topCut": 7,
+   "top32": 1,
+   "top16": 3,
+   "top8": 5,
+   "top4": 2,
+   "wins": 0,
+   "conversion": 0.15,
+   "name": "Monkey.D.Luffy"
+  },
+  {
+   "leader": "EB05-010",
+   "participations": 48,
+   "participationsBase": 44,
+   "topCut": 5,
+   "top32": 1,
+   "top16": 1,
+   "top8": 4,
+   "top4": 2,
+   "wins": 0,
+   "conversion": 0.0909,
+   "name": "Nico Robin"
+  },
+  {
+   "leader": "OP14-001",
+   "participations": 37,
+   "participationsBase": 37,
+   "topCut": 2,
+   "top32": 0,
+   "top16": 2,
+   "top8": 0,
+   "top4": 0,
+   "wins": 0,
+   "conversion": 0.0541,
+   "name": "Trafalgar Law"
+  },
+  {
+   "leader": "OP18-079",
+   "participations": 30,
+   "participationsBase": 30,
+   "topCut": 2,
+   "top32": 0,
+   "top16": 0,
+   "top8": 2,
+   "top4": 2,
+   "wins": 1,
+   "conversion": 0.0667,
+   "name": "Spandam"
+  },
+  {
+   "leader": "ST30-001",
+   "participations": 2,
+   "participationsBase": 2,
+   "topCut": 2,
+   "top32": 0,
+   "top16": 2,
+   "top8": 0,
+   "top4": 0,
+   "wins": 0,
+   "conversion": 1,
+   "name": "Luffy & Ace"
+  },
+  {
+   "leader": "OP11-040",
+   "participations": 0,
+   "participationsBase": 0,
+   "topCut": 2,
+   "top32": 0,
+   "top16": 2,
+   "top8": 2,
+   "top4": 2,
+   "wins": 0,
+   "conversion": null,
+   "name": "Monkey.D.Luffy"
+  },
+  {
+   "leader": "OP13-004",
+   "participations": 26,
+   "participationsBase": 26,
+   "topCut": 1,
+   "top32": 0,
+   "top16": 0,
+   "top8": 1,
+   "top4": 1,
+   "wins": 0,
+   "conversion": 0.0385,
+   "name": "Sabo"
+  },
+  {
+   "leader": "OP18-041",
+   "participations": 12,
+   "participationsBase": 12,
+   "topCut": 1,
+   "top32": 0,
+   "top16": 1,
+   "top8": 1,
+   "top4": 1,
+   "wins": 0,
+   "conversion": 0.0833,
+   "name": "Ms. All Sunday"
+  },
+  {
+   "leader": "OP18-022",
+   "participations": 6,
+   "participationsBase": 6,
+   "topCut": 1,
+   "top32": 0,
+   "top16": 1,
+   "top8": 1,
+   "top4": 0,
+   "wins": 0,
+   "conversion": 0.1667,
+   "name": "Monkey.D.Luffy"
+  },
+  {
+   "leader": "OP12-061",
+   "participations": 3,
+   "participationsBase": 3,
+   "topCut": 1,
+   "top32": 1,
+   "top16": 0,
+   "top8": 0,
+   "top4": 0,
+   "wins": 0,
+   "conversion": 0,
+   "name": "Donquixote Rosinante"
+  },
+  {
+   "leader": "OP11-041",
+   "participations": 0,
+   "participationsBase": 0,
+   "topCut": 1,
+   "top32": 0,
+   "top16": 1,
+   "top8": 1,
+   "top4": 1,
+   "wins": 0,
+   "conversion": null,
+   "name": "Nami"
+  },
+  {
+   "leader": "OP12-081",
+   "participations": 0,
+   "participationsBase": 0,
+   "topCut": 1,
+   "top32": 0,
+   "top16": 1,
+   "top8": 0,
+   "top4": 0,
+   "wins": 0,
+   "conversion": null,
+   "name": "Koala"
+  },
+  {
+   "leader": "EB02-010",
+   "participations": 0,
+   "participationsBase": 0,
+   "topCut": 1,
+   "top32": 0,
+   "top16": 1,
+   "top8": 0,
+   "top4": 0,
+   "wins": 0,
+   "conversion": null,
+   "name": "Monkey.D.Luffy"
+  },
+  {
+   "leader": "OP16-041",
+   "participations": 0,
+   "participationsBase": 0,
+   "topCut": 1,
+   "top32": 0,
+   "top16": 0,
+   "top8": 1,
+   "top4": 0,
+   "wins": 0,
+   "conversion": null,
+   "name": "Buggy"
+  },
+  {
+   "leader": "OP17-001",
+   "participations": 0,
+   "participationsBase": 0,
+   "topCut": 1,
+   "top32": 0,
+   "top16": 0,
+   "top8": 1,
+   "top4": 1,
+   "wins": 0,
+   "conversion": null,
+   "name": "Edward.Newgate"
+  },
+  {
+   "leader": "OP11-022",
+   "participations": 0,
+   "participationsBase": 0,
+   "topCut": 1,
+   "top32": 0,
+   "top16": 0,
+   "top8": 1,
+   "top4": 1,
+   "wins": 0,
+   "conversion": null,
+   "name": "Shirahoshi"
+  },
+  {
+   "leader": "OP17-049",
+   "participations": 13,
+   "participationsBase": 13,
+   "topCut": 0,
+   "top32": 0,
+   "top16": 0,
+   "top8": 0,
+   "top4": 0,
+   "wins": 0,
+   "conversion": 0,
+   "name": "Charlotte Linlin"
+  },
+  {
+   "leader": "OP17-058",
+   "participations": 2,
+   "participationsBase": 2,
+   "topCut": 0,
+   "top32": 0,
+   "top16": 0,
+   "top8": 0,
+   "top4": 0,
+   "wins": 0,
+   "conversion": 0,
+   "name": "Kaido"
+  },
+  {
+   "leader": "OP17-020",
+   "participations": 2,
+   "participationsBase": 2,
+   "topCut": 0,
+   "top32": 0,
+   "top16": 0,
+   "top8": 0,
+   "top4": 0,
+   "wins": 0,
+   "conversion": 0,
+   "name": "Shanks"
+  }
+ ],
+ "consensus": {
+  "OP09-042": {
+   "decks": 26,
+   "cards": [
+    {
+     "code": "EB05-021",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Alvida"
+    },
+    {
+     "code": "OP09-056",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Mr.3(Galdino)"
+    },
+    {
+     "code": "OP09-057",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Cross Guild"
+    },
+    {
+     "code": "OP16-056",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Mr.3(Galdino)"
+    },
+    {
+     "code": "ST25-003",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Crocodile & Mihawk"
+    },
+    {
+     "code": "OP09-048",
+     "inclusion": 1,
+     "avgCopies": 3.96,
+     "name": "Dracule Mihawk"
+    },
+    {
+     "code": "ST25-005",
+     "inclusion": 1,
+     "avgCopies": 3.92,
+     "name": "Mohji"
+    },
+    {
+     "code": "OP09-051",
+     "inclusion": 1,
+     "avgCopies": 3.81,
+     "name": "Buggy"
+    },
+    {
+     "code": "ST25-002",
+     "inclusion": 0.9615,
+     "avgCopies": 3.96,
+     "name": "Cabaji"
+    },
+    {
+     "code": "OP18-047",
+     "inclusion": 0.6154,
+     "avgCopies": 3,
+     "name": "Mr.1 (Daz.Bonez)"
+    },
+    {
+     "code": "OP18-059",
+     "inclusion": 0.6154,
+     "avgCopies": 2.44,
+     "name": "I Pray For Your Success."
+    },
+    {
+     "code": "ST25-004",
+     "inclusion": 0.5,
+     "avgCopies": 3.62,
+     "name": "Buggy"
+    },
+    {
+     "code": "ST25-001",
+     "inclusion": 0.5,
+     "avgCopies": 3,
+     "name": "Alvida"
+    },
+    {
+     "code": "OP18-051",
+     "inclusion": 0.5,
+     "avgCopies": 2,
+     "name": "Mr.4 & Miss.MerryChristmas"
+    },
+    {
+     "code": "P-084",
+     "inclusion": 0.5,
+     "avgCopies": 1.31,
+     "name": "Buggy"
+    },
+    {
+     "code": "OP16-051",
+     "inclusion": 0.4615,
+     "avgCopies": 2.42,
+     "name": "Mohji & Cabaji"
+    },
+    {
+     "code": "OP09-060",
+     "inclusion": 0.3462,
+     "avgCopies": 2.78,
+     "name": "Emptee Bluffs Island"
+    },
+    {
+     "code": "OP16-058",
+     "inclusion": 0.3077,
+     "avgCopies": 2.5,
+     "name": "The Prisoners Are Rioting!!"
+    },
+    {
+     "code": "EB02-031",
+     "inclusion": 0.3077,
+     "avgCopies": 2.13,
+     "name": "Hope"
+    },
+    {
+     "code": "OP12-049",
+     "inclusion": 0.2308,
+     "avgCopies": 2.33,
+     "name": "Buggy"
+    },
+    {
+     "code": "OP17-054",
+     "inclusion": 0.1923,
+     "avgCopies": 1.6,
+     "name": "Miss Buckingham Stussy"
+    },
+    {
+     "code": "OP18-053",
+     "inclusion": 0.1538,
+     "avgCopies": 2.5,
+     "name": "Mr.7 & Miss.Father'sDay"
+    },
+    {
+     "code": "ST33-004",
+     "inclusion": 0.1154,
+     "avgCopies": 4,
+     "name": "Borsalino"
+    },
+    {
+     "code": "OP06-058",
+     "inclusion": 0.1154,
+     "avgCopies": 2,
+     "name": "Gravity Blade Raging Tiger"
+    },
+    {
+     "code": "EB05-028",
+     "inclusion": 0.1154,
+     "avgCopies": 1.33,
+     "name": "Boa Hancock"
+    },
+    {
+     "code": "OP17-050",
+     "inclusion": 0.0385,
+     "avgCopies": 4,
+     "name": "Streusen"
+    },
+    {
+     "code": "ST33-003",
+     "inclusion": 0.0385,
+     "avgCopies": 4,
+     "name": "Smoker"
+    },
+    {
+     "code": "OP12-051",
+     "inclusion": 0.0385,
+     "avgCopies": 2,
+     "name": "Hina"
+    },
+    {
+     "code": "OP16-054",
+     "inclusion": 0.0385,
+     "avgCopies": 2,
+     "name": "Mr.1(Daz.Bonez)"
+    },
+    {
+     "code": "OP17-046",
+     "inclusion": 0.0385,
+     "avgCopies": 2,
+     "name": "Gloriosa"
+    },
+    {
+     "code": "OP02-068",
+     "inclusion": 0.0385,
+     "avgCopies": 1,
+     "name": "Gum-Gum Rain"
+    },
+    {
+     "code": "ST22-009",
+     "inclusion": 0.0385,
+     "avgCopies": 1,
+     "name": "Vista"
+    }
+   ]
+  },
+  "OP17-039": {
+   "decks": 19,
+   "cards": [
+    {
+     "code": "OP17-040",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Edward.Newgate"
+    },
+    {
+     "code": "OP17-045",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Kyo"
+    },
+    {
+     "code": "OP17-046",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Gloriosa"
+    },
+    {
+     "code": "OP17-048",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Shiki"
+    },
+    {
+     "code": "OP17-049",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Charlotte Linlin"
+    },
+    {
+     "code": "OP17-054",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Miss Buckingham Stussy"
+    },
+    {
+     "code": "OP17-055",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "There's No Authority in the World That Lasts Forever!!!"
+    },
+    {
+     "code": "OP17-056",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Rocks Pirates"
+    },
+    {
+     "code": "OP17-118",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Rocks.D.Xebec"
+    },
+    {
+     "code": "OP17-052",
+     "inclusion": 1,
+     "avgCopies": 3.53,
+     "name": "Don Marlon"
+    },
+    {
+     "code": "OP08-051",
+     "inclusion": 1,
+     "avgCopies": 3.26,
+     "name": "Buckin"
+    },
+    {
+     "code": "OP17-042",
+     "inclusion": 1,
+     "avgCopies": 2.58,
+     "name": "Kaido"
+    },
+    {
+     "code": "OP17-050",
+     "inclusion": 0.8421,
+     "avgCopies": 2.38,
+     "name": "Streusen"
+    },
+    {
+     "code": "OP17-044",
+     "inclusion": 0.8421,
+     "avgCopies": 2.13,
+     "name": "Captain John"
+    },
+    {
+     "code": "EB05-028",
+     "inclusion": 0.4737,
+     "avgCopies": 1,
+     "name": "Boa Hancock"
+    },
+    {
+     "code": "OP17-041",
+     "inclusion": 0.1053,
+     "avgCopies": 2,
+     "name": "Wang Zhi"
+    },
+    {
+     "code": "OP14-049",
+     "inclusion": 0.1053,
+     "avgCopies": 1,
+     "name": "Jinbe"
+    },
+    {
+     "code": "EB02-030",
+     "inclusion": 0.0526,
+     "avgCopies": 1,
+     "name": "And That's When Somebody Makes Fun of Their Friend's Dream!!!!"
+    }
+   ]
+  },
+  "OP18-060": {
+   "decks": 19,
+   "cards": [
+    {
+     "code": "OP18-093",
+     "inclusion": 1,
+     "avgCopies": 5.32,
+     "name": "Sleeptids"
+    },
+    {
+     "code": "OP18-083",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Saint Killingham"
+    },
+    {
+     "code": "OP18-084",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Saint Gunko"
+    },
+    {
+     "code": "OP18-097",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Abyss Pentagram"
+    },
+    {
+     "code": "OP18-119",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Saint Shamrock"
+    },
+    {
+     "code": "OP18-064",
+     "inclusion": 1,
+     "avgCopies": 3.95,
+     "name": "Saint Killingham"
+    },
+    {
+     "code": "OP18-085",
+     "inclusion": 1,
+     "avgCopies": 3.95,
+     "name": "Cerberus"
+    },
+    {
+     "code": "OP18-096",
+     "inclusion": 1,
+     "avgCopies": 3.95,
+     "name": "I'll Make the Call"
+    },
+    {
+     "code": "OP18-095",
+     "inclusion": 1,
+     "avgCopies": 3.89,
+     "name": "I'm Late, I'm Very Late!!"
+    },
+    {
+     "code": "OP18-088",
+     "inclusion": 1,
+     "avgCopies": 3.42,
+     "name": "Saint Sommers"
+    },
+    {
+     "code": "OP18-065",
+     "inclusion": 1,
+     "avgCopies": 2.42,
+     "name": "Saint Gunko"
+    },
+    {
+     "code": "OP15-078",
+     "inclusion": 0.6316,
+     "avgCopies": 3.33,
+     "name": "Mamaragan"
+    },
+    {
+     "code": "OP13-091",
+     "inclusion": 0.5789,
+     "avgCopies": 1.18,
+     "name": "St. Marcus Mars"
+    },
+    {
+     "code": "OP05-077",
+     "inclusion": 0.3158,
+     "avgCopies": 3.17,
+     "name": "Gamma Knife"
+    },
+    {
+     "code": "EB05-034",
+     "inclusion": 0.3158,
+     "avgCopies": 1.33,
+     "name": "Sugar"
+    },
+    {
+     "code": "OP13-089",
+     "inclusion": 0.3158,
+     "avgCopies": 1.17,
+     "name": "St. Topman Warcury"
+    },
+    {
+     "code": "OP15-077",
+     "inclusion": 0.2632,
+     "avgCopies": 2.4,
+     "name": "Lightning Dragon"
+    },
+    {
+     "code": "OP17-095",
+     "inclusion": 0.2632,
+     "avgCopies": 2.4,
+     "name": "Roronoa Zoro"
+    },
+    {
+     "code": "OP13-096",
+     "inclusion": 0.2632,
+     "avgCopies": 1.8,
+     "name": "The Five Elders Are at Your Service!!!"
+    },
+    {
+     "code": "OP07-076",
+     "inclusion": 0.1579,
+     "avgCopies": 1,
+     "name": "Slow-Slow Beam Sword"
+    },
+    {
+     "code": "EB05-047",
+     "inclusion": 0.1053,
+     "avgCopies": 2,
+     "name": "Ripley"
+    },
+    {
+     "code": "OP05-119",
+     "inclusion": 0.1053,
+     "avgCopies": 1,
+     "name": "Monkey.D.Luffy"
+    },
+    {
+     "code": "OP14-096",
+     "inclusion": 0.0526,
+     "avgCopies": 2,
+     "name": "Ground Death"
+    },
+    {
+     "code": "OP09-097",
+     "inclusion": 0.0526,
+     "avgCopies": 1,
+     "name": "Black Vortex"
+    },
+    {
+     "code": "OP13-076",
+     "inclusion": 0.0526,
+     "avgCopies": 1,
+     "name": "Divine Departure"
+    },
+    {
+     "code": "OP14-069",
+     "inclusion": 0.0526,
+     "avgCopies": 1,
+     "name": "Donquixote Doflamingo"
+    },
+    {
+     "code": "ST34-004",
+     "inclusion": 0.0526,
+     "avgCopies": 1,
+     "name": "Charlotte Linlin"
+    }
+   ]
+  },
+  "ST10-002": {
+   "decks": 17,
+   "cards": [
+    {
+     "code": "EB04-007",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Roronoa Zoro"
+    },
+    {
+     "code": "EB05-033",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Nico Robin"
+    },
+    {
+     "code": "OP01-016",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Nami"
+    },
+    {
+     "code": "OP05-119",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Monkey.D.Luffy"
+    },
+    {
+     "code": "OP17-074",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Yamato"
+    },
+    {
+     "code": "ST31-005",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Thousand Sunny"
+    },
+    {
+     "code": "OP09-078",
+     "inclusion": 1,
+     "avgCopies": 3.82,
+     "name": "Gum-Gum Giant"
+    },
+    {
+     "code": "EB01-061",
+     "inclusion": 1,
+     "avgCopies": 3.76,
+     "name": "Mr.2.Bon.Kurei(Bentham)"
+    },
+    {
+     "code": "ST18-001",
+     "inclusion": 1,
+     "avgCopies": 3.12,
+     "name": "Uso-Hachi"
+    },
+    {
+     "code": "P-107",
+     "inclusion": 1,
+     "avgCopies": 2.47,
+     "name": "Gol.D.Roger"
+    },
+    {
+     "code": "ST21-003",
+     "inclusion": 1,
+     "avgCopies": 2.18,
+     "name": "Sanji"
+    },
+    {
+     "code": "OP15-078",
+     "inclusion": 0.9412,
+     "avgCopies": 4,
+     "name": "Mamaragan"
+    },
+    {
+     "code": "EB04-002",
+     "inclusion": 0.8824,
+     "avgCopies": 3.13,
+     "name": "Jewelry Bonney"
+    },
+    {
+     "code": "OP05-067",
+     "inclusion": 0.8824,
+     "avgCopies": 2.73,
+     "name": "Zoro-Juurou"
+    },
+    {
+     "code": "OP13-016",
+     "inclusion": 0.1765,
+     "avgCopies": 2.67,
+     "name": "Monkey.D.Garp"
+    },
+    {
+     "code": "EB02-061",
+     "inclusion": 0.1765,
+     "avgCopies": 1,
+     "name": "Monkey.D.Luffy"
+    },
+    {
+     "code": "OP09-004",
+     "inclusion": 0.1176,
+     "avgCopies": 2,
+     "name": "Shanks"
+    },
+    {
+     "code": "OP07-076",
+     "inclusion": 0.1176,
+     "avgCopies": 1,
+     "name": "Slow-Slow Beam Sword"
+    },
+    {
+     "code": "OP09-118",
+     "inclusion": 0.1176,
+     "avgCopies": 1,
+     "name": "Gol.D.Roger"
+    },
+    {
+     "code": "PRB02-012",
+     "inclusion": 0.0588,
+     "avgCopies": 4,
+     "name": "Nami"
+    },
+    {
+     "code": "OP18-078",
+     "inclusion": 0.0588,
+     "avgCopies": 3,
+     "name": "Mini-Merry"
+    },
+    {
+     "code": "ST31-004",
+     "inclusion": 0.0588,
+     "avgCopies": 2,
+     "name": "Monkey.D.Luffy"
+    },
+    {
+     "code": "OP08-076",
+     "inclusion": 0.0588,
+     "avgCopies": 1,
+     "name": "It's to Die For..."
+    }
+   ]
+  },
+  "OP15-058": {
+   "decks": 16,
+   "cards": [
+    {
+     "code": "OP12-071",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Charlotte Pudding"
+    },
+    {
+     "code": "OP15-061",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Ohm"
+    },
+    {
+     "code": "OP15-067",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Shura"
+    },
+    {
+     "code": "OP15-075",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "El Thor"
+    },
+    {
+     "code": "OP15-076",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Lightning Beast Kiten"
+    },
+    {
+     "code": "OP15-078",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Mamaragan"
+    },
+    {
+     "code": "OP15-077",
+     "inclusion": 1,
+     "avgCopies": 3.94,
+     "name": "Lightning Dragon"
+    },
+    {
+     "code": "OP15-118",
+     "inclusion": 1,
+     "avgCopies": 3.94,
+     "name": "Enel"
+    },
+    {
+     "code": "OP15-074",
+     "inclusion": 1,
+     "avgCopies": 3.25,
+     "name": "Varie"
+    },
+    {
+     "code": "ST10-010",
+     "inclusion": 1,
+     "avgCopies": 2.88,
+     "name": "Trafalgar Law"
+    },
+    {
+     "code": "OP15-066",
+     "inclusion": 1,
+     "avgCopies": 2.75,
+     "name": "Satori"
+    },
+    {
+     "code": "OP05-077",
+     "inclusion": 1,
+     "avgCopies": 2.69,
+     "name": "Gamma Knife"
+    },
+    {
+     "code": "OP10-067",
+     "inclusion": 1,
+     "avgCopies": 1.75,
+     "name": "Senor Pink"
+    },
+    {
+     "code": "OP13-076",
+     "inclusion": 0.9375,
+     "avgCopies": 1.07,
+     "name": "Divine Departure"
+    },
+    {
+     "code": "OP09-072",
+     "inclusion": 0.625,
+     "avgCopies": 1.6,
+     "name": "Franky"
+    },
+    {
+     "code": "OP15-071",
+     "inclusion": 0.375,
+     "avgCopies": 3.33,
+     "name": "Holly"
+    },
+    {
+     "code": "OP12-063",
+     "inclusion": 0.3125,
+     "avgCopies": 2.6,
+     "name": "Vinsmoke Reiju"
+    },
+    {
+     "code": "OP09-077",
+     "inclusion": 0.25,
+     "avgCopies": 1.25,
+     "name": "Gum-Gum Lightning"
+    },
+    {
+     "code": "OP07-064",
+     "inclusion": 0.1875,
+     "avgCopies": 1.33,
+     "name": "Sanji"
+    },
+    {
+     "code": "OP18-064",
+     "inclusion": 0.125,
+     "avgCopies": 1,
+     "name": "Saint Killingham"
+    },
+    {
+     "code": "OP15-060",
+     "inclusion": 0.0625,
+     "avgCopies": 1,
+     "name": "Enel"
+    }
+   ]
+  },
+  "OP18-021": {
+   "decks": 11,
+   "cards": [
+    {
+     "code": "EB02-017",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Nami"
+    },
+    {
+     "code": "OP18-034",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Franky"
+    },
+    {
+     "code": "OP18-061",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Iceburg"
+    },
+    {
+     "code": "OP18-076",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Shark Submerge 3"
+    },
+    {
+     "code": "OP18-078",
+     "inclusion": 1,
+     "avgCopies": 3.91,
+     "name": "Mini-Merry"
+    },
+    {
+     "code": "OP18-075",
+     "inclusion": 0.9091,
+     "avgCopies": 3.8,
+     "name": "Thousand Sunny"
+    },
+    {
+     "code": "OP09-078",
+     "inclusion": 0.9091,
+     "avgCopies": 3.3,
+     "name": "Gum-Gum Giant"
+    },
+    {
+     "code": "OP18-038",
+     "inclusion": 0.8182,
+     "avgCopies": 3.44,
+     "name": "Shoot Down That Flag."
+    },
+    {
+     "code": "OP18-027",
+     "inclusion": 0.7273,
+     "avgCopies": 3.88,
+     "name": "Zoro & Sogeking"
+    },
+    {
+     "code": "EB02-035",
+     "inclusion": 0.5455,
+     "avgCopies": 4,
+     "name": "Sanji & Pudding"
+    },
+    {
+     "code": "OP15-078",
+     "inclusion": 0.5455,
+     "avgCopies": 4,
+     "name": "Mamaragan"
+    },
+    {
+     "code": "OP18-077",
+     "inclusion": 0.5455,
+     "avgCopies": 3.83,
+     "name": "White Hobby Horse 1"
+    },
+    {
+     "code": "OP18-072",
+     "inclusion": 0.5455,
+     "avgCopies": 3.67,
+     "name": "The Franky Family"
+    },
+    {
+     "code": "EB02-061",
+     "inclusion": 0.5455,
+     "avgCopies": 1.83,
+     "name": "Monkey.D.Luffy"
+    },
+    {
+     "code": "OP18-118",
+     "inclusion": 0.4545,
+     "avgCopies": 3.8,
+     "name": "Monkey.D.Luffy"
+    },
+    {
+     "code": "OP18-031",
+     "inclusion": 0.4545,
+     "avgCopies": 2.4,
+     "name": "Nico Robin"
+    },
+    {
+     "code": "OP18-070",
+     "inclusion": 0.4545,
+     "avgCopies": 2,
+     "name": "Tom"
+    },
+    {
+     "code": "OP08-067",
+     "inclusion": 0.3636,
+     "avgCopies": 4,
+     "name": "Charlotte Pudding"
+    },
+    {
+     "code": "PRB02-005",
+     "inclusion": 0.3636,
+     "avgCopies": 3.75,
+     "name": "Monkey.D.Luffy"
+    },
+    {
+     "code": "OP17-022",
+     "inclusion": 0.2727,
+     "avgCopies": 4,
+     "name": "Shanks"
+    },
+    {
+     "code": "OP15-032",
+     "inclusion": 0.1818,
+     "avgCopies": 1.5,
+     "name": "Brook"
+    },
+    {
+     "code": "ST18-004",
+     "inclusion": 0.0909,
+     "avgCopies": 4,
+     "name": "Zoro-Juurou"
+    },
+    {
+     "code": "OP18-040",
+     "inclusion": 0.0909,
+     "avgCopies": 2,
+     "name": "Diable Jambe Flambé Shot"
+    },
+    {
+     "code": "OP12-037",
+     "inclusion": 0.0909,
+     "avgCopies": 1,
+     "name": "Demon Aura Nine Sword Style Asura Blades Drawn Dead Man's Game"
+    }
+   ]
+  },
+  "OP13-001": {
+   "decks": 7,
+   "cards": [
+    {
+     "code": "EB02-017",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Nami"
+    },
+    {
+     "code": "EB04-007",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Roronoa Zoro"
+    },
+    {
+     "code": "OP01-016",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Nami"
+    },
+    {
+     "code": "OP05-038",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Charlestone"
+    },
+    {
+     "code": "OP14-031",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Nami"
+    },
+    {
+     "code": "OP18-031",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Nico Robin"
+    },
+    {
+     "code": "ST31-005",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Thousand Sunny"
+    },
+    {
+     "code": "OP18-118",
+     "inclusion": 1,
+     "avgCopies": 3.86,
+     "name": "Monkey.D.Luffy"
+    },
+    {
+     "code": "OP13-027",
+     "inclusion": 1,
+     "avgCopies": 3.71,
+     "name": "Sanji"
+    },
+    {
+     "code": "OP15-032",
+     "inclusion": 1,
+     "avgCopies": 1.71,
+     "name": "Brook"
+    },
+    {
+     "code": "OP12-037",
+     "inclusion": 0.8571,
+     "avgCopies": 1.67,
+     "name": "Demon Aura Nine Sword Style Asura Blades Drawn Dead Man's Game"
+    },
+    {
+     "code": "ST21-003",
+     "inclusion": 0.7143,
+     "avgCopies": 2.8,
+     "name": "Sanji"
+    },
+    {
+     "code": "OP18-034",
+     "inclusion": 0.7143,
+     "avgCopies": 2.6,
+     "name": "Franky"
+    },
+    {
+     "code": "OP18-026",
+     "inclusion": 0.5714,
+     "avgCopies": 4,
+     "name": "Sanji"
+    },
+    {
+     "code": "EB04-002",
+     "inclusion": 0.5714,
+     "avgCopies": 3,
+     "name": "Jewelry Bonney"
+    },
+    {
+     "code": "OP18-027",
+     "inclusion": 0.5714,
+     "avgCopies": 2,
+     "name": "Zoro & Sogeking"
+    },
+    {
+     "code": "OP08-036",
+     "inclusion": 0.4286,
+     "avgCopies": 2.33,
+     "name": "Electrical Luna"
+    },
+    {
+     "code": "OP01-055",
+     "inclusion": 0.1429,
+     "avgCopies": 2,
+     "name": "You Can Be My Samurai!!"
+    },
+    {
+     "code": "OP13-007",
+     "inclusion": 0.1429,
+     "avgCopies": 2,
+     "name": "Ace & Sabo & Luffy"
+    },
+    {
+     "code": "OP13-040",
+     "inclusion": 0.1429,
+     "avgCopies": 2,
+     "name": "I Know You're Strong... So I'll Go All Out from the Very Start!!!"
+    },
+    {
+     "code": "OP14-022",
+     "inclusion": 0.1429,
+     "avgCopies": 2,
+     "name": "Usopp"
+    },
+    {
+     "code": "OP04-016",
+     "inclusion": 0.1429,
+     "avgCopies": 1,
+     "name": "Bad Manners Kick Course"
+    }
+   ]
+  },
+  "EB05-010": {
+   "decks": 5,
+   "cards": [
+    {
+     "code": "EB05-055",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Nami"
+    },
+    {
+     "code": "OP17-109",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Charlotte Pudding"
+    },
+    {
+     "code": "OP14-118",
+     "inclusion": 1,
+     "avgCopies": 3.6,
+     "name": "You'll Frighten Me... ♡"
+    },
+    {
+     "code": "EB05-016",
+     "inclusion": 1,
+     "avgCopies": 3.4,
+     "name": "Nico Robin"
+    },
+    {
+     "code": "OP12-112",
+     "inclusion": 1,
+     "avgCopies": 3.4,
+     "name": "Baby 5"
+    },
+    {
+     "code": "OP13-113",
+     "inclusion": 1,
+     "avgCopies": 3.4,
+     "name": "Lilith"
+    },
+    {
+     "code": "EB05-052",
+     "inclusion": 1,
+     "avgCopies": 3.2,
+     "name": "Gloriosa"
+    },
+    {
+     "code": "EB05-057",
+     "inclusion": 1,
+     "avgCopies": 3.2,
+     "name": "Nojiko"
+    },
+    {
+     "code": "EB05-050",
+     "inclusion": 1,
+     "avgCopies": 3,
+     "name": "Atlas"
+    },
+    {
+     "code": "OP17-022",
+     "inclusion": 1,
+     "avgCopies": 3,
+     "name": "Shanks"
+    },
+    {
+     "code": "OP17-114",
+     "inclusion": 1,
+     "avgCopies": 3,
+     "name": "Sweet 3 Generals"
+    },
+    {
+     "code": "EB04-018",
+     "inclusion": 1,
+     "avgCopies": 2.2,
+     "name": "Megalo"
+    },
+    {
+     "code": "OP09-106",
+     "inclusion": 0.8,
+     "avgCopies": 4,
+     "name": "Nico Olvia"
+    },
+    {
+     "code": "OP18-031",
+     "inclusion": 0.8,
+     "avgCopies": 2.75,
+     "name": "Nico Robin"
+    },
+    {
+     "code": "EB04-058",
+     "inclusion": 0.8,
+     "avgCopies": 2,
+     "name": "Borsalino"
+    },
+    {
+     "code": "OP13-031",
+     "inclusion": 0.8,
+     "avgCopies": 2,
+     "name": "Trafalgar Law"
+    },
+    {
+     "code": "OP17-112",
+     "inclusion": 0.8,
+     "avgCopies": 1.25,
+     "name": "Charlotte Linlin"
+    },
+    {
+     "code": "OP14-108",
+     "inclusion": 0.2,
+     "avgCopies": 4,
+     "name": "Silvers Rayleigh"
+    },
+    {
+     "code": "OP06-115",
+     "inclusion": 0.2,
+     "avgCopies": 1,
+     "name": "You're the One Who Should Disappear."
+    }
+   ]
+  },
+  "OP14-001": {
+   "decks": 2,
+   "cards": [
+    {
+     "code": "EB05-001",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Jewelry Bonney"
+    },
+    {
+     "code": "OP14-002",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Urouge"
+    },
+    {
+     "code": "OP14-013",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Monkey.D.Luffy"
+    },
+    {
+     "code": "OP14-019",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "I Have a Plan to Take Down One of the Four Emperors!!"
+    },
+    {
+     "code": "OP15-009",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Koby"
+    },
+    {
+     "code": "PRB02-003",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Lucky.Roux"
+    },
+    {
+     "code": "OP14-004",
+     "inclusion": 1,
+     "avgCopies": 3.5,
+     "name": "Cavendish"
+    },
+    {
+     "code": "OP17-005",
+     "inclusion": 1,
+     "avgCopies": 3.5,
+     "name": "Edward.Newgate"
+    },
+    {
+     "code": "OP14-009",
+     "inclusion": 1,
+     "avgCopies": 3,
+     "name": "Trafalgar Law"
+    },
+    {
+     "code": "OP14-007",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Jewelry Bonney"
+    },
+    {
+     "code": "OP14-010",
+     "inclusion": 0.5,
+     "avgCopies": 4,
+     "name": "Basil Hawkins"
+    },
+    {
+     "code": "OP18-011",
+     "inclusion": 0.5,
+     "avgCopies": 4,
+     "name": "Nefeltari Vivi"
+    },
+    {
+     "code": "EB05-006",
+     "inclusion": 0.5,
+     "avgCopies": 3,
+     "name": "Miss Buckingham Stussy"
+    },
+    {
+     "code": "OP13-007",
+     "inclusion": 0.5,
+     "avgCopies": 3,
+     "name": "Ace & Sabo & Luffy"
+    },
+    {
+     "code": "OP14-011",
+     "inclusion": 0.5,
+     "avgCopies": 3,
+     "name": "Bartolomeo"
+    },
+    {
+     "code": "OP14-014",
+     "inclusion": 0.5,
+     "avgCopies": 3,
+     "name": "Eustass\"Captain\"Kid"
+    },
+    {
+     "code": "OP17-016",
+     "inclusion": 0.5,
+     "avgCopies": 3,
+     "name": "Rakuyo"
+    },
+    {
+     "code": "EB04-007",
+     "inclusion": 0.5,
+     "avgCopies": 2,
+     "name": "Roronoa Zoro"
+    },
+    {
+     "code": "OP09-009",
+     "inclusion": 0.5,
+     "avgCopies": 1,
+     "name": "Benn.Beckman"
+    },
+    {
+     "code": "OP14-015",
+     "inclusion": 0.5,
+     "avgCopies": 1,
+     "name": "Roronoa Zoro"
+    },
+    {
+     "code": "ST21-017",
+     "inclusion": 0.5,
+     "avgCopies": 1,
+     "name": "Gum-Gum Mole Pistol"
+    }
+   ]
+  },
+  "OP18-079": {
+   "decks": 2,
+   "cards": [
+    {
+     "code": "OP12-112",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Baby 5"
+    },
+    {
+     "code": "OP16-119",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Marshall.D.Teach"
+    },
+    {
+     "code": "OP17-109",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Charlotte Pudding"
+    },
+    {
+     "code": "OP18-100",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Kalifa"
+    },
+    {
+     "code": "OP18-105",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Spandam"
+    },
+    {
+     "code": "OP18-113",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Rob Lucci"
+    },
+    {
+     "code": "OP18-099",
+     "inclusion": 1,
+     "avgCopies": 3.5,
+     "name": "Kaku"
+    },
+    {
+     "code": "OP18-110",
+     "inclusion": 1,
+     "avgCopies": 3.5,
+     "name": "Blueno"
+    },
+    {
+     "code": "OP17-114",
+     "inclusion": 1,
+     "avgCopies": 3,
+     "name": "Sweet 3 Generals"
+    },
+    {
+     "code": "OP18-103",
+     "inclusion": 1,
+     "avgCopies": 2.5,
+     "name": "Jabra"
+    },
+    {
+     "code": "OP18-109",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Fukurou"
+    },
+    {
+     "code": "OP18-116",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Iron Body Empty Tree"
+    },
+    {
+     "code": "OP18-117",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Buster Call"
+    },
+    {
+     "code": "OP18-098",
+     "inclusion": 1,
+     "avgCopies": 1,
+     "name": "Onigumo"
+    },
+    {
+     "code": "OP18-104",
+     "inclusion": 1,
+     "avgCopies": 1,
+     "name": "Strawberry"
+    },
+    {
+     "code": "OP18-106",
+     "inclusion": 1,
+     "avgCopies": 1,
+     "name": "Doberman"
+    },
+    {
+     "code": "OP18-111",
+     "inclusion": 1,
+     "avgCopies": 1,
+     "name": "Momonga"
+    },
+    {
+     "code": "OP18-112",
+     "inclusion": 1,
+     "avgCopies": 1,
+     "name": "Yamakaji"
+    },
+    {
+     "code": "EB04-058",
+     "inclusion": 0.5,
+     "avgCopies": 2,
+     "name": "Borsalino"
+    },
+    {
+     "code": "EB05-051",
+     "inclusion": 0.5,
+     "avgCopies": 2,
+     "name": "Ahiru"
+    },
+    {
+     "code": "OP17-112",
+     "inclusion": 0.5,
+     "avgCopies": 1,
+     "name": "Charlotte Linlin"
+    }
+   ]
+  },
+  "ST30-001": {
+   "decks": 2,
+   "cards": [
+    {
+     "code": "EB02-017",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Nami"
+    },
+    {
+     "code": "EB04-002",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Jewelry Bonney"
+    },
+    {
+     "code": "OP01-016",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Nami"
+    },
+    {
+     "code": "OP12-015",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Monkey.D.Luffy"
+    },
+    {
+     "code": "OP17-017",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Ga Ha Ha Ha!!"
+    },
+    {
+     "code": "OP18-038",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Shoot Down That Flag."
+    },
+    {
+     "code": "ST21-014",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Monkey.D.Luffy"
+    },
+    {
+     "code": "ST31-001",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Sanji"
+    },
+    {
+     "code": "ST31-005",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Thousand Sunny"
+    },
+    {
+     "code": "OP04-016",
+     "inclusion": 1,
+     "avgCopies": 3.5,
+     "name": "Bad Manners Kick Course"
+    },
+    {
+     "code": "EB05-061",
+     "inclusion": 1,
+     "avgCopies": 2.5,
+     "name": "Nami"
+    },
+    {
+     "code": "OP12-037",
+     "inclusion": 1,
+     "avgCopies": 2.5,
+     "name": "Demon Aura Nine Sword Style Asura Blades Drawn Dead Man's Game"
+    },
+    {
+     "code": "ST30-012",
+     "inclusion": 1,
+     "avgCopies": 2.5,
+     "name": "Monkey.D.Luffy"
+    },
+    {
+     "code": "OP12-018",
+     "inclusion": 0.5,
+     "avgCopies": 2,
+     "name": "Color of the Supreme King Haki"
+    },
+    {
+     "code": "OP13-040",
+     "inclusion": 0.5,
+     "avgCopies": 2,
+     "name": "I Know You're Strong... So I'll Go All Out from the Very Start!!!"
+    },
+    {
+     "code": "OP18-027",
+     "inclusion": 0.5,
+     "avgCopies": 2,
+     "name": "Zoro & Sogeking"
+    }
+   ]
+  },
+  "OP11-040": {
+   "decks": 2,
+   "cards": [
+    {
+     "code": "EB01-061",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Mr.2.Bon.Kurei(Bentham)"
+    },
+    {
+     "code": "OP06-119",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Sanji"
+    },
+    {
+     "code": "OP09-078",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Gum-Gum Giant"
+    },
+    {
+     "code": "OP11-080",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Gear Two"
+    },
+    {
+     "code": "OP13-043",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Otama"
+    },
+    {
+     "code": "OP17-074",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Yamato"
+    },
+    {
+     "code": "P-107",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Gol.D.Roger"
+    },
+    {
+     "code": "ST18-001",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Uso-Hachi"
+    },
+    {
+     "code": "OP16-056",
+     "inclusion": 1,
+     "avgCopies": 3.5,
+     "name": "Mr.3(Galdino)"
+    },
+    {
+     "code": "OP18-046",
+     "inclusion": 1,
+     "avgCopies": 3.5,
+     "name": "Mr. 0 & Ms. All Sunday"
+    },
+    {
+     "code": "OP11-054",
+     "inclusion": 1,
+     "avgCopies": 3,
+     "name": "Nami"
+    },
+    {
+     "code": "EB05-028",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Boa Hancock"
+    },
+    {
+     "code": "OP07-064",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Sanji"
+    },
+    {
+     "code": "OP08-076",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "It's to Die For..."
+    },
+    {
+     "code": "OP15-078",
+     "inclusion": 0.5,
+     "avgCopies": 2,
+     "name": "Mamaragan"
+    },
+    {
+     "code": "OP17-065",
+     "inclusion": 0.5,
+     "avgCopies": 2,
+     "name": "Queen"
+    }
+   ]
+  },
+  "OP13-004": {
+   "decks": 1,
+   "cards": [
+    {
+     "code": "EB05-009",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Fight and Die with Me!!!"
+    },
+    {
+     "code": "EB05-047",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Ripley"
+    },
+    {
+     "code": "OP15-088",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Pirates Docking Six"
+    },
+    {
+     "code": "OP17-080",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Usopp"
+    },
+    {
+     "code": "OP17-082",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Sanji"
+    },
+    {
+     "code": "OP17-086",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Nami"
+    },
+    {
+     "code": "OP17-087",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Nico Robin"
+    },
+    {
+     "code": "OP17-089",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Jaguar.D.Saul"
+    },
+    {
+     "code": "OP17-095",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Roronoa Zoro"
+    },
+    {
+     "code": "OP18-092",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Roronoa Zoro"
+    },
+    {
+     "code": "OP17-081",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Gerd"
+    },
+    {
+     "code": "OP17-083",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Jinbe"
+    },
+    {
+     "code": "OP17-084",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Tony Tony.Chopper"
+    },
+    {
+     "code": "OP17-093",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Monkey.D.Luffy"
+    },
+    {
+     "code": "OP17-119",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Loki"
+    }
+   ]
+  },
+  "OP18-041": {
+   "decks": 1,
+   "cards": [
+    {
+     "code": "OP09-056",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Mr.3(Galdino)"
+    },
+    {
+     "code": "OP16-045",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Crocodile"
+    },
+    {
+     "code": "OP16-054",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Mr.1(Daz.Bonez)"
+    },
+    {
+     "code": "OP18-046",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Mr. 0 & Ms. All Sunday"
+    },
+    {
+     "code": "OP18-048",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Mr. 1 & Miss Doublefinger"
+    },
+    {
+     "code": "OP18-049",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Mr.2.Bon.Kurei(Bentham)"
+    },
+    {
+     "code": "OP18-050",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Mr.3 & Miss.Goldenweek"
+    },
+    {
+     "code": "OP18-052",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Mr.5 & Miss.Valentine"
+    },
+    {
+     "code": "OP18-054",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Mr.8 & Ms. Monday"
+    },
+    {
+     "code": "OP16-056",
+     "inclusion": 1,
+     "avgCopies": 3,
+     "name": "Mr.3(Galdino)"
+    },
+    {
+     "code": "OP16-055",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Mr.2.Bon.Kurei(Bentham)"
+    },
+    {
+     "code": "OP18-047",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Mr.1 (Daz.Bonez)"
+    },
+    {
+     "code": "OP18-051",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Mr.4 & Miss.MerryChristmas"
+    },
+    {
+     "code": "OP18-053",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Mr.7 & Miss.Father'sDay"
+    },
+    {
+     "code": "OP18-059",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "I Pray For Your Success."
+    },
+    {
+     "code": "EB05-028",
+     "inclusion": 1,
+     "avgCopies": 1,
+     "name": "Boa Hancock"
+    }
+   ]
+  },
+  "OP18-022": {
+   "decks": 1,
+   "cards": [
+    {
+     "code": "EB02-017",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Nami"
+    },
+    {
+     "code": "OP18-025",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Gonbe"
+    },
+    {
+     "code": "OP18-026",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Sanji"
+    },
+    {
+     "code": "OP18-027",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Zoro & Sogeking"
+    },
+    {
+     "code": "OP18-028",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Chimney"
+    },
+    {
+     "code": "OP18-031",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Nico Robin"
+    },
+    {
+     "code": "OP18-036",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Monkey.D.Luffy"
+    },
+    {
+     "code": "OP18-038",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Shoot Down That Flag."
+    },
+    {
+     "code": "OP18-039",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Gum-Gum Giant Axe"
+    },
+    {
+     "code": "OP18-118",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Monkey.D.Luffy"
+    },
+    {
+     "code": "OP16-039",
+     "inclusion": 1,
+     "avgCopies": 3,
+     "name": "Gum-Gum Twin Jet Pistol"
+    },
+    {
+     "code": "OP12-030",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Dracule Mihawk"
+    },
+    {
+     "code": "OP12-037",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Demon Aura Nine Sword Style Asura Blades Drawn Dead Man's Game"
+    },
+    {
+     "code": "OP13-037",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Roronoa Zoro"
+    },
+    {
+     "code": "OP05-037",
+     "inclusion": 1,
+     "avgCopies": 1,
+     "name": "Because the Side of Justice Will Be Whichever Side Wins!!"
+    }
+   ]
+  },
+  "OP12-061": {
+   "decks": 1,
+   "cards": [
+    {
+     "code": "EB04-038",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Rosinante & Law"
+    },
+    {
+     "code": "EB04-058",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Borsalino"
+    },
+    {
+     "code": "EB05-040",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "You Need Me, Don't You?!!♡"
+    },
+    {
+     "code": "OP12-115",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "I Love You!!"
+    },
+    {
+     "code": "OP15-078",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Mamaragan"
+    },
+    {
+     "code": "OP16-064",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Koby"
+    },
+    {
+     "code": "OP16-065",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Sakazuki"
+    },
+    {
+     "code": "OP16-078",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Marineford"
+    },
+    {
+     "code": "P-088",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Trafalgar Law"
+    },
+    {
+     "code": "P-093",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Trafalgar Law"
+    },
+    {
+     "code": "OP12-108",
+     "inclusion": 1,
+     "avgCopies": 3,
+     "name": "Donquixote Rosinante"
+    },
+    {
+     "code": "ST10-010",
+     "inclusion": 1,
+     "avgCopies": 3,
+     "name": "Trafalgar Law"
+    },
+    {
+     "code": "OP14-061",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Vergo"
+    },
+    {
+     "code": "OP13-076",
+     "inclusion": 1,
+     "avgCopies": 1,
+     "name": "Divine Departure"
+    },
+    {
+     "code": "OP17-114",
+     "inclusion": 1,
+     "avgCopies": 1,
+     "name": "Sweet 3 Generals"
+    }
+   ]
+  },
+  "OP11-041": {
+   "decks": 1,
+   "cards": [
+    {
+     "code": "EB03-053",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Nami"
+    },
+    {
+     "code": "EB03-055",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Nico Robin"
+    },
+    {
+     "code": "EB04-058",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Borsalino"
+    },
+    {
+     "code": "EB05-057",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Nojiko"
+    },
+    {
+     "code": "OP12-112",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Baby 5"
+    },
+    {
+     "code": "OP14-102",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Kumacy"
+    },
+    {
+     "code": "OP14-104",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Gecko Moria"
+    },
+    {
+     "code": "OP14-110",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Dr. Hogback"
+    },
+    {
+     "code": "OP14-111",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Perona"
+    },
+    {
+     "code": "OP17-109",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Charlotte Pudding"
+    },
+    {
+     "code": "OP18-046",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Mr. 0 & Ms. All Sunday"
+    },
+    {
+     "code": "OP16-056",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Mr.3(Galdino)"
+    },
+    {
+     "code": "OP16-119",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Marshall.D.Teach"
+    },
+    {
+     "code": "OP06-104",
+     "inclusion": 1,
+     "avgCopies": 1,
+     "name": "Kikunojo"
+    },
+    {
+     "code": "OP15-113",
+     "inclusion": 1,
+     "avgCopies": 1,
+     "name": "Roronoa Zoro"
+    }
+   ]
+  },
+  "OP12-081": {
+   "decks": 1,
+   "cards": [
+    {
+     "code": "EB04-058",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Borsalino"
+    },
+    {
+     "code": "EB05-047",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Ripley"
+    },
+    {
+     "code": "OP17-080",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Usopp"
+    },
+    {
+     "code": "OP17-089",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Jaguar.D.Saul"
+    },
+    {
+     "code": "OP17-095",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Roronoa Zoro"
+    },
+    {
+     "code": "OP18-087",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Stansen"
+    },
+    {
+     "code": "OP17-084",
+     "inclusion": 1,
+     "avgCopies": 3,
+     "name": "Tony Tony.Chopper"
+    },
+    {
+     "code": "OP17-087",
+     "inclusion": 1,
+     "avgCopies": 3,
+     "name": "Nico Robin"
+    },
+    {
+     "code": "OP17-093",
+     "inclusion": 1,
+     "avgCopies": 3,
+     "name": "Monkey.D.Luffy"
+    },
+    {
+     "code": "OP17-119",
+     "inclusion": 1,
+     "avgCopies": 3,
+     "name": "Loki"
+    },
+    {
+     "code": "EB04-049",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Finger Pistol Yellow Lotus"
+    },
+    {
+     "code": "OP12-119",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Bartholomew Kuma"
+    },
+    {
+     "code": "OP15-088",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Pirates Docking Six"
+    },
+    {
+     "code": "OP17-083",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Jinbe"
+    },
+    {
+     "code": "OP17-098",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Gum-Gum Kong Gun"
+    },
+    {
+     "code": "OP18-091",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Brogy"
+    },
+    {
+     "code": "OP18-092",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Roronoa Zoro"
+    }
+   ]
+  },
+  "EB02-010": {
+   "decks": 1,
+   "cards": [
+    {
+     "code": "EB02-017",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Nami"
+    },
+    {
+     "code": "EB02-035",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Sanji & Pudding"
+    },
+    {
+     "code": "OP09-078",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Gum-Gum Giant"
+    },
+    {
+     "code": "OP15-078",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Mamaragan"
+    },
+    {
+     "code": "OP18-026",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Sanji"
+    },
+    {
+     "code": "OP18-034",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Franky"
+    },
+    {
+     "code": "OP18-038",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Shoot Down That Flag."
+    },
+    {
+     "code": "PRB02-012",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Nami"
+    },
+    {
+     "code": "ST18-001",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Uso-Hachi"
+    },
+    {
+     "code": "ST18-004",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Zoro-Juurou"
+    },
+    {
+     "code": "EB02-061",
+     "inclusion": 1,
+     "avgCopies": 3,
+     "name": "Monkey.D.Luffy"
+    },
+    {
+     "code": "OP12-037",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Demon Aura Nine Sword Style Asura Blades Drawn Dead Man's Game"
+    },
+    {
+     "code": "OP13-027",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Sanji"
+    },
+    {
+     "code": "OP15-032",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Brook"
+    },
+    {
+     "code": "OP13-040",
+     "inclusion": 1,
+     "avgCopies": 1,
+     "name": "I Know You're Strong... So I'll Go All Out from the Very Start!!!"
+    }
+   ]
+  },
+  "OP16-041": {
+   "decks": 1,
+   "cards": [
+    {
+     "code": "OP16-042",
+     "inclusion": 1,
+     "avgCopies": 16,
+     "name": "Prisoner of Impel Down"
+    },
+    {
+     "code": "EB05-025",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Domino"
+    },
+    {
+     "code": "OP16-045",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Crocodile"
+    },
+    {
+     "code": "OP16-048",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Buggy"
+    },
+    {
+     "code": "OP16-054",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Mr.1(Daz.Bonez)"
+    },
+    {
+     "code": "OP16-055",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Mr.2.Bon.Kurei(Bentham)"
+    },
+    {
+     "code": "OP16-056",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Mr.3(Galdino)"
+    },
+    {
+     "code": "OP18-048",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Mr. 1 & Miss Doublefinger"
+    },
+    {
+     "code": "EB05-028",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Boa Hancock"
+    },
+    {
+     "code": "OP18-046",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Mr. 0 & Ms. All Sunday"
+    },
+    {
+     "code": "OP18-051",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Mr.4 & Miss.MerryChristmas"
+    }
+   ]
+  },
+  "OP17-001": {
+   "decks": 1,
+   "cards": [
+    {
+     "code": "EB05-004",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Baby 5"
+    },
+    {
+     "code": "OP16-021",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Moby Dick"
+    },
+    {
+     "code": "OP16-118",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Portgas.D.Ace"
+    },
+    {
+     "code": "OP17-003",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Izo"
+    },
+    {
+     "code": "OP17-005",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Edward.Newgate"
+    },
+    {
+     "code": "OP17-008",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Jozu"
+    },
+    {
+     "code": "OP17-017",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Ga Ha Ha Ha!!"
+    },
+    {
+     "code": "OP17-019",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "I Don't Have Time to Chat with Snot-Nosed Brats"
+    },
+    {
+     "code": "ST30-005",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Jozu"
+    },
+    {
+     "code": "ST30-004",
+     "inclusion": 1,
+     "avgCopies": 3,
+     "name": "Emporio.Ivankov"
+    },
+    {
+     "code": "EB05-006",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Miss Buckingham Stussy"
+    },
+    {
+     "code": "OP12-018",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Color of the Supreme King Haki"
+    },
+    {
+     "code": "OP17-002",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Atmos"
+    },
+    {
+     "code": "OP17-004",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Inuarashi & Nekomamushi"
+    },
+    {
+     "code": "ST21-017",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Gum-Gum Mole Pistol"
+    },
+    {
+     "code": "OP17-015",
+     "inclusion": 1,
+     "avgCopies": 1,
+     "name": "Marco"
+    }
+   ]
+  },
+  "OP11-022": {
+   "decks": 1,
+   "cards": [
+    {
+     "code": "EB04-011",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Scaled Neptunian"
+    },
+    {
+     "code": "EB04-016",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Bird Neptunian"
+    },
+    {
+     "code": "EB04-018",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Megalo"
+    },
+    {
+     "code": "EB05-014",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Shirahoshi"
+    },
+    {
+     "code": "EB05-020",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "My name is Shirahoshi!!"
+    },
+    {
+     "code": "OP11-033",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Bird Neptunian"
+    },
+    {
+     "code": "OP11-036",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Spotted Neptunian"
+    },
+    {
+     "code": "OP11-107",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Topknot Neptunian"
+    },
+    {
+     "code": "OP12-102",
+     "inclusion": 1,
+     "avgCopies": 4,
+     "name": "Shirahoshi"
+    },
+    {
+     "code": "EB03-052",
+     "inclusion": 1,
+     "avgCopies": 3,
+     "name": "Shirahoshi"
+    },
+    {
+     "code": "OP08-036",
+     "inclusion": 1,
+     "avgCopies": 3,
+     "name": "Electrical Luna"
+    },
+    {
+     "code": "OP14-038",
+     "inclusion": 1,
+     "avgCopies": 3,
+     "name": "I Never Bother to Remember the Faces of Trash"
+    },
+    {
+     "code": "OP17-022",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Shanks"
+    },
+    {
+     "code": "OP17-114",
+     "inclusion": 1,
+     "avgCopies": 2,
+     "name": "Sweet 3 Generals"
+    },
+    {
+     "code": "OP11-028",
+     "inclusion": 1,
+     "avgCopies": 1,
+     "name": "Lord of the Coast"
+    }
+   ]
+  }
+ }
+}

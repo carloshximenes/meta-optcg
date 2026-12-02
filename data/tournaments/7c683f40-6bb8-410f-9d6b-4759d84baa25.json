@@ -1,0 +1,189 @@
+{
+  "id": "7c683f40-6bb8-410f-9d6b-4759d84baa25",
+  "game_id": "optcg",
+  "tournament_name": "Osaka Season 1 CS",
+  "format": "JPN OP16",
+  "set_group": "OP16",
+  "program_id": null,
+  "start_date": "2026-07-05",
+  "source": null,
+  "player_count": 512,
+  "rounds": 9,
+  "pie_chart_urls": [
+    "tournament-images/optcg/optcg_new_1783273669634.png"
+  ],
+  "video_url": [
+    "https://www.youtube.com/live/6WRMi9IyHwA"
+  ],
+  "video_label": null,
+  "leader_breakdown": [],
+  "top_cut_breakdown": [
+    {
+      "count": 3,
+      "deck_type": "OP16-022"
+    },
+    {
+      "count": 3,
+      "deck_type": "OP11-041"
+    },
+    {
+      "count": 3,
+      "deck_type": "OP12-061"
+    },
+    {
+      "count": 2,
+      "deck_type": "OP15-058"
+    },
+    {
+      "count": 2,
+      "deck_type": "OP16-080"
+    },
+    {
+      "count": 1,
+      "deck_type": "OP14-041"
+    },
+    {
+      "count": 1,
+      "deck_type": "OP14-079"
+    },
+    {
+      "count": 1,
+      "deck_type": "OP15-098"
+    }
+  ],
+  "event_type": "Large Official Event",
+  "created_at": "2026-07-05T17:47:23.147753+00:00",
+  "tournament_results": [
+    {
+      "id": "274d0e72-a811-4f56-8184-a363e3f72f6b",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP16-022",
+      "placement": 1,
+      "social_url": "https://x.com/gabusooda/status/2073755552610738504?s=20",
+      "deck_colors": [
+        "Green",
+        "Blue"
+      ],
+      "player_name": "gabusooda",
+      "result_order": 1,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP16-022:1,OP16-042:8,OP16-045:4,OP16-048:4,OP16-054:4,OP16-056:4,OP16-055:4,OP16-034:4,OP16-037:1,OP16-027:1,OP16-026:2,ST30-014:4,OP16-038:3,OP15-032:2,OP16-032:3,OP12-037:1,OP13-040:1&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "8ed17420-0756-4dd0-9afa-019f0dbcda74",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP15-058",
+      "placement": 2,
+      "social_url": "https://x.com/ONEPIECE_tcg/status/2073723815855579525?s=20",
+      "deck_colors": [
+        "Purple"
+      ],
+      "player_name": "Tatsū",
+      "result_order": 2,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP15-058:1,OP15-118:4,OP15-060:2,OP15-061:4,OP15-066:4,OP15-067:4,OP15-074:2,OP15-075:4,OP15-076:4,OP15-077:4,OP15-078:4,OP12-071:4,OP09-072:1,OP12-063:4,OP07-064:1,OP13-076:1,OP05-077:3&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "278fe9b7-75cc-4a3e-9bb3-ed69ae9d0b9a",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP12-061",
+      "placement": 5,
+      "social_url": "https://x.com/kuribon38511/status/2073689819688194085?s=20",
+      "deck_colors": [
+        "Purple",
+        "Yellow"
+      ],
+      "player_name": "Kuribo",
+      "result_order": 3,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP12-061:1,OP12-108:2,EB04-038:4,OP16-068:2,ST10-010:3,P-088:4,P-093:4,OP16-065:3,OP16-078:4,EB04-058:4,OP12-115:4,OP10-114:3,OP16-064:4,OP09-077:2,OP15-078:4,OP07-076:3&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "56bdd714-d1e1-4447-a4e9-f7ef771aa8d2",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP11-041",
+      "placement": 5,
+      "social_url": "https://x.com/ryuno_onepiece/status/2073717844798492736?s=20",
+      "deck_colors": [
+        "Blue",
+        "Yellow"
+      ],
+      "player_name": "Ryuno",
+      "result_order": 4,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP11-041:1,EB03-053:4,OP14-102:4,OP14-104:4,OP14-110:4,OP14-111:4,OP06-106:3,OP11-106:3,OP16-056:4,OP06-104:4,OP15-113:1,PRB02-008:2,EB04-058:4,EB03-055:4,OP13-042:2,OP16-119:3&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "6fb469cb-ddb4-4d8a-b6d3-2388605457ea",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP16-080",
+      "placement": 9,
+      "social_url": "https://x.com/sllq___/status/2073718697093722379?s=20",
+      "deck_colors": [
+        "Black",
+        "Yellow"
+      ],
+      "player_name": "にっしー",
+      "result_order": 5,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP16-080:1,OP16-119:4,OP09-093:4,EB04-058:4,OP12-112:4,OP15-092:2,OP16-104:4,OP16-108:4,OP16-109:4,OP16-110:4,OP16-106:2,OP16-115:1,OP16-116:2,OP09-099:4,OP09-096:4,OP09-086:3&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "a3761274-487a-46c8-ab4f-ff2496b695b9",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP11-041",
+      "placement": 9,
+      "social_url": "https://x.com/kabu_0508/status/2073740681672368512?s=20",
+      "deck_colors": [
+        "Blue",
+        "Yellow"
+      ],
+      "player_name": "Kabu",
+      "result_order": 6,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP11-041:1,EB03-053:4,OP14-102:4,OP14-104:4,OP14-110:4,OP14-111:4,OP11-106:4,OP06-106:3,EB04-058:4,OP15-119:1,PRB02-008:2,OP16-056:4,OP06-104:4,EB03-055:4,OP16-119:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "98cffdff-accb-459d-a66d-9c8462b48dfb",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP15-058",
+      "placement": 9,
+      "social_url": "https://x.com/hakua_dayo_/status/2073706955542249908?s=20",
+      "deck_colors": [
+        "Purple"
+      ],
+      "player_name": "Hakua",
+      "result_order": 7,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP15-058:1,OP15-060:2,OP15-118:4,OP13-076:1,OP05-077:3,OP10-067:1,OP12-063:3,OP15-061:4,OP15-066:4,OP15-067:4,OP15-078:4,OP15-077:4,OP15-076:4,OP15-075:4,OP15-074:4,OP12-071:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    }
+  ]
+}

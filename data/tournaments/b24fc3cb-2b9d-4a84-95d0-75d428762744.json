@@ -1,0 +1,173 @@
+{
+  "id": "b24fc3cb-2b9d-4a84-95d0-75d428762744",
+  "game_id": "optcg",
+  "tournament_name": "CoreTCG Pomona Treasure Cup",
+  "format": "ENG EB03",
+  "set_group": "OP14",
+  "program_id": null,
+  "start_date": "2026-03-30",
+  "source": "CoreTCG",
+  "player_count": 1024,
+  "rounds": 10,
+  "pie_chart_urls": [
+    "tournament-images/optcg/optcg_b24fc3cb-2b9d-4a84-95d0-75d428762744_1775333107760.webp"
+  ],
+  "video_url": null,
+  "video_label": null,
+  "leader_breakdown": null,
+  "top_cut_breakdown": null,
+  "event_type": "Large Official Event",
+  "created_at": "2026-04-02T23:53:19.526913+00:00",
+  "tournament_results": [
+    {
+      "id": "eae08681-12d0-4542-835b-729d6f1e63b3",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP12-061",
+      "placement": 3,
+      "social_url": null,
+      "deck_colors": [
+        "Purple",
+        "Yellow"
+      ],
+      "player_name": "Clayton H",
+      "result_order": 2,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP12-061:1,ST18-001:2,OP12-115:4,OP10-065:4,OP05-077:3,P-093:4,EB03-062:4,P-088:4,ST10-010:4,OP09-069:4,OP12-112:4,OP12-108:4,OP12-073:4,OP14-078:1,EB04-038:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "2330edbe-df39-46b3-8e29-3eede88ae4df",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP13-079",
+      "placement": 4,
+      "social_url": null,
+      "deck_colors": [
+        "Black"
+      ],
+      "player_name": "Brayan",
+      "result_order": 3,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP13-079:1,OP05-097:1,OP11-097:2,OP13-097:1,OP05-082:2,OP14-096:3,OP13-080:4,OP13-082:4,OP13-083:4,OP13-084:4,OP13-086:4,OP13-089:4,OP13-091:4,OP13-092:4,OP13-096:4,OP13-098:4,OP13-099:1&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "e79c5898-6b43-4da0-ba3e-6ca3936e2333",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP13-002",
+      "placement": 5,
+      "social_url": null,
+      "deck_colors": [
+        "Blue",
+        "Red"
+      ],
+      "player_name": "Dangief",
+      "result_order": 4,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP13-002:1,OP13-007:3,OP13-016:4,OP13-042:4,OP13-046:2,OP13-043:4,OP13-054:4,OP09-118:2,OP08-040:2,OP08-047:4,OP06-047:1,ST22-002:4,ST22-015:4,OP04-056:3,PRB02-008:4,ST23-001:2,OP02-004:1,OP01-027:1,OP10-045:1&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "a54cfcd2-0d87-4d79-92d1-1bafd46f4ff3",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP12-061",
+      "placement": 6,
+      "social_url": null,
+      "deck_colors": [
+        "Purple",
+        "Yellow"
+      ],
+      "player_name": "min’s boyfriend",
+      "result_order": 5,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP12-061:1,EB03-062:4,OP12-073:3,EB04-038:4,OP14-061:2,ST10-010:3,P-093:4,P-088:4,OP12-112:4,OP05-069:2,ST18-001:2,OP12-108:4,OP09-069:4,OP10-065:4,OP05-077:2,OP04-115:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "8349b882-d968-4d8a-8725-8e6c717e01a4",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP12-041",
+      "placement": 8,
+      "social_url": null,
+      "deck_colors": [
+        "Blue",
+        "Purple"
+      ],
+      "player_name": "Dr. Yugioh",
+      "result_order": 7,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=EB04-038:1,EB03-031:4,OP12-070:4,OP07-064:4,OP12-041:1,ST18-001:1,OP13-043:3,OP06-047:1,EB04-041:4,OP12-060:4,OP11-061:1,OP12-078:1,OP12-079:4,EB04-029:4,OP11-060:2,OP09-078:4,OP12-059:3,OP06-058:2,OP04-056:2,OP13-076:1&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "b7673537-581c-4124-be3b-c9dd26a97fa0",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP11-041",
+      "placement": 7,
+      "social_url": null,
+      "deck_colors": [
+        "Blue",
+        "Yellow"
+      ],
+      "player_name": "Nicky Goldman’s biggest fan",
+      "result_order": 6,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP11-041:1,OP14-104:4,OP14-102:4,OP14-110:4,OP14-111:2,OP12-112:4,OP08-047:2,EB03-053:4,EB03-055:4,EB03-060:4,OP03-048:2,OP06-047:1,OP06-106:2,PRB02-008:1,OP06-104:4,OP04-056:3,OP06-058:1,P-096:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "76757664-f0f2-4289-9f0a-0c2578675247",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP13-079",
+      "placement": 2,
+      "social_url": null,
+      "deck_colors": [
+        "Black"
+      ],
+      "player_name": "CardBoardThugLife",
+      "result_order": 1,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP13-079:1,OP05-097:1,OP11-097:1,OP05-082:3,OP14-096:3,OP13-080:4,OP13-082:4,OP13-083:4,OP13-084:4,OP13-086:4,OP13-089:4,OP13-091:4,OP13-092:3,OP13-096:4,OP13-098:4,OP13-099:1,OP13-087:2&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "8bbf1702-d726-4caa-a17c-6a28ba99b481",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP11-040",
+      "placement": 1,
+      "social_url": null,
+      "deck_colors": [
+        "Blue",
+        "Purple"
+      ],
+      "player_name": "ewin",
+      "result_order": 0,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP11-040:1,OP13-043:4,OP05-067:4,ST18-001:4,EB01-061:4,OP06-047:1,OP11-054:4,EB03-034:3,P-107:4,OP01-070:4,OP06-119:4,OP09-078:4,OP11-080:4,OP08-076:3,OP04-056:3&type=optcg"
+      ],
+      "deck_type_secondary": null
+    }
+  ]
+}

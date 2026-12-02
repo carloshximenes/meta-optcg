@@ -1,0 +1,305 @@
+{
+  "id": "59ebdbe6-d39f-4a65-baa9-4618b796bbc8",
+  "game_id": "optcg",
+  "tournament_name": "Top Cut Peoria Regionals",
+  "format": "OP-02",
+  "set_group": "OP02",
+  "program_id": null,
+  "start_date": "2023-04-17",
+  "source": "Top Cut",
+  "player_count": 450,
+  "rounds": null,
+  "pie_chart_urls": [
+    "tournament-images/optcg/optcg-top-cut-peoria-regionals_2023-04-17.webp"
+  ],
+  "video_url": null,
+  "video_label": null,
+  "leader_breakdown": null,
+  "top_cut_breakdown": null,
+  "event_type": null,
+  "created_at": "2026-03-24T23:15:05.806353+00:00",
+  "tournament_results": [
+    {
+      "id": "c325c340-241e-456b-bc0f-07203df75b12",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "Edward Newgate",
+      "placement": 8,
+      "social_url": null,
+      "deck_colors": null,
+      "player_name": "Jimmy Sherman",
+      "result_order": 6,
+      "deck_list_url": [
+        "https://onepiece-cardgame.dev/builder?d=2D4OP014%2964%2834%2864%2129%2A4OP02132001P13%2934%2943%2974%298-1-3-8%2A1P432006P1%2A4ST014%280-2%21300%28%211%29%210-3%28%01-%29%28%21_"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "7141d112-775c-4986-8746-71bfee25cd87",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "Edward Newgate",
+      "placement": 16,
+      "social_url": null,
+      "deck_colors": null,
+      "player_name": "Evan Garm",
+      "result_order": 8,
+      "deck_list_url": [
+        "https://onepiece-cardgame.dev/builder?d=2D4OP01%2806%2813%2816%2829%2A4OP02132001P13%2103%28043%2107%2808%291%293%298%2A1P%2822%2A4ST01%2810%292%21300%284%21%293%211%01%29%28%21_"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "7e7f05ff-a037-4d43-af92-e4944c9e4872",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "Edward Newgate",
+      "placement": 16,
+      "social_url": null,
+      "deck_colors": null,
+      "player_name": "Ryan Tinney - Top 16 Evan Garm",
+      "result_order": 14,
+      "deck_list_url": [
+        "https://onepiece-cardgame.dev/builder?d=2D4OP0%2906-63%2122%2829%2A4OP02132001P%2904-13%2113-5%2A1P432006P%2922%2A4ST012%2110-%29122%21%29300%284%21%291%28-%281%01-%29%28%21_"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "86ebb55d-006b-4a8b-bb9f-ebd5a52f9751",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "Edward Newgate",
+      "placement": 16,
+      "social_url": null,
+      "deck_colors": null,
+      "player_name": "Julio Nakazono",
+      "result_order": 15,
+      "deck_list_url": [
+        "https://onepiece-cardgame.dev/builder?d=2D4OP0%290-3.-74%2129%2A4OP02132001P%29042%210-13%2833%285%2A1P432006P%2922%2A4ST01.0.1.2%21300%28%211%2914%21-62%28.4%28%01.-%29%28%21_"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "763d22ae-04d2-4424-9732-7cdcd098c5fa",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP01-060",
+      "placement": 16,
+      "social_url": null,
+      "deck_colors": [
+        "Blue"
+      ],
+      "player_name": "Sagar Amin",
+      "result_order": 12,
+      "deck_list_url": [
+        "https://onepiece-cardgame.dev/builder?d=2D4OP01132060P1%2864%290%293%297%2982%2184%2A4OP021%2153%2854%2A1P3%2130%2A4ST03%2804%28053%21082%21093%2114%2817%21300%284%21%29%287%01%29%28%21_"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "e2883c43-859a-4a31-bed5-1c713fad0abb",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP01-002",
+      "placement": 16,
+      "social_url": null,
+      "deck_colors": [
+        "Green",
+        "Red"
+      ],
+      "player_name": "Sam Tuell",
+      "result_order": 13,
+      "deck_list_url": [
+        "https://onepiece-cardgame.dev/builder?d=2D4OP01232002P%2963%2125%2847-54%2A4OP023%2105%28112%2115-43%2A1P-13%2A4ST0%291-122%2115%2A4ST02.4.7.9%21300%284%21%291.6%281-1%21.%280%01.-%29%28%21_"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "c0c73f04-808b-4bde-b55e-6f174614f4e7",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP01-060",
+      "placement": 4,
+      "social_url": null,
+      "deck_colors": [
+        "Blue"
+      ],
+      "player_name": "Daniel Heffner",
+      "result_order": 2,
+      "deck_list_url": [
+        "https://onepiece-cardgame.dev/builder?d=2D4OP01132060P1%2964%2970-3-42%2175-7-8%2A4OP02%28541%2162%2A4ST03%2804%2805%2908%29092%21122%2114%2917%21300%284%21%293%21-%287%01-%29%28%21_"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "e5cc77cd-c1c1-4257-b41f-3d4156241906",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP02-025",
+      "placement": 4,
+      "social_url": null,
+      "deck_colors": [
+        "Green"
+      ],
+      "player_name": "Andres Rivera",
+      "result_order": 3,
+      "deck_list_url": [
+        "https://onepiece-cardgame.dev/builder?d=2D4OP01%2833%295%2839%28412%21471%2151%28523%21543%2158%2A4OP02132025P1%290%291%2842%2A4ST022%2104%2807%28082%211%2900%284%21%293%213%01%29%28%21_"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "65357958-6286-488b-aefd-9e3ee1551823",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP01-002",
+      "placement": 1,
+      "social_url": null,
+      "deck_colors": [
+        "Green",
+        "Red"
+      ],
+      "player_name": "Michael E",
+      "result_order": 0,
+      "deck_list_url": [
+        "https://onepiece-cardgame.dev/builder?d=2D4OP01132002P1%2864%2962%21252%21294%2147%2A4OP02%2853%2913%2952%2143%2A4ST01%2863%2911%2932%295%2A4ST02%284%287%289%21300%284%210%29%211%01%29%28%21_"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "a510eb40-45d6-497c-9ba0-6da21c545f43",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP02-001",
+      "placement": 2,
+      "social_url": null,
+      "deck_colors": [
+        "Red"
+      ],
+      "player_name": "Tyler Green",
+      "result_order": 1,
+      "deck_list_url": [
+        "https://onepiece-cardgame.dev/builder?d=2D4OP0-06%2829%2A4OP02132001P-03%2806%2808%2909%281-12%2913%2818%2919%292-24%2A4ST0-14%2915%21300%284%21%292%21-1%28%01-%29%28%21_"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "92c824c1-bd47-4fa5-b8ff-5ef871068b8e",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP02-001",
+      "placement": 8,
+      "social_url": null,
+      "deck_colors": [
+        "Red"
+      ],
+      "player_name": "Garrett Farrington",
+      "result_order": 4,
+      "deck_list_url": [
+        "https://onepiece-cardgame.dev/builder?d=2D4OP0%296.29%2A4OP02132001P1.03-4-6-82%28%2983%2124%2A1P.22%2A4ST013%2813%2822%28.300%28%211%2914%2834%28-3%210.4%21%01.-%29%28%21_"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "6c0bae44-352e-42cb-8e24-8f94508d52bf",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP01-001",
+      "placement": 8,
+      "social_url": null,
+      "deck_colors": [
+        "Red"
+      ],
+      "player_name": "Joe Fetting",
+      "result_order": 5,
+      "deck_list_url": [
+        "https://onepiece-cardgame.dev/builder?d=2D4OP01132001P14%2106%286%2874%2125%2A4OP023%295%281%285%2A1P1-3%285%2A4ST011%296%2812-23-5%21300%284-%29%21044%210-%211%01-%29%28%21_"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "b1cbd9ef-6744-469c-8e3c-8407ed36ca8d",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP02-025",
+      "placement": 8,
+      "social_url": null,
+      "deck_colors": [
+        "Green"
+      ],
+      "player_name": "Alexander Samples",
+      "result_order": 7,
+      "deck_list_url": [
+        "https://onepiece-cardgame.dev/builder?d=1D4OP01%2133%2135%2139%21412%2847%21522%285823121%2A4OP02%21%283%2831%2142%2A4ST023%2804%2107%21082%2813%214%28%2830%01%28%21_"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "db944036-3256-45d6-b385-087661da5c72",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP02-025",
+      "placement": 16,
+      "social_url": null,
+      "deck_colors": [
+        "Green"
+      ],
+      "player_name": "Nathaniel Sproles",
+      "result_order": 9,
+      "deck_list_url": [
+        "https://onepiece-cardgame.dev/builder?d=2D4OP01%283%285-41%2947%29523%2154%2958230121%2A4OP02132025P1-29%280%281%2843%2138-42%2A4ST02%2904%2913%21300%28-3%292%21-4%21%01-%29%28%21_"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "afc04a8f-d020-4c9b-b3ed-c22844628261",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP02-025",
+      "placement": 16,
+      "social_url": null,
+      "deck_colors": [
+        "Green"
+      ],
+      "player_name": "Karrar Al-Kanass",
+      "result_order": 10,
+      "deck_list_url": [
+        "https://onepiece-cardgame.dev/builder?d=2D4OP01%2833%2835%28412%2147%2852%2954%2957%2858%2A4OP02132025P1%2830%2931%2842%2A4ST021%2104%2807%28082%211%29300%284%21%293%21%01%29%28%21_"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "eca8cee1-a985-49cc-84cf-6f447e0af2cf",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP01-060",
+      "placement": 16,
+      "social_url": null,
+      "deck_colors": [
+        "Blue"
+      ],
+      "player_name": "William Craddock",
+      "result_order": 11,
+      "deck_list_url": [
+        "https://onepiece-cardgame.dev/builder?d=2D4OP01132060P1%2864%2970-3-4-7-8%2988%2A4OP02%2854%2A1P2%2130%2A4ST03%2804%2805%2908%2912%2817%21300%284%21%293%21-%287%01-%29%28%21_"
+      ],
+      "deck_type_secondary": null
+    }
+  ]
+}

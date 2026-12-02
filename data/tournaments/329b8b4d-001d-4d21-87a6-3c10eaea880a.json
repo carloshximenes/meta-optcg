@@ -1,0 +1,314 @@
+{
+  "id": "329b8b4d-001d-4d21-87a6-3c10eaea880a",
+  "game_id": "optcg",
+  "tournament_name": "France’s Toulouse Regionals",
+  "format": "OP-02",
+  "set_group": "OP02",
+  "program_id": null,
+  "start_date": "2023-05-03",
+  "source": null,
+  "player_count": 249,
+  "rounds": null,
+  "pie_chart_urls": [
+    "tournament-images/optcg/optcg-france-s-toulouse-regionals_2023-05-03.webp"
+  ],
+  "video_url": null,
+  "video_label": null,
+  "leader_breakdown": null,
+  "top_cut_breakdown": null,
+  "event_type": null,
+  "created_at": "2026-03-24T23:15:05.001392+00:00",
+  "tournament_results": [
+    {
+      "id": "000eb519-3364-4fcf-9113-c0dff85bbc9a",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP01-001",
+      "placement": 1,
+      "social_url": null,
+      "deck_colors": [
+        "Red"
+      ],
+      "player_name": "Nathan G.",
+      "result_order": 0,
+      "deck_list_url": [
+        "https://topdeckdiffusion.com/onepiece/decks/view/ayD8Iw==#"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "6388f1b7-68b9-481d-a0ab-78642ea9e81d",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP02-001",
+      "placement": 2,
+      "social_url": null,
+      "deck_colors": [
+        "Red"
+      ],
+      "player_name": "Mohamed A.",
+      "result_order": 1,
+      "deck_list_url": [
+        "https://topdeckdiffusion.com/onepiece/decks/view/ayD9Kg=="
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "39d0d501-d80b-422e-995d-1a5979edc7b0",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP02-001",
+      "placement": 3,
+      "social_url": null,
+      "deck_colors": [
+        "Red"
+      ],
+      "player_name": "Eddy A.",
+      "result_order": 2,
+      "deck_list_url": [
+        "https://topdeckdiffusion.com/onepiece/decks/view/ayD9Kw=="
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "835368ce-9489-4e7a-a45c-949aab2c9945",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP02-001",
+      "placement": 4,
+      "social_url": null,
+      "deck_colors": [
+        "Red"
+      ],
+      "player_name": "Nadir R.",
+      "result_order": 3,
+      "deck_list_url": [
+        "https://topdeckdiffusion.com/onepiece/decks/view/ayD9KA=="
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "bb45c135-469b-4773-a35e-09815bde1b5a",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP01-001",
+      "placement": 8,
+      "social_url": null,
+      "deck_colors": [
+        "Red"
+      ],
+      "player_name": "Christos A.",
+      "result_order": 4,
+      "deck_list_url": [
+        "https://topdeckdiffusion.com/onepiece/decks/view/ayD9Lg=="
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "9ef7fc47-3d79-4efc-af93-77db03702142",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP01-002",
+      "placement": 8,
+      "social_url": null,
+      "deck_colors": [
+        "Green",
+        "Red"
+      ],
+      "player_name": "Jordan B.",
+      "result_order": 5,
+      "deck_list_url": [
+        "https://topdeckdiffusion.com/onepiece/decks/view/ayD9LA=="
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "56f770fe-3a26-418a-9a3c-167cce1b4d8e",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP02-001",
+      "placement": 8,
+      "social_url": null,
+      "deck_colors": [
+        "Red"
+      ],
+      "player_name": "Kristian C.",
+      "result_order": 6,
+      "deck_list_url": [
+        "https://topdeckdiffusion.com/onepiece/decks/view/ayD9Lw=="
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "d5356bb6-c390-4a48-a5cb-d395baa1c95c",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP01-002",
+      "placement": 8,
+      "social_url": null,
+      "deck_colors": [
+        "Green",
+        "Red"
+      ],
+      "player_name": "Roberto R.",
+      "result_order": 7,
+      "deck_list_url": [
+        "https://topdeckdiffusion.com/onepiece/decks/view/ayD9KQ=="
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "70eb3fd4-01be-420f-b972-2d355eff1f72",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP01-001",
+      "placement": 16,
+      "social_url": null,
+      "deck_colors": [
+        "Red"
+      ],
+      "player_name": "Benjamin L.",
+      "result_order": 8,
+      "deck_list_url": [
+        "https://topdeckdiffusion.com/onepiece/decks/view/ayD1Kmo="
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "ce4fe00e-9df3-4282-82d3-97092fe85d36",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP02-001",
+      "placement": 16,
+      "social_url": null,
+      "deck_colors": [
+        "Red"
+      ],
+      "player_name": "Christian S.",
+      "result_order": 9,
+      "deck_list_url": [
+        "https://topdeckdiffusion.com/onepiece/decks/view/ayD1Km0="
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "f8507f44-ba86-4651-b791-000a41eec66f",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP02-001",
+      "placement": 16,
+      "social_url": null,
+      "deck_colors": [
+        "Red"
+      ],
+      "player_name": "Joao M.",
+      "result_order": 10,
+      "deck_list_url": [
+        "https://topdeckdiffusion.com/onepiece/decks/view/ayD9Iw=="
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "159c3dad-3de9-4ea1-a6ae-efc10a0c34b6",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "ST01-001",
+      "placement": 16,
+      "social_url": null,
+      "deck_colors": [
+        "Red"
+      ],
+      "player_name": "Michelangelo M.",
+      "result_order": 13,
+      "deck_list_url": [
+        "https://topdeckdiffusion.com/onepiece/decks/view/ayD1Kmg="
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "dc6b64a8-9575-4379-8132-29f31f1edcd1",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP02-001",
+      "placement": 16,
+      "social_url": null,
+      "deck_colors": [
+        "Red"
+      ],
+      "player_name": "Raul D.",
+      "result_order": 14,
+      "deck_list_url": [
+        "https://topdeckdiffusion.com/onepiece/decks/view/ayD1Kms="
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "e7fa9b30-2346-4ed7-88d7-bd01ad613ba8",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP02-001",
+      "placement": 16,
+      "social_url": null,
+      "deck_colors": [
+        "Red"
+      ],
+      "player_name": "Reginald J.",
+      "result_order": 15,
+      "deck_list_url": [
+        "https://topdeckdiffusion.com/onepiece/decks/view/ayD1Kmk="
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "347024cf-42ac-4f4f-8cdf-e53454201783",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP01-002",
+      "placement": 16,
+      "social_url": null,
+      "deck_colors": [
+        "Green",
+        "Red"
+      ],
+      "player_name": "Jonny T.",
+      "result_order": 11,
+      "deck_list_url": [
+        "https://topdeckdiffusion.com/onepiece/decks/view/ayD9Ig=="
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "3be67075-1784-4fa6-bb15-2f28bcf78383",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP01-060",
+      "placement": 16,
+      "social_url": null,
+      "deck_colors": [
+        "Blue"
+      ],
+      "player_name": "Matteo L.",
+      "result_order": 12,
+      "deck_list_url": [
+        "https://topdeckdiffusion.com/onepiece/decks/view/ayD9LQ=="
+      ],
+      "deck_type_secondary": null
+    }
+  ]
+}

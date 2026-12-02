@@ -1,0 +1,314 @@
+{
+  "id": "4210554c-5844-4990-8330-a1ce08a02abf",
+  "game_id": "optcg",
+  "tournament_name": "Barcelona June Treasure Cup",
+  "format": "OP-02",
+  "set_group": "OP02",
+  "program_id": null,
+  "start_date": "2023-06-26",
+  "source": "Gameria",
+  "player_count": 486,
+  "rounds": null,
+  "pie_chart_urls": [
+    "tournament-images/optcg/optcg-barcelona-june-treasure-cup_2023-06-26.webp"
+  ],
+  "video_url": null,
+  "video_label": null,
+  "leader_breakdown": null,
+  "top_cut_breakdown": null,
+  "event_type": null,
+  "created_at": "2026-03-24T23:15:02.258118+00:00",
+  "tournament_results": [
+    {
+      "id": "d6f7cf27-5ba4-4000-a2c6-24f8f4dc5fe6",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP01-001",
+      "placement": 16,
+      "social_url": null,
+      "deck_colors": [
+        "Red"
+      ],
+      "player_name": "Sedagame",
+      "result_order": 11,
+      "deck_list_url": [
+        "https://play.limitlesstcg.com/tournament/treasure-cup-barcelona-2023/player/sedagame/decklist"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "9bb78cd1-d59d-40ac-add1-941cb78117de",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "ST02-001",
+      "placement": 1,
+      "social_url": null,
+      "deck_colors": [
+        "Green"
+      ],
+      "player_name": "Klore",
+      "result_order": 0,
+      "deck_list_url": [
+        "https://play.limitlesstcg.com/tournament/treasure-cup-barcelona-2023/player/klore/decklist"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "b1ed9d66-8446-4030-a2e7-c1210f71c225",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP01-001",
+      "placement": 2,
+      "social_url": null,
+      "deck_colors": [
+        "Red"
+      ],
+      "player_name": "VoiceoftheWind",
+      "result_order": 1,
+      "deck_list_url": [
+        "https://play.limitlesstcg.com/tournament/treasure-cup-barcelona-2023/player/VoiceoftheWind/decklist"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "f9d9fda2-627e-4994-8d06-d79674f70720",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "ST02-001",
+      "placement": 4,
+      "social_url": null,
+      "deck_colors": [
+        "Green"
+      ],
+      "player_name": "Doek14",
+      "result_order": 2,
+      "deck_list_url": [
+        "https://play.limitlesstcg.com/tournament/treasure-cup-barcelona-2023/player/Doek14/decklist"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "b629d907-04c3-4e05-83ec-98478bdfa201",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP01-001",
+      "placement": 4,
+      "social_url": null,
+      "deck_colors": [
+        "Red"
+      ],
+      "player_name": "Yanis G",
+      "result_order": 3,
+      "deck_list_url": [
+        "https://play.limitlesstcg.com/tournament/treasure-cup-barcelona-2023/player/yan"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "a4f2adba-4bb2-4b48-82c6-3df76395ab58",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP02-025",
+      "placement": 8,
+      "social_url": null,
+      "deck_colors": [
+        "Green"
+      ],
+      "player_name": "Indomnia",
+      "result_order": 4,
+      "deck_list_url": [
+        "https://play.limitlesstcg.com/tournament/treasure-cup-barcelona-2023/player/indomnia/decklist"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "f5bd303c-10c9-414a-a83f-d5f61b031897",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "ST02-001",
+      "placement": 8,
+      "social_url": null,
+      "deck_colors": [
+        "Green"
+      ],
+      "player_name": "K1zan",
+      "result_order": 5,
+      "deck_list_url": [
+        "https://play.limitlesstcg.com/tournament/treasure-cup-barcelona-2023/player/k1zan/decklist"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "fc41645f-a3b6-485e-9fec-dae3b6d970ce",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP01-002",
+      "placement": 8,
+      "social_url": null,
+      "deck_colors": [
+        "Green",
+        "Red"
+      ],
+      "player_name": "David Ponces",
+      "result_order": 6,
+      "deck_list_url": [
+        "https://play.limitlesstcg.com/tournament/treasure-cup-barcelona-2023/player/park777/decklist"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "88ef7efd-6b1d-45f9-88e4-c441e11f92ef",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "ST01-001",
+      "placement": 8,
+      "social_url": null,
+      "deck_colors": [
+        "Red"
+      ],
+      "player_name": "Elnino001",
+      "result_order": 7,
+      "deck_list_url": [
+        "https://play.limitlesstcg.com/tournament/treasure-cup-barcelona-2023/player/elnino001/decklist"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "3606a309-fda3-4e13-b53a-ccd724dba1e2",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP01-002",
+      "placement": 16,
+      "social_url": null,
+      "deck_colors": [
+        "Green",
+        "Red"
+      ],
+      "player_name": "Gato22",
+      "result_order": 8,
+      "deck_list_url": [
+        "https://play.limitlesstcg.com/tournament/treasure-cup-barcelona-2023/player/gato22/decklist"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "a1bab6f0-5a85-455a-b42f-bd4acb5b3730",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "ST01-001",
+      "placement": 16,
+      "social_url": null,
+      "deck_colors": [
+        "Red"
+      ],
+      "player_name": "Oscar Villaescusa",
+      "result_order": 9,
+      "deck_list_url": [
+        "https://play.limitlesstcg.com/tournament/treasure-cup-barcelona-2023/player/alcalde/decklist"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "fbc2e305-39b4-47d2-bf16-551ae4454475",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP02-093",
+      "placement": 16,
+      "social_url": null,
+      "deck_colors": [
+        "Black"
+      ],
+      "player_name": "Ferilat",
+      "result_order": 10,
+      "deck_list_url": [
+        "https://play.limitlesstcg.com/tournament/treasure-cup-barcelona-2023/player/ferilat/decklist"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "d1a6d831-13c3-4da9-892a-3d2deb35588e",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "ST01-001",
+      "placement": 16,
+      "social_url": null,
+      "deck_colors": [
+        "Red"
+      ],
+      "player_name": "Yamii",
+      "result_order": 12,
+      "deck_list_url": [
+        "https://play.limitlesstcg.com/tournament/treasure-cup-barcelona-2023/player/yamii/decklist"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "73237e53-31e9-407d-8183-e5de26cc6033",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP01-002",
+      "placement": 16,
+      "social_url": null,
+      "deck_colors": [
+        "Green",
+        "Red"
+      ],
+      "player_name": "Adrian M",
+      "result_order": 13,
+      "deck_list_url": [
+        "https://play.limitlesstcg.com/tournament/treasure-cup-barcelona-2023/player/adrmsb/decklist"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "8ce2b0af-9e07-491e-b6d7-4ba5190dee44",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP02-001",
+      "placement": 16,
+      "social_url": null,
+      "deck_colors": [
+        "Red"
+      ],
+      "player_name": "Pandaah",
+      "result_order": 14,
+      "deck_list_url": [
+        "https://play.limitlesstcg.com/tournament/treasure-cup-barcelona-2023/player/pandaah/decklist"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "af685e38-0566-47fd-9df4-1b91e01f29c5",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "ST01-001",
+      "placement": 16,
+      "social_url": null,
+      "deck_colors": [
+        "Red"
+      ],
+      "player_name": "JKING11",
+      "result_order": 15,
+      "deck_list_url": [
+        "https://play.limitlesstcg.com/tournament/treasure-cup-barcelona-2023/player/jking11/decklist"
+      ],
+      "deck_type_secondary": null
+    }
+  ]
+}
