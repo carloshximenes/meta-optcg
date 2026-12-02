@@ -75,7 +75,16 @@ export function buildSiteData(dataDir, outDir) {
   const cards = {};
   for (const code of [...used].sort()) {
     const c = byCode[code];
-    if (c) cards[code] = { name: c.name, colors: c.color ?? [], category: c.category ?? null, image: c._defaultImagePath ?? `${code}.webp` };
+    if (c) {
+      cards[code] = {
+        name: c.name,
+        colors: c.color ?? [],
+        category: c.category ?? null,
+        cost: c.cost ?? null,
+        counter: c.counter ?? null,
+        image: c._defaultImagePath ?? `${code}.webp`,
+      };
+    }
   }
   writeFileSync(join(outDir, 'cards.json'), JSON.stringify(cards));
 
