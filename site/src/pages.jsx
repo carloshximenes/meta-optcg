@@ -1,4 +1,4 @@
-// Páginas do site: Dashboard, Torneios, Torneio, Líderes, Líder e Decklists.
+// Páginas do site: Dashboard, Torneios, Torneio, Líderes e Líder.
 import { useMemo, useState } from 'react';
 import { EVENT_PT, allDecks, cardImage, colorFill, dateBR, leaderName, metaShare, pct } from './data.js';
 import {
@@ -478,7 +478,10 @@ export function Leader({ edition, cards, data, code }) {
   const consensus = data.stats.consensus?.[code];
   const decks = useMemo(() => allDecks(data.tournaments).filter((d) => d.leader === code), [data.tournaments, code]);
   const results = useMemo(
-    () => data.tournaments.flatMap((t) => t.results.filter((r) => r.leader === code).map((r) => ({ ...r, tournament: t }))),
+    () =>
+      data.tournaments
+        .flatMap((t) => t.results.filter((r) => r.leader === code).map((r) => ({ ...r, tournament: t })))
+        .sort((a, b) => a.placement - b.placement || (b.tournament.date ?? '').localeCompare(a.tournament.date ?? '')),
     [data.tournaments, code],
   );
   const [open, setOpen] = useState(null);
@@ -527,7 +530,7 @@ export function Leader({ edition, cards, data, code }) {
         )}
       </Section>
 
-      <Section title={`Resultados no top (${results.length})`} action={<SectionLink to={`/${edition}/decklists?lider=${code}`}>Só as decklists</SectionLink>}>
+      <Section title={`Resultados no top (${results.length})`} action={<span className="text-sm text-zinc-400">da melhor colocação para baixo</span>}>
         <Panel>
           {results.map((r) => {
             const k = `${r.tournament.id}-${r.placement}-${r.player}`;
@@ -536,76 +539,6 @@ export function Leader({ edition, cards, data, code }) {
         </Panel>
         {decks.length === 0 && <p className="mt-2 text-sm text-zinc-500">Nenhuma lista publicada.</p>}
       </Section>
-    </>
-  );
-}
-
-/* ───────────────────────────── Decklists ───────────────────────────── */
-
-const PAGE = 20;
-
-export function Decklists({ edition, cards, data, query }) {
-  const decks = useMemo(() => allDecks(data.tournaments), [data.tournaments]);
-  const leaders = useMemo(() => {
-    const m = new Map();
-    for (const d of decks) m.set(d.leader, (m.get(d.leader) ?? 0) + 1);
-    return [...m.entries()].sort((a, b) => b[1] - a[1]);
-  }, [decks]);
-  const filter = query.get('lider') ?? '';
-  const [topN, setTopN] = useState('all');
-  const [limit, setLimit] = useState(PAGE);
-  const [open, setOpen] = useState(null);
-
-  const list = decks.filter((d) => (!filter || d.leader === filter) && (topN === 'all' || d.placement <= Number(topN)));
-  const onLeader = (e) => {
-    setLimit(PAGE);
-    window.location.hash = `/${edition}/decklists${e.target.value ? `?lider=${e.target.value}` : ''}`;
-  };
-
-  return (
-    <>
-      <h1 className="text-2xl font-bold text-white">Decklists · {edition}</h1>
-      <p className="mt-1 text-sm text-zinc-400">{decks.length} listas publicadas nos tops da edição.</p>
-      <div className="mt-5 flex flex-wrap items-center gap-3">
-        <select value={filter} onChange={onLeader} className="rounded-lg border border-white/10 bg-zinc-900 px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
-          <option value="">Todos os líderes</option>
-          {leaders.map(([code, n]) => (
-            <option key={code ?? 'x'} value={code ?? ''}>
-              {leaderName(code, cards)} {code ? `(${code})` : ''} · {n}
-            </option>
-          ))}
-        </select>
-        <Pills
-          options={[
-            { key: 'all', label: 'Todo o top' },
-            { key: '8', label: 'Top 8' },
-            { key: '4', label: 'Top 4' },
-            { key: '1', label: 'Campeões' },
-          ]}
-          value={topN}
-          onChange={(k) => {
-            setTopN(k);
-            setLimit(PAGE);
-          }}
-        />
-      </div>
-      <Panel className="mt-5">
-        {list.length ? (
-          list.slice(0, limit).map((d) => {
-            const k = `${d.tournament.id}-${d.placement}-${d.player}`;
-            return <ResultRow key={k} r={d} cards={cards} edition={edition} tournament={d.tournament} open={open === k} onToggle={() => setOpen(open === k ? null : k)} />;
-          })
-        ) : (
-          <div className="p-8 text-center text-zinc-400">Nenhuma lista com esses filtros.</div>
-        )}
-      </Panel>
-      {list.length > limit && (
-        <div className="mt-4 text-center">
-          <button type="button" onClick={() => setLimit(limit + PAGE)} className="rounded-lg border border-white/10 px-4 py-2 text-sm text-zinc-200 hover:border-blue-500/60">
-            Mostrar mais ({list.length - limit} restantes)
-          </button>
-        </div>
-      )}
     </>
   );
 }
