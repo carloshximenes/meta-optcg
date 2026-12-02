@@ -1,8 +1,27 @@
 // Páginas do site: Meta (início), Torneios, Torneio, Líderes e Líder.
 import { useMemo } from 'react';
+
+const OFFICIAL = new Set(['Large Official Event', 'Small Official Event']);
+
+/** Ranking recalculado a partir dos resultados (para o filtro de oficiais). */
+function rankFrom(tournaments, stats) {
+  const byCode = new Map((stats.leaders ?? []).map((l) => [l.leader, l]));
+  const m = new Map();
+  for (const t of tournaments) {
+    for (const r of t.results) {
+      if (!r.leader) continue;
+      const e = m.get(r.leader) ?? { leader: r.leader, name: byCode.get(r.leader)?.name, topCut: 0, top8: 0, wins: 0, conversion: undefined };
+      e.topCut += 1;
+      if (t.results.length >= 8 && r.placement <= 8) e.top8 += 1;
+      if (r.placement === 1) e.wins += 1;
+      m.set(r.leader, e);
+    }
+  }
+  return [...m.values()];
+}
 import { EVENT_PT, SMALL_SAMPLE, dateBR, leaderColors, leaderName, metaShare, pct, since } from './data.js';
 import {
-  CardTile, DateBadge, DeckGrid, DeckStats, EmptyState, Figure, HowToRead, Icon, LeaderLabel, LeaderThumb, Link, MoreLink, Panel, Placement, Section, ToneMeter, ColorDots, useQueryState,
+  CardTile, DateBadge, DeckGrid, DeckStats, EmptyState, Figure, HowToRead, Icon, LeaderLabel, LeaderThumb, Link, MoreLink, Panel, Placement, Section, ToneMeter, ColorDots, useQueryState, useFavorites,
 } from './ui.jsx';
 
 const nf = new Intl.NumberFormat('pt-BR');
@@ -21,12 +40,13 @@ function EventTag({ type }) {
 }
 
 function Conversion({ l }) {
+  if (l.conversion === undefined) return <span>títulos <b className="text-ink">{l.wins}</b></span>;
   if (l.conversion == null) return <span className="text-ink-3">sem base</span>;
   const small = l.participationsBase < SMALL_SAMPLE;
   return (
     <span title={`${l.participationsBase} participações em torneios com dados completos`}>
       conv. <b className="text-ink">{pct(l.conversion, 1)}</b>
-      {small && <span className="ml-1 text-ink-3">(amostra pequena)</span>}
+      {small && <span className="ml-1 text-band">(base {l.participationsBase})</span>}
     </span>
   );
 }
@@ -34,7 +54,7 @@ function Conversion({ l }) {
 /* ───────────────────────────── Ranking ───────────────────────────── */
 
 /** Linha do ranking de líderes: posição, rosto, nome, medidor em retícula e o número que manda. */
-function LeaderRow({ l, rank, cards, edition, value, valueLabel, meter, meterMax }) {
+function LeaderRow({ l, rank, cards, edition, value, valueLabel, meter, meterMax, fav = false }) {
   const colors = leaderColors(l.leader, cards);
   return (
     <Link to={`/${edition}/lider/${l.leader}`} className="group flex items-center gap-2.5 px-2.5 py-2.5 hover:bg-paper">
@@ -44,6 +64,7 @@ function LeaderRow({ l, rank, cards, edition, value, valueLabel, meter, meterMax
         <div className="flex items-center gap-1.5">
           <ColorDots code={l.leader} cards={cards} />
           <span className="truncate font-bold group-hover:underline">{l.name ?? leaderName(l.leader, cards)}</span>
+          {fav && <Icon name="star" filled className="h-4 w-4 shrink-0 text-band" />}
         </div>
         <ToneMeter value={meter} max={meterMax} colors={colors} className="mt-1.5 h-2.5" />
         <div className="mt-1 truncate text-xs text-ink-2">
@@ -84,13 +105,21 @@ function metaReport(stats, share, tournaments, cards) {
 }
 
 export function Dashboard({ edition, cards, data }) {
-  const { tournaments, stats } = data;
+  const { stats } = data;
+  const [scope, setScope] = useQueryState('eventos', 'todos');
+  const [favs] = useFavorites();
+  const official = scope === 'oficiais';
+  const tournaments = useMemo(() => (official ? data.tournaments.filter((t) => OFFICIAL.has(t.eventType)) : data.tournaments), [data.tournaments, official]);
   const share = useMemo(() => metaShare(tournaments, 10), [tournaments]);
-  const ranking = useMemo(() => [...(stats.leaders ?? [])].sort((a, b) => b.topCut - a.topCut || b.top8 - a.top8), [stats.leaders]);
+  const ranking = useMemo(
+    () => (official ? rankFrom(tournaments, stats) : [...(stats.leaders ?? [])]).sort((a, b) => b.topCut - a.topCut || (b.top8 ?? 0) - (a.top8 ?? 0)),
+    [official, tournaments, stats],
+  );
+  const mine = ranking.filter((l) => favs.includes(l.leader));
   const topTotal = ranking.reduce((s, l) => s + l.topCut, 0);
   const top = ranking.slice(0, 8);
   const latest = tournaments[0];
-  const report = metaReport(stats, share, tournaments, cards);
+  const report = official ? [] : metaReport(stats, share, tournaments, cards);
   const checked = since(data.checkedAt);
 
   return (
@@ -104,7 +133,23 @@ export function Dashboard({ edition, cards, data }) {
           {checked && <> · conferido {checked}</>}
         </p>
 
-        <Panel className="mt-4 divide-y divide-rule">
+        <div className="mt-3">
+          <Chips
+            options={[
+              { key: 'todos', label: 'Todos os torneios' },
+              { key: 'oficiais', label: 'Só oficiais' },
+            ]}
+            value={scope}
+            onChange={setScope}
+            label="Quais torneios contar"
+          />
+        </div>
+        {official && !tournaments.length ? (
+          <EmptyState action={<button type="button" onClick={() => setScope('todos')} className="font-bold text-band underline">Contar todos</button>}>
+            Nenhum torneio oficial publicado nesta edição ainda.
+          </EmptyState>
+        ) : (
+        <Panel className="mt-3 divide-y divide-rule">
           {top.map((l, i) => (
             <LeaderRow
               key={l.leader}
@@ -119,6 +164,26 @@ export function Dashboard({ edition, cards, data }) {
             />
           ))}
         </Panel>
+        )}
+        {mine.length > 0 && (
+          <Section title="Seus líderes" aside="favoritos deste aparelho" className="mt-6">
+            <Panel className="divide-y divide-rule">
+              {mine.map((l) => (
+                <LeaderRow
+                  key={l.leader}
+                  l={l}
+                  rank={ranking.indexOf(l) + 1}
+                  cards={cards}
+                  edition={edition}
+                  value={pct(topTotal ? l.topCut / topTotal : 0)}
+                  valueLabel={`${l.topCut}× no top`}
+                  meter={l.topCut}
+                  meterMax={top[0]?.topCut}
+                />
+              ))}
+            </Panel>
+          </Section>
+        )}
         <div className="flex justify-end">
           <MoreLink to={`/${edition}/lideres`}>Todos os líderes</MoreLink>
         </div>
@@ -460,22 +525,53 @@ export function Leaders({ edition, cards, data }) {
   const sign = dir === 'asc' ? -1 : 1;
   const col = COLS.find((c) => c.key === sort);
   const weak = (l) => sort === 'conversion' && (l.conversion == null || l.participationsBase < SMALL_SAMPLE);
-  const rows = [...(data.stats.leaders ?? [])].sort((a, b) => weak(a) - weak(b) || sign * ((b[sort] ?? -1) - (a[sort] ?? -1)) || b.topCut - a.topCut);
-  const max = Math.max(...rows.map((l) => l[sort] ?? 0), 0);
+  const [q, setQ] = useQueryState('busca', '');
+  const [favs] = useFavorites();
+  const ranked = [...(data.stats.leaders ?? [])].sort((a, b) => weak(a) - weak(b) || sign * ((b[sort] ?? -1) - (a[sort] ?? -1)) || b.topCut - a.topCut);
+  const max = Math.max(...ranked.map((l) => l[sort] ?? 0), 0);
+  const norm = (x) => (x ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const needle = norm(q.trim());
+  const matches = (l) => !needle || norm(l.name ?? leaderName(l.leader, cards)).includes(needle) || norm(l.leader).includes(needle);
+  const rankOf = new Map(ranked.map((l, i) => [l.leader, i + 1]));
+  const rows = ranked.filter(matches).sort((a, b) => favs.includes(b.leader) - favs.includes(a.leader));
   return (
     <>
-      <PageTitle sub={`${rows.length} líderes com resultado na ${edition}.`}>Líderes</PageTitle>
-      <div className="mt-4 md:hidden">
+      <PageTitle sub={`${ranked.length} líderes com resultado na ${edition}. Favoritos aparecem primeiro.`}>Líderes</PageTitle>
+      <label className="relative mt-4 flex max-w-md items-center">
+        <span className="sr-only">Buscar líder</span>
+        <Icon name="search" className="pointer-events-none absolute left-3 h-5 w-5 text-ink-2" />
+        <input
+          type="search"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder="Buscar por nome ou código (ex.: Luffy, OP09)"
+          className="h-11 w-full rounded-[2px] border-2 border-ink bg-sheet pl-10 pr-11 text-base placeholder:text-ink-3 [&::-webkit-search-cancel-button]:hidden"
+        />
+        {q && (
+          <button type="button" onClick={() => setQ('')} aria-label="Limpar busca" className="absolute right-0 flex h-11 w-11 items-center justify-center text-ink-2 hover:text-ink">
+            <Icon name="close" className="h-4 w-4" />
+          </button>
+        )}
+      </label>
+      <div className="mt-3 md:hidden">
         <Chips options={COLS.slice(0, 5).map((c) => ({ key: c.key, label: c.key === sort ? <SortLabel label={c.label} dir={dir} /> : c.label }))} value={sort} onChange={setSort} label="Ordenar por (toque de novo para inverter)" />
       </div>
 
+      {!rows.length && (
+        <div className="mt-3">
+          <EmptyState action={<button type="button" onClick={() => setQ('')} className="font-bold text-band underline">Limpar busca</button>}>
+            Nenhum líder encontrado para “{q}”.
+          </EmptyState>
+        </div>
+      )}
       {/* celular: lista */}
-      <Panel className="mt-3 divide-y divide-rule md:hidden">
+      <Panel className={`mt-3 divide-y divide-rule md:hidden ${rows.length ? '' : 'hidden'}`}>
         {rows.map((l, i) => (
           <LeaderRow
             key={l.leader}
             l={l}
-            rank={i + 1}
+            rank={rankOf.get(l.leader)}
+            fav={favs.includes(l.leader)}
             cards={cards}
             edition={edition}
             value={fmt(l, sort)}
@@ -487,7 +583,7 @@ export function Leaders({ edition, cards, data }) {
       </Panel>
 
       {/* telas largas: tabela ordenável */}
-      <Panel className="mt-5 hidden overflow-x-auto md:block">
+      <Panel className={`mt-5 hidden overflow-x-auto ${rows.length ? 'md:block' : ''}`}>
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b-2 border-ink text-left">
@@ -509,11 +605,12 @@ export function Leaders({ edition, cards, data }) {
           <tbody>
             {rows.map((l, i) => (
               <tr key={l.leader} className="border-b border-rule last:border-0 hover:bg-paper">
-                <td className="px-3 py-2 font-display text-lg tabular-nums text-ink-2">{i + 1}</td>
+                <td className="px-3 py-2 font-display text-lg tabular-nums text-ink-2">{rankOf.get(l.leader)}</td>
                 <td className="px-2 py-2">
                   <div className="flex items-center gap-2.5">
                     <LeaderThumb code={l.leader} cards={cards} size="h-9 w-9" />
                     <LeaderLabel code={l.leader} cards={cards} edition={edition} />
+                    {favs.includes(l.leader) && <Icon name="star" filled className="h-4 w-4 shrink-0 text-band" />}
                   </div>
                 </td>
                 {COLS.map((c) => (
@@ -566,15 +663,24 @@ export function Leader({ edition, cards, data, code }) {
         .sort((a, b) => a.placement - b.placement || (b.tournament.date ?? '').localeCompare(a.tournament.date ?? '')),
     [data.tournaments, code],
   );
-  const [open, setOpenKey] = useQueryState('lista', null);
-  const setOpen = (k) => setOpenKey(k);
+  const [openRaw, setOpenRaw] = useQueryState('listas', '');
+  const open = new Set(openRaw ? openRaw.split('|') : []);
+  const toggle = (k) => {
+    const n = new Set(open);
+    n.has(k) ? n.delete(k) : n.add(k);
+    setOpenRaw([...n].join('|'));
+  };
+  const [favs, toggleFav] = useFavorites();
+  const isFav = favs.includes(code);
   if (!l)
     return <EmptyState action={<Link to={`/${edition}/lideres`} className="font-bold text-band underline">Ver líderes</Link>}>Líder sem dados nesta edição.</EmptyState>;
 
   const core = consensus?.cards.filter((c) => c.inclusion >= 0.9) ?? [];
   const freq = consensus?.cards.filter((c) => c.inclusion >= 0.5 && c.inclusion < 0.9) ?? [];
   const flex = consensus?.cards.filter((c) => c.inclusion < 0.5) ?? [];
-  const withList = results.filter((r) => r.deck.length).length;
+  const listKeys = results.filter((r) => r.deck.length).map((r) => `${r.tournament.id}-${r.placement}-${r.player}`);
+  const withList = listKeys.length;
+  const allOpen = withList > 0 && listKeys.every((k) => open.has(k));
 
   return (
     <>
@@ -589,6 +695,15 @@ export function Leader({ edition, cards, data, code }) {
             <ColorDots code={code} cards={cards} />
             {code} · {edition}
           </div>
+          <button
+            type="button"
+            aria-pressed={isFav}
+            onClick={() => toggleFav(code)}
+            className={`mt-2 inline-flex h-10 items-center gap-1.5 rounded-[2px] border-2 border-ink px-3 text-sm font-bold ${isFav ? 'bg-ink text-sheet' : 'bg-sheet hover:bg-paper'}`}
+          >
+            <Icon name="star" filled={isFav} className={`h-4 w-4 ${isFav ? 'text-mark' : ''}`} />
+            {isFav ? 'Nos favoritos' : 'Favoritar'}
+          </button>
           <div className="mt-3 grid grid-cols-3 gap-x-3 gap-y-2 sm:grid-cols-5">
             <Figure value={l.topCut} label="no top" strong />
             <Figure value={l.top8 ?? '—'} label="top 8" />
@@ -602,12 +717,28 @@ export function Leader({ edition, cards, data, code }) {
         </div>
       </div>
 
-      <Section title="Listas do top" aside={`${results.length} resultados · ${withList} com lista`}>
+      <Section
+        title="Listas do top"
+        aside={
+          <>
+            {results.length} resultados · {withList} com lista
+            {withList > 0 && (
+              <button
+                type="button"
+                onClick={() => setOpenRaw(allOpen ? '' : listKeys.join('|'))}
+                className="ml-2 min-h-9 font-bold text-band hover:underline"
+              >
+                {allOpen ? 'Fechar todas' : 'Abrir todas'}
+              </button>
+            )}
+          </>
+        }
+      >
         {results.length ? (
           <Panel>
             {results.map((r) => {
               const k = `${r.tournament.id}-${r.placement}-${r.player}`;
-              return <ResultRow key={k} r={r} cards={cards} edition={edition} tournament={r.tournament} open={open === k} onToggle={() => setOpen(open === k ? null : k)} />;
+              return <ResultRow key={k} r={r} cards={cards} edition={edition} tournament={r.tournament} open={open.has(k)} onToggle={() => toggle(k)} />;
             })}
           </Panel>
         ) : (

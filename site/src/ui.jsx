@@ -1,5 +1,5 @@
 // Componentes visuais reaproveitados pelas páginas.
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 /** Estado guardado na URL (#/rota?chave=valor), sem criar entrada nova no histórico. */
 export function useQueryState(key, def) {
@@ -25,6 +25,36 @@ export const Link = ({ to, className = '', children, ...rest }) => (
   </a>
 );
 
+/** Líderes favoritos, guardados só neste aparelho. */
+const FAV_KEY = 'meta-optcg:favoritos';
+const favListeners = new Set();
+function readFavs() {
+  try {
+    return JSON.parse(localStorage.getItem(FAV_KEY) ?? '[]');
+  } catch {
+    return [];
+  }
+}
+export function useFavorites() {
+  const [favs, setFavs] = useState(readFavs);
+  useEffect(() => {
+    const on = () => setFavs(readFavs());
+    favListeners.add(on);
+    return () => favListeners.delete(on);
+  }, []);
+  const toggle = (code) => {
+    const next = favs.includes(code) ? favs.filter((c) => c !== code) : [...favs, code];
+    try {
+      localStorage.setItem(FAV_KEY, JSON.stringify(next));
+    } catch {
+      /* sem armazenamento: vale só nesta visita */
+    }
+    setFavs(next);
+    favListeners.forEach((f) => f());
+  };
+  return [favs, toggle];
+}
+
 /* ── Ícones (traço 2px, 24×24) ── */
 const ICONS = {
   meta: <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />,
@@ -44,11 +74,14 @@ const ICONS = {
   next: <path d="m9 5 7 7-7 7" />,
   out: <path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" />,
   down: <path d="m6 9 6 6 6-6" />,
+  close: <path d="M6 6l12 12M18 6 6 18" />,
+  star: <path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" />,
+  search: <><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></>,
 };
 
-export function Icon({ name, className = 'h-5 w-5' }) {
+export function Icon({ name, className = 'h-5 w-5', filled = false }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>
+    <svg viewBox="0 0 24 24" fill={filled ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>
       {ICONS[name]}
     </svg>
   );
@@ -342,7 +375,7 @@ export function HowToRead({ cuts, small = 10, className = '' }) {
         <dt className="font-bold">Conversão</dt>
         <dd className="text-ink-2">
           No top ÷ jogado, só nos torneios em que pelo menos 90% dos jogadores têm líder registrado. Com menos de {small} participações nessa base, aparece como
-          "amostra pequena" e vai para o fim quando a lista é ordenada por conversão.
+          "(base N)" em vermelho e vai para o fim quando a lista é ordenada por conversão.
         </dd>
         <dt className="font-bold">% do top</dt>
         <dd className="text-ink-2">Fatia das vagas de top cut da edição que o líder ocupou.</dd>
