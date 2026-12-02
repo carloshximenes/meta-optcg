@@ -1,5 +1,6 @@
 // Estatísticas por líder e lista consenso, calculadas a partir dos torneios brutos.
 import { normalizeLeader, parseDeckUrl, deckUrlOf } from './normalize.mjs';
+import { matchesFormat } from './store.mjs';
 
 const CUTS = [32, 16, 8, 4];
 const round = (n, d = 4) => Math.round(n * 10 ** d) / 10 ** d;
@@ -11,7 +12,7 @@ export function coverage(t) {
 }
 
 const inFormat = (ts, format) =>
-  ts.filter((t) => t.format === format && t.event_type !== 'Total Leader Data');
+  ts.filter((t) => matchesFormat(t, format) && t.event_type !== 'Total Leader Data');
 
 /**
  * Uma linha por líder: participações, entradas em cada corte do top e conversão.
