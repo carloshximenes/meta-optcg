@@ -47,3 +47,8 @@ export function saveCards(cards, file) {
 export function loadCards(file) {
   return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : [];
 }
+
+/** O torneio é da edição pedida? (mesmo valor do `?format=` da URL do site) */
+export function matchesFormat(t, format) {
+  return String(t?.format ?? '').trim().toUpperCase() === String(format ?? '').trim().toUpperCase();
+}
