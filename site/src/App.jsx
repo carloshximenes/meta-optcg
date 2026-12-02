@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { loadCards, loadEdition, loadEditions } from './data.js';
 import { Link, EmptyState } from './ui.jsx';
-import { Dashboard, Tournaments, Tournament, Leaders, Leader, Decklists } from './pages.jsx';
+import { Dashboard, Tournaments, Tournament, Leaders, Leader } from './pages.jsx';
 
 /** Rota a partir do hash: #/OP18/torneio/abc?lider=OP09-042 */
 function parseHash() {
@@ -28,7 +28,6 @@ const NAV = [
   { page: '', label: 'Dashboard' },
   { page: 'torneios', label: 'Torneios', match: ['torneio'] },
   { page: 'lideres', label: 'Líderes', match: ['lider'] },
-  { page: 'decklists', label: 'Decklists' },
 ];
 
 function Header({ edition, editions, page }) {
@@ -123,7 +122,6 @@ export default function App() {
       torneio: <Tournament {...ctx} id={route.id} />,
       lideres: <Leaders {...ctx} />,
       lider: <Leader {...ctx} code={route.id} />,
-      decklists: <Decklists {...ctx} />,
     };
     body = pages[route.page] ?? <EmptyState>Página não encontrada.</EmptyState>;
   }
