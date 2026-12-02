@@ -86,6 +86,38 @@ test('matriz Ranked identifica líderes por imagens nas linhas e colunas sem per
   assert.match(matrix, /56,7%/);
 });
 
+test('matriz Ranked alinha líderes e calcula apenas confrontos inversos disponíveis', () => {
+  const snapshot = {
+    format: 'OP18', date: '2026-11-26', source: 'Teste', ranking: [],
+    matchups: {
+      columns: ['B', 'A', 'D'],
+      rows: [
+        { leader: 'A', winRates: [32, 50, 0] },
+        { leader: 'B', winRates: [50, 67.9, null] },
+        { leader: 'C', winRates: [80, 60, null] },
+      ],
+    },
+  };
+  const html = render(pages.Ranked, { snapshots: [snapshot], cards: {} });
+  const matrix = html.match(/<table[^>]*><caption[^>]*>Taxa de vitória dos líderes das linhas[\s\S]*?<\/table>/)?.[0];
+  assert.ok(matrix);
+  const head = matrix.match(/<thead>([\s\S]*?)<\/thead>/)[1];
+  const body = matrix.match(/<tbody>([\s\S]*?)<\/tbody>/)[1];
+  const columns = [...head.matchAll(/<th[^>]*title="[^"]+ ([^"]+)"/g)].map((m) => m[1]);
+  const rows = [...body.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((m) => m[1]);
+  const rowCodes = rows.map((row) => row.match(/<th[^>]*title="[^"]+ ([^"]+)"/)[1]);
+  assert.deepEqual(columns, ['B', 'A', 'D', 'C']);
+  assert.deepEqual(rowCodes, columns);
+  const cells = (row) => [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => m[1]);
+  assert.match(cells(rows[0])[1], /^67,9%/); // valor informado prevalece sobre o inverso
+  assert.match(cells(rows[1])[3], /^40,0%/); // C contra A = 60%
+  assert.match(cells(rows[2])[1], /^100,0%/); // A contra D = 0%
+  assert.match(cells(rows[2])[1], /calculado a partir do confronto inverso/i);
+  assert.equal(cells(rows[2])[0], '—');
+  assert.equal(cells(rows[2])[2], '—');
+  assert.match(html, /calculado a partir do confronto inverso/i);
+});
+
 test('ranking é uma lista ordenada com posições e links para cada líder', () => {
   const html = render(pages.Dashboard, { edition: 'OP18', cards, data });
   const ranking = html.match(/<ol aria-label="Ranking de líderes"[^>]*>[\s\S]*?<\/ol>/)?.[0];

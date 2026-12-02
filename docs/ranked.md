@@ -33,8 +33,26 @@ Cada arquivo representa um levantamento e contém:
 Use códigos de cartas como identificadores de líderes. Percentuais são números
 de 0 a 100, não frações; por exemplo, `53.4` representa 53,4%. Na matriz, cada
 percentual é a taxa de vitória do líder da **linha** contra o líder da coluna.
-Use `null` para um valor que não esteja disponível; não calcule o complemento
-nem suponha que as listas de linhas e colunas sejam iguais.
+Use `null` para um valor que não esteja disponível. Preserve no JSON a matriz
+original, sem calcular complementos nem supor que as listas de linhas e colunas
+sejam iguais.
+
+## Apresentação dos confrontos
+
+O site mostra os mesmos líderes nas duas direções, na mesma ordem: primeiro os
+líderes das colunas originais e depois os líderes presentes somente nas linhas,
+na ordem em que aparecem. Para cada confronto:
+
+- Um valor presente na imagem tem prioridade e é exibido sem alteração.
+- Se não houver valor direto, mas houver valor para o confronto inverso, o site
+  mostra `100% - valor inverso`, arredondado a uma casa decimal, com um
+  asterisco e uma legenda que o identificam como calculado.
+- Sem valor direto ou inverso, o site mostra `—`, inclusive na diagonal quando
+  não houver dado para ela. Nenhum valor é acrescentado ao JSON original.
+
+O cálculo do complemento foi autorizado pelo usuário e pressupõe taxas
+complementares; valores informados em ambas as direções nunca são substituídos,
+mesmo que o arredondamento faça seus totais diferirem de 100%.
 
 O site deve permitir selecionar levantamentos por formato e data, exibindo por
 padrão o de data mais recente. Um envio posterior com data anterior permanece
@@ -45,4 +63,5 @@ no histórico e não se torna o atual.
 As imagens fornecidas identificam o formato OP18 e a data de 26 de novembro de
 2026, cujo ano foi confirmado pelo usuário. O ranking contém dez líderes; a
 matriz fornecida contém 11 linhas e 12 colunas. Esses conjuntos não são
-idênticos e devem ser preservados sem completar confrontos ausentes.
+idênticos e devem ser preservados no JSON; a apresentação alinha os 13 líderes
+e só calcula confrontos quando há um valor inverso disponível.

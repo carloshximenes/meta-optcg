@@ -98,3 +98,17 @@ test('recusa datas Ranked inexistentes para não afetar a ordenação', () => {
   }));
   assert.throws(() => buildSiteData(data, mkdtempSync(join(tmpdir(), 'site-'))), /ranked|data/i);
 });
+
+test('recusa líderes repetidos nas linhas da matriz Ranked', () => {
+  const data = mkdtempSync(join(tmpdir(), 'ranked-'));
+  const dir = join(data, 'ranked', 'OP18');
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, '2026-11-26.json'), JSON.stringify({
+    format: 'OP18', date: '2026-11-26', source: 'Teste', ranking: [],
+    matchups: {
+      columns: ['OP09-042'],
+      rows: [{ leader: 'OP09-042', winRates: [50] }, { leader: 'OP09-042', winRates: [60] }],
+    },
+  }));
+  assert.throws(() => buildSiteData(data, mkdtempSync(join(tmpdir(), 'site-'))), /ranked|matriz/i);
+});

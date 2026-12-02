@@ -26,6 +26,7 @@ function loadRanked(dataDir, used) {
         || !snapshot.source || !Array.isArray(ranking) || !Array.isArray(matchups?.columns) || !Array.isArray(matchups?.rows)
         || matchups.columns.some((code) => typeof code !== 'string' || !code)
         || new Set(matchups.columns).size !== matchups.columns.length
+        || new Set(matchups.rows.map((row) => row.leader)).size !== matchups.rows.length
         || matchups.rows.some((row) => typeof row.leader !== 'string' || !row.leader || !Array.isArray(row.winRates)
           || row.winRates.length !== matchups.columns.length || row.winRates.some((n) => !percent(n)))
         || ranking.some((r) => !Number.isInteger(r.rank) || r.rank < 1 || typeof r.leader !== 'string' || !r.leader

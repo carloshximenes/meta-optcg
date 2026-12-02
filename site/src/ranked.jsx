@@ -14,6 +14,20 @@ export function Ranked({ snapshots, cards }) {
 
   if (!current) return <EmptyState>Nenhum levantamento Ranked disponível ainda.</EmptyState>;
 
+  const { columns, rows } = current.matchups;
+  const leaders = [...new Set([...columns, ...rows.map((row) => row.leader)])];
+  const columnIndex = new Map(columns.map((code, index) => [code, index]));
+  const rowsByLeader = new Map(rows.map((row) => [row.leader, row]));
+  const directRate = (leader, opponent) => rowsByLeader.get(leader)?.winRates[columnIndex.get(opponent)];
+  const matchup = (leader, opponent) => {
+    const direct = directRate(leader, opponent);
+    if (direct != null) return { value: direct, inferred: false };
+    const reverse = directRate(opponent, leader);
+    return reverse == null
+      ? { value: null, inferred: false }
+      : { value: Math.round((100 - reverse) * 10) / 10, inferred: true };
+  };
+
   return (
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -81,14 +95,14 @@ export function Ranked({ snapshots, cards }) {
       </Section>
 
       <Section title="Confrontos" aside="Taxa de vitória no simulador">
-        <p className="mb-3 text-sm text-ink-2">Cada valor é a taxa de vitória do líder da linha contra o líder da coluna. Deslize para ver os confrontos.</p>
+        <p className="mb-3 text-sm text-ink-2">Cada valor é a taxa de vitória do líder da linha contra o líder da coluna. * Calculado a partir do confronto inverso; — sem dados. Deslize para ver os confrontos.</p>
         <div role="region" aria-label="Matriz de confrontos Ranked" tabIndex={0} className="overflow-x-auto rounded-xl border border-line bg-sheet">
           <table className="w-full border-collapse text-left text-xs tabular-nums">
             <caption className="sr-only">Taxa de vitória dos líderes das linhas contra os líderes das colunas</caption>
             <thead>
               <tr>
                 <th scope="col" className="sticky left-0 z-10 min-w-20 border-b border-r border-line bg-sheet-2 px-2 py-2 text-center">Líder / contra</th>
-                {current.matchups.columns.map((code) => (
+                {leaders.map((code) => (
                   <th key={code} scope="col" title={`${leaderName(code, cards)} ${code}`} className="min-w-20 border-b border-line bg-sheet-2 px-2 py-2 text-center">
                     <span className="inline-flex"><LeaderThumb code={code} cards={cards} size="h-12 w-12" /></span>
                     <span aria-hidden="true" className="block whitespace-nowrap text-xs font-normal text-ink-3">{code}</span>
@@ -98,18 +112,21 @@ export function Ranked({ snapshots, cards }) {
               </tr>
             </thead>
             <tbody>
-              {current.matchups.rows.map((row) => (
-                <tr key={row.leader}>
-                  <th scope="row" title={`${leaderName(row.leader, cards)} ${row.leader}`} className="sticky left-0 z-10 border-b border-r border-line bg-sheet px-2 py-2 text-center">
-                    <span className="inline-flex"><LeaderThumb code={row.leader} cards={cards} size="h-12 w-12" /></span>
-                    <span aria-hidden="true" className="block whitespace-nowrap text-xs font-normal text-ink-3">{row.leader}</span>
-                    <span className="sr-only">{leaderName(row.leader, cards)} {row.leader}</span>
+              {leaders.map((leader) => (
+                <tr key={leader}>
+                  <th scope="row" title={`${leaderName(leader, cards)} ${leader}`} className="sticky left-0 z-10 border-b border-r border-line bg-sheet px-2 py-2 text-center">
+                    <span className="inline-flex"><LeaderThumb code={leader} cards={cards} size="h-12 w-12" /></span>
+                    <span aria-hidden="true" className="block whitespace-nowrap text-xs font-normal text-ink-3">{leader}</span>
+                    <span className="sr-only">{leaderName(leader, cards)} {leader}</span>
                   </th>
-                  {row.winRates.map((value, index) => (
-                    <td key={current.matchups.columns[index]} className={`border-b border-line px-2 py-3 text-center font-semibold ${value == null || value === 50 ? '' : value > 50 ? 'bg-green-900/35' : 'bg-red-900/35'}`}>
-                      {percent(value)}
-                    </td>
-                  ))}
+                  {leaders.map((opponent) => {
+                    const { value, inferred } = matchup(leader, opponent);
+                    return (
+                      <td key={opponent} className={`border-b border-line px-2 py-3 text-center font-semibold ${value == null || value === 50 ? '' : value > 50 ? 'bg-green-900/35' : 'bg-red-900/35'}`}>
+                        {percent(value)}{inferred && <><span aria-hidden="true">*</span><span className="sr-only"> calculado a partir do confronto inverso</span></>}
+                      </td>
+                    );
+                  })}
                 </tr>
               ))}
             </tbody>
