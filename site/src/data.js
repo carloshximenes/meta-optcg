@@ -14,12 +14,12 @@ export const loadCards = () => getJson('cards.json');
 export const loadEdition = (format) => getJson(`${encodeURIComponent(format)}.json`);
 
 export const COLOR_HEX = {
-  Red: '#e0262f',
-  Green: '#1f9d55',
-  Blue: '#2563c9',
-  Purple: '#8a3fc4',
-  Black: '#2b2b2b',
-  Yellow: '#f2c200',
+  Red: '#ef5a55',
+  Green: '#2fc47a',
+  Blue: '#5aa6f2',
+  Purple: '#aa7bfe',
+  Black: '#8b95a7',
+  Yellow: '#f2c14e',
 };
 
 export const EVENT_PT = {

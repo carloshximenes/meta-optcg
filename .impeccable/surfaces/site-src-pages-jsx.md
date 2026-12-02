@@ -14,14 +14,14 @@ Unresolved: data freshness wording once scheduled sync is confirmed; favorites s
 
 ## Direction contract
 
-THESIS: The meta reads like a weekly shōnen manga issue's ranking page: who is on top this week, inked plainly. Refuses the dark esports stats dashboard with glowing accents and card grids.
+THESIS: A phone-first meta tracker that sits beside OPlayTCG and ChinoizeCupStats at their finish level: who is topping, in one scan, then the lists. Refuses ornament and novelty skins; convention is the commitment.
 
-OWN-WORLD: Bright newsprint-white ground (#fafaf7), ink black (#121212) text and 2px ink panel rules, a Jump-red (#d4001c) shell band (header + active nav), the six game colours only as data. Type: Archivo variable, condensed 800 for headings and numbers, normal width for body, tabular figures. Signature move: screentone meters, every share/conversion bar filled with halftone dots in the leader's card colour inside an ink outline. No shadows, no gradients, no rounded cards beyond 2px.
+OWN-WORLD: Night navy ground (#050b16) with faint radial glows, surfaces #0c1a2d / #11233a with 1px #1e2f47 borders and 12px radius, text #f3f6fa / #c5cdd8 / #97a3b4, cyan accent #5ccbf2 for active state and links, gold #f2c14e for 1st place, game colours as data. Mona Sans variable: expanded 800 for headings and figures, regular for body. Signature: rounded ranking bars split in the leader's colours, with card art thumbnails.
 
-STORY: The player opens the site and immediately sees the ranking of leaders topping this edition with share, Top 8 count and conversion, with the data date and sample. They tap a leader, see its consensus list and decks by placement, and come back to the same place.
+STORY: The player opens the site and sees the ranking of leaders topping the edition (share of top cut spots, Top 8, conversion with its base), filters to official events if wanted, taps a leader, opens its best lists by placement, favourites it, and comes back to the same place.
 
-FIRST VIEWPORT: Red band header (wordmark left, edition select right, 52px). Under it a "Meta agora" strip: last update date, tournaments and decks counted. Then a numbered ranking list, rows ~64px: rank numeral (condensed 800), leader thumb, name + colour dots, share % right, screentone meter below the name with Top 8 count. At least 5 rows visible at 390x844. Bottom nav (Meta / Torneios / Líderes) fixed, red underline on active. Primary action: tapping a row opens the leader.
+FIRST VIEWPORT: Translucent navy header (wordmark, edition select). "Meta agora OP18" heading, data line with tournaments, top cut spots and last check. Segmented "Todos os torneios / Só oficiais". Ranking panel with rows ~80px: rank, thumb, name + colour dots, split-colour bar, code/T8/conversion line, share % right. Six or more rows at 390x844. Bottom tab bar Meta / Torneios / Líderes with active pill.
 
-FORM: Shōnen manga print, candidate 4 of 7 on my ordered list. seed:b4e83bb5fa7b5534
+FORM: seed: none (pinned) — user: "Use esses 2 sites como referencias de design system: https://chinoizecupstats.com/ https://oplaytcg.com/en"
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

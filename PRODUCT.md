@@ -35,6 +35,8 @@ Não é mais um agregador de resultados: a análise é feita para preparar um ti
 
 ## Brand Commitments
 
+- Design system de referência (definido pelo dono em 02/12/2026): OPlayTCG (oplaytcg.com) e ChinoizeCupStats (chinoizecupstats.com). Tema escuro azul-marinho, superfícies arredondadas com borda suave, acento ciano, arte das cartas em destaque, barra de abas inferior no celular. Seguir essa convenção da categoria no nível de acabamento dessas duas referências.
+
 - Nome: **Meta OPTCG** (confirmado; sem marca de time).
 
 ## Evidence on Hand

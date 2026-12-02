@@ -90,9 +90,9 @@ export function Icon({ name, className = 'h-5 w-5', filled = false }) {
 export function Section({ title, aside, action, children, className = '' }) {
   return (
     <section className={`mt-9 ${className}`}>
-      <div className="mb-3 flex items-end justify-between gap-3 border-b-2 border-ink pb-1.5">
-        <h2 className="shrink-0 font-display text-[1.6rem] uppercase text-ink">{title}</h2>
-        {aside && <span className="pb-0.5 text-right text-xs text-ink-3">{aside}</span>}
+      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+        <h2 className="shrink-0 font-display text-xl text-ink">{title}</h2>
+        {aside && <span className="text-xs text-ink-3">{aside}</span>}
       </div>
       {children}
       {action && <div className="mt-2 flex justify-end">{action}</div>}
@@ -100,11 +100,11 @@ export function Section({ title, aside, action, children, className = '' }) {
   );
 }
 
-export const Panel = ({ className = '', children }) => <div className={`rounded-[2px] border-2 border-ink bg-sheet ${className}`}>{children}</div>;
+export const Panel = ({ className = '', children }) => <div className={`rounded-xl border border-line bg-sheet ${className}`}>{children}</div>;
 
 export function MoreLink({ to, children }) {
   return (
-    <Link to={to} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-band hover:underline">
+    <Link to={to} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-accent hover:underline">
       {children}
       <Icon name="next" className="h-4 w-4" />
     </Link>
@@ -115,8 +115,8 @@ export function ColorDots({ code, cards }) {
   const cs = leaderColors(code, cards);
   return (
     <span className="inline-flex shrink-0 gap-0.5" aria-hidden>
-      {(cs.length ? cs : ['#b5b5ad']).map((c, i) => (
-        <span key={i} className="h-2.5 w-2.5 rounded-full border border-ink" style={{ background: c }} />
+      {(cs.length ? cs : ['#56657c']).map((c, i) => (
+        <span key={i} className="h-2.5 w-2.5 rounded-full ring-1 ring-white/20" style={{ background: c }} />
       ))}
     </span>
   );
@@ -128,10 +128,7 @@ export function LeaderThumb({ code, cards, size = 'h-10 w-10' }) {
   const cs = leaderColors(code, cards);
   if (!code || erro) {
     return (
-      <div
-        className={`${size} tone shrink-0 rounded-[2px] border-[1.5px] border-ink`}
-        style={{ '--tone-a': cs[0] ?? '#9a9a92', '--tone-b': cs[1] ?? cs[0] ?? '#9a9a92' }}
-      />
+      <div className={`${size} shrink-0 rounded-lg border border-line`} style={{ background: splitFill(cs, '#2a3a52') }} />
     );
   }
   return (
@@ -140,7 +137,7 @@ export function LeaderThumb({ code, cards, size = 'h-10 w-10' }) {
       alt=""
       loading="lazy"
       onError={() => setErro(true)}
-      className={`${size} shrink-0 rounded-[2px] border-[1.5px] border-ink bg-rule object-cover object-[50%_22%]`}
+      className={`${size} shrink-0 rounded-lg border border-line bg-sheet-2 object-cover object-[50%_22%]`}
     />
   );
 }
@@ -162,21 +159,23 @@ export function LeaderLabel({ code, cards, edition, small = false, showCode = tr
   );
 }
 
+/** Uma ou duas cores do líder, lado a lado (sem degradê). */
+export function splitFill(cs, fallback = 'var(--color-ink-3)') {
+  if (!cs?.length) return fallback;
+  if (cs.length === 1) return cs[0];
+  return `linear-gradient(90deg, ${cs[0]} 50%, ${cs[1]} 50%)`;
+}
+
 /**
- * Assinatura visual: medidor em retícula. A largura é o valor; os pontos têm a(s) cor(es) do líder.
+ * Medidor do ranking. A largura é o valor; os pontos têm a(s) cor(es) do líder.
  */
 export function ToneMeter({ value, max = 1, colors = [], className = 'h-2.5' }) {
   const w = max > 0 && value > 0 ? Math.max(3, Math.min(100, (value / max) * 100)) : 0;
   const a = colors[0] ?? 'var(--color-ink-3)';
   return (
     <div className={`relative w-full ${className}`} aria-hidden>
-      <div className="absolute inset-y-0 left-0 right-0 border-b border-rule" />
-      {w > 0 && (
-        <div
-          className="tone tone-dense relative h-full rounded-[1px] border-[1.5px] border-ink"
-          style={{ width: `${w}%`, '--tone-a': a, '--tone-b': colors[1] ?? a }}
-        />
-      )}
+      <div className="absolute inset-0 rounded-full bg-white/[0.06]" />
+      {w > 0 && <div className="relative h-full rounded-full" style={{ width: `${w}%`, background: splitFill(colors.length ? colors : [a]) }} />}
     </div>
   );
 }
@@ -185,7 +184,7 @@ export function ToneMeter({ value, max = 1, colors = [], className = 'h-2.5' }) 
 export function Figure({ value, label, strong = false, className = '' }) {
   return (
     <div className={`min-w-0 ${className}`}>
-      <div className={`font-display text-2xl tabular-nums ${strong ? 'text-band' : 'text-ink'}`}>{value}</div>
+      <div className={`font-display text-2xl tabular-nums ${strong ? 'text-accent' : 'text-ink'}`}>{value}</div>
       <div className="mt-0.5 text-xs text-ink-3">{label}</div>
     </div>
   );
@@ -194,8 +193,8 @@ export function Figure({ value, label, strong = false, className = '' }) {
 export function DateBadge({ iso }) {
   const { day, month } = dateParts(iso);
   return (
-    <div className="flex h-12 w-11 shrink-0 flex-col items-center justify-center rounded-[2px] border-2 border-ink bg-sheet">
-      <span className="text-[0.75rem] font-bold uppercase leading-none text-band">{month}</span>
+    <div className="flex h-12 w-11 shrink-0 flex-col items-center justify-center rounded-xl border border-line bg-sheet">
+      <span className="text-[0.75rem] font-bold uppercase leading-none text-accent">{month}</span>
       <span className="font-display text-xl tabular-nums">{day}</span>
     </div>
   );
@@ -205,7 +204,7 @@ export function Placement({ n }) {
   const first = n === 1;
   return (
     <span
-      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] font-display text-xl tabular-nums ${first ? 'bg-mark text-ink' : n <= 4 ? 'text-ink' : 'text-ink-3'}`}
+      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg font-display text-lg tabular-nums ${first ? 'bg-mark text-paper' : n <= 4 ? 'text-ink' : 'text-ink-3'}`}
       aria-label={`${n}º lugar`}
     >
       {n}
@@ -225,9 +224,9 @@ export function DeckGrid({ deck, leader, cards }) {
     <div className="grid grid-cols-4 gap-x-2 gap-y-2.5 sm:grid-cols-6 lg:grid-cols-8">
       {groups.flatMap((g) => [
         <div key={`h-${g.key}`} className="col-span-full mt-1.5 flex items-center gap-2 first:mt-0">
-          <span className="font-display text-base uppercase">{GROUP_PT[g.key]}</span>
-          {g.key !== 'Leader' && <span className="font-display text-base tabular-nums text-band">{g.count}</span>}
-          <span className="h-[2px] flex-1 bg-ink" />
+          <span className="text-xs font-bold uppercase tracking-[0.08em] text-ink-2">{GROUP_PT[g.key]}</span>
+          {g.key !== 'Leader' && <span className="rounded-md bg-accent/15 px-1.5 text-xs font-bold tabular-nums text-accent">{g.count}</span>}
+          <span className="h-px flex-1 bg-line" />
         </div>,
         ...g.cards.map((c) => <CardTile key={c.code} code={c.code} qty={c.qty} cards={cards} highlight={c.code === leader} />),
       ])}
@@ -242,11 +241,10 @@ export function CardTile({ code, qty, cards, highlight = false, caption }) {
   return (
     <figure className="min-w-0">
       <div
-        className={`relative aspect-[600/838] overflow-hidden rounded-[3px] border-[1.5px] border-ink ${ok ? 'bg-ink' : 'tone'} ${highlight ? 'outline-[3px] outline-offset-1 outline-mark' : ''}`}
-        style={{ '--tone-a': 'var(--color-rule)' }}
+        className={`relative aspect-[600/838] overflow-hidden rounded-lg border border-line ${ok ? 'bg-paper' : 'bg-sheet-2'} ${highlight ? 'outline-[3px] outline-offset-1 outline-mark' : ''}`}
       >
         {!ok && !erro && (
-          <span className="absolute inset-x-1 top-1/2 -translate-y-1/2 rounded-[2px] bg-sheet/90 px-1 py-0.5 text-center text-xs font-semibold leading-tight break-words text-ink-2">{name}</span>
+          <span className="absolute inset-x-1 top-1/2 -translate-y-1/2 rounded-xl bg-paper/80 px-1 py-0.5 text-center text-xs font-semibold leading-tight break-words text-ink-2">{name}</span>
         )}
         {!erro ? (
           <img src={cardImage(code, cards)} alt={name} loading="lazy" onLoad={() => setOk(true)} onError={() => setErro(true)} className={`relative h-full w-full object-cover ${ok ? '' : 'opacity-0'}`} />
@@ -254,7 +252,7 @@ export function CardTile({ code, qty, cards, highlight = false, caption }) {
           <div className="flex h-full items-center justify-center bg-sheet p-1 text-center text-xs leading-tight text-ink-2">{name}</div>
         )}
         {qty != null && (
-          <span className="absolute bottom-0 right-0 flex h-6 min-w-6 items-center justify-center rounded-tl-[3px] bg-ink px-1.5 font-display text-base tabular-nums text-sheet">
+          <span className="absolute bottom-0 right-0 flex h-6 min-w-6 items-center justify-center rounded-tl-lg bg-paper/90 px-1.5 font-display text-sm tabular-nums text-ink">
             {qty}
           </span>
         )}
@@ -269,7 +267,7 @@ const TYPE_PT = { Character: 'Personagens', Event: 'Eventos', Stage: 'Stages' };
 function StatTitle({ children, extra }) {
   return (
     <div className="mb-2.5 flex items-baseline gap-2">
-      <span className="font-display text-base uppercase">{children}</span>
+      <span className="text-xs font-bold uppercase tracking-[0.08em] text-ink-2">{children}</span>
       {extra && <span className="text-xs text-ink-2">{extra}</span>}
     </div>
   );
@@ -296,7 +294,7 @@ export function DeckStats({ deck, leader, cards }) {
   const maxColor = Math.max(...s.colors.map((c) => c.count), 1);
   const BAR = 60; // altura máxima das barras, em px
   return (
-    <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-5 border-t-2 border-ink pt-4 lg:grid-cols-[minmax(0,2.2fr)_auto_1fr_1fr]">
+    <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-4 lg:grid-cols-[minmax(0,2.2fr)_auto_1fr_1fr]">
       <div className="col-span-2 min-w-0 lg:col-span-1">
         <StatTitle extra={s.avgCost != null ? <>custo médio <b className="text-ink">{String(s.avgCost).replace('.', ',')}</b></> : null}>Curva de custo</StatTitle>
         <div className="flex items-end gap-1">
@@ -304,11 +302,11 @@ export function DeckStats({ deck, leader, cards }) {
             <div key={i} className="flex min-w-0 flex-1 flex-col items-center">
               <span className="mb-0.5 h-4 text-xs font-bold tabular-nums">{n || ''}</span>
               {n ? (
-                <div className="tone tone-dense w-full max-w-6 border-[1.5px] border-b-0 border-ink" style={{ height: `${Math.max(5, (n / maxCurve) * BAR)}px` }} />
+                <div className="w-full max-w-6 rounded-t-md bg-accent/80" style={{ height: `${Math.max(5, (n / maxCurve) * BAR)}px` }} />
               ) : (
                 <div className="h-px w-full max-w-6" />
               )}
-              <span className="w-full border-t-2 border-ink pt-0.5 text-center text-xs tabular-nums text-ink-2">{i === 10 ? '10+' : i}</span>
+              <span className="w-full border-t border-line pt-0.5 text-center text-xs tabular-nums text-ink-2">{i === 10 ? '10+' : i}</span>
             </div>
           ))}
         </div>
@@ -321,10 +319,10 @@ export function DeckStats({ deck, leader, cards }) {
               <div key={c.color} className="flex w-9 flex-col items-center">
                 <span className="mb-0.5 text-xs font-bold tabular-nums">{c.count}</span>
                 <div
-                  className="tone tone-dense w-7 border-[1.5px] border-b-0 border-ink"
-                  style={{ height: `${Math.max(5, (c.count / maxColor) * BAR)}px`, '--tone-a': COLOR_HEX[c.color] ?? '#71717a' }}
+                  className="w-7 rounded-t-md"
+                  style={{ height: `${Math.max(5, (c.count / maxColor) * BAR)}px`, background: COLOR_HEX[c.color] ?? '#71717a' }}
                 />
-                <span className="w-full border-t-2 border-ink pt-0.5 text-center text-xs text-ink-2">{COLOR_PT[c.color] ?? c.color}</span>
+                <span className="w-full border-t border-line pt-0.5 text-center text-xs text-ink-2">{COLOR_PT[c.color] ?? c.color}</span>
               </div>
             ))}
           </div>
@@ -357,12 +355,12 @@ export function EmptyState({ children, action }) {
 /** "Como ler os números": definições sempre visíveis no toque (sem depender de title). */
 export function HowToRead({ cuts, small = 10, className = '' }) {
   return (
-    <details className={`group mt-3 rounded-[2px] border-2 border-ink bg-sheet ${className}`}>
+    <details className={`group mt-3 rounded-xl border border-line bg-sheet ${className}`}>
       <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-3 font-bold [&::-webkit-details-marker]:hidden">
         Como ler os números
         <Icon name="down" className="h-4 w-4 transition-transform group-open:rotate-180" />
       </summary>
-      <dl className="grid gap-x-4 gap-y-2 border-t-2 border-ink px-3 py-3 text-sm sm:grid-cols-[auto_1fr]">
+      <dl className="grid gap-x-4 gap-y-2 border-t border-line px-3 py-3 text-sm sm:grid-cols-[auto_1fr]">
         <dt className="font-bold">No top</dt>
         <dd className="text-ink-2">Vezes que o líder entrou no top cut publicado de um torneio.</dd>
         <dt className="font-bold">T32, T16, T8, T4</dt>
