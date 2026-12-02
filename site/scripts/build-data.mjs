@@ -1,0 +1,93 @@
+// Prepara os dados do site a partir de data/: um JSON por edição + as cartas usadas.
+// Uso: node site/scripts/build-data.mjs [pasta-data] [pasta-saida]
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { normalizeLeader, parseDeckUrl, deckUrlOf } from '../../src/normalize.mjs';
+import { coverage } from '../../src/stats.mjs';
+
+const readJson = (f) => JSON.parse(readFileSync(f, 'utf8'));
+
+function slimTournament(t) {
+  const breakdown = new Map();
+  for (const l of t.leader_breakdown ?? []) {
+    const leader = normalizeLeader(l.deck_type);
+    breakdown.set(leader, (breakdown.get(leader) ?? 0) + (Number(l.count) || 0));
+  }
+  return {
+    id: t.id,
+    name: t.tournament_name,
+    date: t.start_date,
+    eventType: t.event_type ?? null,
+    players: t.player_count ?? null,
+    rounds: t.rounds ?? null,
+    source: t.source ?? null,
+    coverage: Math.round(coverage(t) * 1000) / 1000,
+    breakdown: [...breakdown.entries()].map(([leader, count]) => ({ leader, count })).sort((a, b) => b.count - a.count),
+    results: (t.tournament_results ?? [])
+      .slice()
+      .sort((a, b) => (a.result_order ?? a.placement) - (b.result_order ?? b.placement))
+      .map((r) => ({
+        placement: r.placement,
+        player: r.player_name,
+        leader: normalizeLeader(r.deck_type),
+        deck: parseDeckUrl(deckUrlOf(r)),
+        deckUrl: deckUrlOf(r),
+      })),
+  };
+}
+
+/** @returns {{editions: string[]}} */
+export function buildSiteData(dataDir, outDir) {
+  mkdirSync(outDir, { recursive: true });
+  const allCards = existsSync(join(dataDir, 'cards.json')) ? readJson(join(dataDir, 'cards.json')) : [];
+  const byCode = Object.fromEntries(allCards.map((c) => [c.card_code, c]));
+  const used = new Set();
+  const editions = [];
+
+  const dirs = existsSync(dataDir)
+    ? readdirSync(dataDir, { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(join(dataDir, d.name, 'tournaments')))
+    : [];
+  for (const { name: format } of dirs) {
+    const tdir = join(dataDir, format, 'tournaments');
+    const tournaments = readdirSync(tdir)
+      .filter((f) => f.endsWith('.json'))
+      .map((f) => readJson(join(tdir, f)))
+      .filter((t) => t.event_type !== 'Total Leader Data')
+      .map(slimTournament)
+      .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '') || a.name.localeCompare(b.name));
+    const statsFile = join(dataDir, format, 'stats.json');
+    const stats = existsSync(statsFile) ? readJson(statsFile) : { leaders: [], consensus: {} };
+
+    for (const t of tournaments) {
+      for (const b of t.breakdown) if (b.leader) used.add(b.leader);
+      for (const r of t.results) {
+        if (r.leader) used.add(r.leader);
+        for (const c of r.deck) used.add(c.code);
+      }
+    }
+    for (const l of stats.leaders ?? []) used.add(l.leader);
+
+    writeFileSync(join(outDir, `${format}.json`), JSON.stringify({ format, lastDate: tournaments[0]?.date ?? null, stats, tournaments }));
+    editions.push({ format, lastDate: tournaments[0]?.date ?? '' });
+  }
+
+  const cards = {};
+  for (const code of [...used].sort()) {
+    const c = byCode[code];
+    if (c) cards[code] = { name: c.name, colors: c.color ?? [], category: c.category ?? null, image: c._defaultImagePath ?? `${code}.webp` };
+  }
+  writeFileSync(join(outDir, 'cards.json'), JSON.stringify(cards));
+
+  const ordered = editions.sort((a, b) => b.lastDate.localeCompare(a.lastDate) || b.format.localeCompare(a.format)).map((e) => e.format);
+  writeFileSync(join(outDir, 'editions.json'), JSON.stringify(ordered));
+  return { editions: ordered };
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const root = fileURLToPath(new URL('../..', import.meta.url));
+  const dataDir = process.argv[2] ?? join(root, 'data');
+  const outDir = process.argv[3] ?? join(root, 'site', 'public', 'data');
+  const { editions } = buildSiteData(dataDir, outDir);
+  console.log(`Dados do site gerados em ${outDir}: ${editions.join(', ') || 'nenhuma edição'}`);
+}
