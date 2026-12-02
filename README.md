@@ -76,9 +76,19 @@ Precisa de Node.js 22.5 ou mais novo (usa o `node:sqlite` embutido).
 - Se o site bloquear a leitura, a execução falha com "Possível bloqueio" e **não altera** nenhum dado.
 - O GitHub pausa agendamentos em repositórios públicos após 60 dias sem commits; os commits de dados mantêm o repositório ativo. Se pausar, reative em **Actions → Sincronizar torneios → Enable workflow**.
 
+## Site
+
+O site (React + Tailwind, pasta `site/`) é publicado no GitHub Pages depois de cada sincronização: **https://carloshximenes.github.io/meta-optcg/**
+
+- **Dashboard:** contadores, último torneio, líderes em destaque, resumo e distribuição do meta, torneios recentes.
+- **Torneios:** lista com filtro por tipo e página de cada torneio (top cut, líderes jogados, Top 8/16/32 com as decklists).
+- **Líderes:** ranking ordenável (participações, Top 32/16/8/4, títulos, conversão) e página de cada líder com a lista consenso.
+- **Decklists:** todas as listas do top, com filtro por líder e por colocação.
+
+Rodar localmente: `cd site && npm install && npm run dev` (lê os dados de `../data`).
+
 ## Próximas etapas
 
-- Painel de consulta (estatísticas por líder, lista consenso, evolução semanal).
 - Envio do resumo e das imagens para o grupo de WhatsApp.
 
 Desenho: `docs/2026-12-01-meta-optcg-design.md` · Plano: `docs/superpowers/plans/2026-12-02-coleta-base-imagens.md`
