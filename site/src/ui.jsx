@@ -116,22 +116,43 @@ export function Placement({ n }) {
 }
 
 const GROUP_PT = { Leader: 'Líder', Character: 'Personagens', Event: 'Eventos', Stage: 'Stages', Other: 'Outras' };
+const GROUP_TONE = {
+  Leader: { text: 'text-amber-300', line: 'bg-amber-300/40' },
+  Character: { text: 'text-sky-300', line: 'bg-sky-400/40' },
+  Event: { text: 'text-fuchsia-300', line: 'bg-fuchsia-400/40' },
+  Stage: { text: 'text-emerald-300', line: 'bg-emerald-400/40' },
+  Other: { text: 'text-zinc-300', line: 'bg-zinc-500/40' },
+};
 
-/** Grade de cartas da decklist, separada em Líder, Personagens, Eventos e Stages (por custo). */
+/**
+ * Grade de cartas da decklist, separada em Líder, Personagens, Eventos e Stages (por custo).
+ * Cada grupo tem o título destacado e uma linha que vai até a última carta dele.
+ */
 export function DeckGrid({ deck, leader, cards }) {
   const groups = deckGroups(deck, leader, cards);
   return (
     <div className="grid grid-cols-4 gap-x-2 gap-y-3 sm:grid-cols-6 lg:grid-cols-8">
-      {groups.flatMap((g) =>
-        g.cards.map((c, i) => (
-          <div key={c.code} className="min-w-0">
-            <div className="h-5 overflow-visible whitespace-nowrap text-xs font-semibold text-zinc-300">
-              {i === 0 && (g.key === 'Leader' ? GROUP_PT.Leader : `${GROUP_PT[g.key]} · ${g.count}`)}
+      {groups.flatMap((g) => {
+        const tone = GROUP_TONE[g.key];
+        return g.cards.map((c, i) => {
+          const last = i === g.cards.length - 1;
+          return (
+            <div key={c.code} className="min-w-0">
+              <div className="relative mb-1.5 flex h-6 items-center">
+                {/* linha do grupo: atravessa o espaço entre as cartas, menos depois da última */}
+                <span className={`absolute left-0 top-1/2 h-px ${tone.line} ${last ? 'right-0' : '-right-2'}`} />
+                {i === 0 && (
+                  <span className={`relative z-10 whitespace-nowrap rounded-md bg-zinc-800 px-2 py-0.5 text-xs font-bold uppercase tracking-wide ring-1 ring-white/10 ${tone.text}`}>
+                    {GROUP_PT[g.key]}
+                    {g.key !== 'Leader' && <span className="ml-1.5 text-white">{g.count}</span>}
+                  </span>
+                )}
+              </div>
+              <CardTile code={c.code} qty={c.qty} cards={cards} highlight={c.code === leader} />
             </div>
-            <CardTile code={c.code} qty={c.qty} cards={cards} highlight={c.code === leader} />
-          </div>
-        )),
-      )}
+          );
+        });
+      })}
     </div>
   );
 }
