@@ -122,46 +122,26 @@ export function ColorDots({ code, cards }) {
   );
 }
 
-/** Miniatura do líder: recorte do rosto na arte da carta. */
-export function LeaderThumb({ code, cards, size = 'h-10 w-10' }) {
-  const [erro, setErro] = useState(false);
-  const cs = leaderColors(code, cards);
-  if (!code || erro) {
-    return (
-      <div className={`${size} shrink-0 rounded-lg border border-line`} style={{ background: splitFill(cs, '#2a3a52') }} />
-    );
-  }
-  return (
-    <img
-      src={cardImage(code, cards)}
-      alt=""
-      loading="lazy"
-      onError={() => setErro(true)}
-      className={`${size} shrink-0 rounded-lg border border-line bg-sheet-2 object-cover object-[50%_22%]`}
-    />
-  );
-}
-
 const leaderSquares = new Set(__LEADER_SQUARES__);
 export const nextLeaderImage = (stage) => (stage === 'local' ? 'card' : 'fallback');
 
-function ChartThumbImage({ code, cards, local, card }) {
+function LeaderThumbImage({ code, cards, local, card, size }) {
   const [stage, setStage] = useState(local ? 'local' : 'card');
   if (stage === 'fallback') {
-    return <div className="h-11 w-11 shrink-0 rounded-lg border border-line" style={{ background: splitFill(leaderColors(code, cards), '#2a3a52') }} />;
+    return <div className={`${size} shrink-0 rounded-lg border border-line`} style={{ background: splitFill(leaderColors(code, cards), '#2a3a52') }} />;
   }
   return (
     <img src={stage === 'local' ? local : card} alt="" loading="lazy"
       onError={() => setStage(nextLeaderImage(stage))}
-      className="h-11 w-11 shrink-0 rounded-lg border border-line bg-sheet-2 object-cover object-[50%_22%]" />
+      className={`${size} shrink-0 rounded-lg border border-line bg-sheet-2 object-cover object-[50%_22%]`} />
   );
 }
 
-export function ChartLeaderThumb({ code, cards }) {
+export function LeaderThumb({ code, cards, size = 'h-10 w-10' }) {
   const local = code && leaderSquares.has(code) ? `${import.meta.env.BASE_URL}images/leaders/squares/${encodeURIComponent(code)}.webp` : null;
   const card = code ? cardImage(code, cards) : null;
-  if (!code) return <div className="h-11 w-11 shrink-0 rounded-lg border border-line" style={{ background: '#2a3a52' }} />;
-  return <ChartThumbImage key={JSON.stringify([code, local, card])} code={code} cards={cards} local={local} card={card} />;
+  if (!code) return <div className={`${size} shrink-0 rounded-lg border border-line`} style={{ background: '#2a3a52' }} />;
+  return <LeaderThumbImage key={JSON.stringify([code, local, card])} code={code} cards={cards} local={local} card={card} size={size} />;
 }
 
 export function ChartLeaderLabel({ code, cards, edition }) {

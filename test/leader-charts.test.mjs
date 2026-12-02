@@ -39,9 +39,11 @@ test('ranking e favoritos usam todas as vagas, não o primeiro colocado', () => 
   assert.match(html, /width:13\.580246913580247%/);
 });
 
-test('código do líder ocupa sua própria linha abaixo do nome', () => {
+test('ranking mantém código e estatísticas na segunda linha, perto da porcentagem', () => {
   const html = render(pages.Dashboard, { edition: 'OP18', cards, data });
-  assert.match(html, />Luffy<\/span><\/div><div[^>]*>OP01-001<\/div>/);
+  const row = html.match(/<a[^>]*href="#\/OP18\/lider\/OP01-001"[\s\S]*?<\/a>/)?.[0];
+  assert.ok(row);
+  assert.match(row, />Luffy<\/span><\/div><div[^>]*><span[^>]*>25%<\/span><span[^>]*>das vagas<\/span><\/div><\/div><div[^>]*><span[^>]*>OP01-001<\/span><span[^>]*>T8 /);
   assert.doesNotMatch(html, />OP01-001<\/span> · T8/);
 });
 
@@ -97,9 +99,9 @@ test('miniaturas de gráficos usam arquivos existentes, Egman e depois fallback'
   assert.doesNotMatch(html, /\/images\/leaders\/squares\/EB06-001\.webp/);
   assert.equal(ui.nextLeaderImage('local'), 'card');
   assert.equal(ui.nextLeaderImage('card'), 'fallback');
-  const first = ui.ChartLeaderThumb({ code: 'OP01-001', cards });
-  const second = ui.ChartLeaderThumb({ code: 'EB06-001', cards });
-  const updated = ui.ChartLeaderThumb({ code: 'OP01-001', cards: { ...cards, 'OP01-001': { ...cards['OP01-001'], image: 'nova.webp' } } });
+  const first = ui.LeaderThumb({ code: 'OP01-001', cards });
+  const second = ui.LeaderThumb({ code: 'EB06-001', cards });
+  const updated = ui.LeaderThumb({ code: 'OP01-001', cards: { ...cards, 'OP01-001': { ...cards['OP01-001'], image: 'nova.webp' } } });
   assert.notEqual(first.key, second.key);
   assert.notEqual(first.key, updated.key);
 });
@@ -109,11 +111,34 @@ test('miniaturas locais respeitam a base de implantação', async () => {
   const other = await createServer({ configFile: 'site/vite.config.js', root: 'site', server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' });
   try {
     const components = await other.ssrLoadModule('/src/ui.jsx');
-    assert.match(render(components.ChartLeaderThumb, { code: 'OP01-001', cards }), /\/projeto\/images\/leaders\/squares\/OP01-001\.webp/);
+    assert.match(render(components.LeaderThumb, { code: 'OP01-001', cards }), /\/projeto\/images\/leaders\/squares\/OP01-001\.webp/);
   } finally {
     await other.close();
     delete process.env.SITE_BASE;
   }
+});
+
+test('miniaturas fora dos gráficos usam a imagem local e preservam tamanho e fallback anterior', () => {
+  const local = render(ui.LeaderThumb, { code: 'OP01-001', cards, size: 'h-7 w-7' });
+  const missing = render(ui.LeaderThumb, { code: 'EB06-001', cards, size: 'h-10 w-10' });
+  assert.match(local, /\/images\/leaders\/squares\/OP01-001\.webp/);
+  assert.match(local, /h-7 w-7/);
+  assert.match(missing, /https:\/\/img\.egmanevents\.com\/optcg\/novo\.webp/);
+  assert.match(missing, /h-10 w-10/);
+  const first = ui.LeaderThumb({ code: 'OP01-001', cards });
+  const second = ui.LeaderThumb({ code: 'EB06-001', cards });
+  const updated = ui.LeaderThumb({ code: 'OP01-001', cards: { ...cards, 'OP01-001': { ...cards['OP01-001'], image: 'nova.webp' } } });
+  assert.notEqual(first.key, second.key);
+  assert.notEqual(first.key, updated.key);
+});
+
+test('vencedores e resultados usam miniaturas, mas o detalhe do líder mantém a carta completa', () => {
+  const tournaments = render(pages.Tournaments, { edition: 'OP18', cards, data });
+  const results = render(pages.Tournament, { edition: 'OP18', cards, data, id: 'a' });
+  const detail = render(pages.Leader, { edition: 'OP18', cards, data, code: 'OP01-001' });
+  assert.match(tournaments, /\/images\/leaders\/squares\/OP01-001\.webp[^>]*class="h-7 w-7/);
+  assert.match(results, /\/images\/leaders\/squares\/OP01-001\.webp[^>]*class="h-10 w-10/);
+  assert.match(detail, /https:\/\/img\.egmanevents\.com\/optcg\/original\.webp/);
 });
 
 test('curva de custo continua proporcional ao maior valor e mantém mínimo visual', () => {

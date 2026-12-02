@@ -141,7 +141,7 @@ The system is phone-first and dense on purpose. A ranking row is about 80px tall
 - Mona Sans variable throughout: expanded 800 for headings and figures, regular 400 for body.
 - Cyan for active state and links, gold for first place, game colours only as data.
 - Rounded ranking bars use a continuous gradient between a leader's two colours, or a solid fill for one colour.
-- Card art as the imagery: face-cropped leader thumbnails and full card tiles in deck grids.
+- Card art as the imagery: local square leader thumbnails when available and full card tiles in deck grids.
 - Bottom tab bar on phones, inline pill nav on desktop; every control at least 44px tall.
 
 ## Colors
@@ -247,13 +247,13 @@ Quiet navy blocks that turn cyan when they are on.
 - **Phone:** fixed bottom tab bar, three equal tabs (Meta / Torneios / Líderes), 52px tall, icon over 0.75rem bold label, safe-area padding; the active tab is a Raised Sheet pill with cyan icon and label, inactive tabs are Slate.
 
 ### Ranking Row (signature)
-The core unit of the system. Rank numeral (display, 1.5rem; gold for #1), 44px leader thumbnail, then a stack of colour dots + bold name, the card code, a 0.75rem data line (T8 and conversion values bold in Frost), and a 10px leader-colour meter. The headline figure (1.7rem display) and its Slate unit label sit right-aligned. The whole row is one link with a Raised Sheet hover.
+The core unit of the system. Rank numeral (display, 1.5rem; gold for #1), 44px leader thumbnail, then colour dots and bold name opposite the headline figure (1.7rem display) and its Slate unit label. The second line has the card code and T8/conversion values, followed by a 10px leader-colour meter. The whole row is one link with a Raised Sheet hover.
 
 ### Leader-Colour Meter (signature)
 A fully rounded bar on a 6% white track. Width is the value divided by the relevant total, clamped to 0–100% without a minimum. Fill is the leader's single colour, or a continuous gradient from the first to the second. Used in the ranking (10px), most-played list (8px) and tournament breakdowns; other charts keep their own scales.
 
 ### Leader Thumbnail and Card Tile
-Chart thumbnails use the local 44px square when available, otherwise the Egman card image, and then the leader's split-colour square if the image fails. Other thumbnails crop the leader card toward the face (`object-position: 50% 22%`). Both have 8px corners, a 1px line border and Raised Sheet behind. Card tiles show the full card at its true ratio, a Night Navy quantity badge in the bottom-right corner (8px top-left radius), and the card name and code as text until the image loads.
+Leader thumbnails use the local square when available, otherwise the Egman card image cropped toward the face (`object-position: 50% 22%`), and then the leader's split-colour square if the image fails. They have 8px corners, a 1px line border and Raised Sheet behind. Card tiles show the full card at its true ratio, a Night Navy quantity badge in the bottom-right corner (8px top-left radius), and the card name and code as text until the image loads.
 
 ### Placement and Date Badges
 Placement is a 32px square numeral: gold fill with navy numeral for 1st, Frost for 2nd-4th, Slate below. Date badges are 44x48px Deep Sheet tiles with a Slate month above a display-voice day.
@@ -269,7 +269,7 @@ A Deep Sheet panel with a 44px bold summary row and a rotating chevron; opens to
 - **Do** set every scanned number in the expanded 800 display voice with tabular figures.
 - **Do** blend two-colour leader meters continuously; keep the hard split for thumbnail fallbacks.
 - **Do** give every control a 44px minimum target and keep text at 12px or above.
-- **Do** use local square art in leader charts and card art elsewhere, with the split-colour square as the thumbnail fallback.
+- **Do** use local square art for leader thumbnails and full card art for card tiles, with the split-colour square as the thumbnail fallback.
 - **Do** keep icons as inline 24x24 SVG with a 2px round stroke.
 
 ### Don't:

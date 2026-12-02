@@ -21,7 +21,7 @@ function rankFrom(tournaments, stats) {
 }
 import { EVENT_PT, SMALL_SAMPLE, dateBR, leaderColors, leaderName, metaShare, pct, since } from './data.js';
 import {
-  CardTile, ChartLeaderLabel, ChartLeaderThumb, DateBadge, DeckGrid, DeckStats, EmptyState, Figure, HowToRead, Icon, LeaderLabel, LeaderMeter, LeaderThumb, Link, MoreLink, Panel, Placement, Section, ColorDots, useQueryState, useFavorites,
+  CardTile, ChartLeaderLabel, DateBadge, DeckGrid, DeckStats, EmptyState, Figure, HowToRead, Icon, LeaderLabel, LeaderMeter, LeaderThumb, Link, MoreLink, Panel, Placement, Section, ColorDots, useQueryState, useFavorites,
 } from './ui.jsx';
 
 const nf = new Intl.NumberFormat('pt-BR');
@@ -57,26 +57,24 @@ function Conversion({ l }) {
 function LeaderRow({ l, rank, cards, edition, value, valueLabel, meter, meterMax, fav = false }) {
   const colors = leaderColors(l.leader, cards);
   return (
-    <Link to={`/${edition}/lider/${l.leader}`} className="group flex items-center gap-2.5 px-2.5 py-2.5 hover:bg-sheet-2">
-      <span className={`w-5 shrink-0 text-center font-display text-2xl tabular-nums ${rank === 1 ? 'text-mark' : 'text-ink'}`}>{rank}</span>
-      <ChartLeaderThumb code={l.leader} cards={cards} />
+    <Link to={`/${edition}/lider/${l.leader}`} className="group flex items-center gap-2.5 px-2.5 py-2.5 hover:bg-sheet-2 max-[375px]:gap-1.5 max-[375px]:px-2">
+      <span className={`w-5 shrink-0 text-center font-display text-2xl tabular-nums max-[375px]:w-4 ${rank === 1 ? 'text-mark' : 'text-ink'}`}>{rank}</span>
+      <LeaderThumb code={l.leader} cards={cards} size="h-11 w-11 max-[375px]:h-9 max-[375px]:w-9" />
       <div className="min-w-0 flex-1">
-        <div className="flex items-center gap-2">
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-1.5">
-              <ColorDots code={l.leader} cards={cards} />
-              <span className="truncate font-bold group-hover:underline">{l.name ?? leaderName(l.leader, cards)}</span>
-              {fav && <Icon name="star" filled className="h-4 w-4 shrink-0 text-accent" />}
-            </div>
-            <div className="truncate text-xs text-ink-3">{l.leader}</div>
-            <div className="mt-1 truncate text-xs text-ink-2">
-              T8 <b className="text-ink">{l.top8 ?? '—'}</b> · <Conversion l={l} />
-            </div>
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-1.5">
+            <ColorDots code={l.leader} cards={cards} />
+            <span className="truncate font-bold group-hover:underline">{l.name ?? leaderName(l.leader, cards)}</span>
+            {fav && <Icon name="star" filled className="h-4 w-4 shrink-0 text-accent" />}
           </div>
-          <div className="shrink-0 text-right">
-            <div className="font-display text-[1.7rem] tabular-nums">{value}</div>
-            <div className="whitespace-nowrap text-xs leading-tight text-ink-3">{valueLabel}</div>
+          <div className="flex shrink-0 items-baseline gap-1">
+            <span className="font-display text-[1.7rem] leading-none tabular-nums max-[375px]:text-xl">{value}</span>
+            <span className="whitespace-nowrap text-xs text-ink-3 max-[375px]:text-[0.65rem]">{valueLabel}</span>
           </div>
+        </div>
+        <div className="flex min-w-0 items-center justify-between gap-2 text-xs">
+          <span className="shrink-0 text-ink-3">{l.leader}</span>
+          <span className="truncate text-ink-2">T8 <b className="text-ink">{l.top8 ?? '—'}</b> · <Conversion l={l} /></span>
         </div>
         <LeaderMeter value={meter} max={meterMax} colors={colors} className="mt-1.5 h-2.5" />
       </div>
@@ -217,7 +215,7 @@ export function Dashboard({ edition, cards, data }) {
             {share.rows.map((r, i) => (
               <div key={r.leader ?? 'outros'} className="flex items-center gap-2.5 px-3 py-2">
                 <span className="w-5 shrink-0 text-right font-display text-lg tabular-nums text-ink-2">{r.leader ? i + 1 : ''}</span>
-                <ChartLeaderThumb code={r.leader} cards={cards} />
+                <LeaderThumb code={r.leader} cards={cards} size="h-11 w-11" />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2 text-sm">
                     <ChartLeaderLabel code={r.leader} cards={cards} edition={edition} />
@@ -342,7 +340,7 @@ function BreakdownBars({ rows, total, cards, edition }) {
     <div className="space-y-2.5">
       {rows.map((r) => (
         <div key={r.leader ?? 'outros'} className="flex items-center gap-2.5 text-sm">
-          <ChartLeaderThumb code={r.leader} cards={cards} />
+          <LeaderThumb code={r.leader} cards={cards} size="h-11 w-11" />
           <div className="min-w-0 flex-1">
             <div className="flex items-center justify-between gap-3">
               <ChartLeaderLabel code={r.leader} cards={cards} edition={edition} />
@@ -620,7 +618,7 @@ export function Leaders({ edition, cards, data }) {
                 <td className="px-3 py-2 font-display text-lg tabular-nums text-ink-2">{rankOf.get(l.leader)}</td>
                 <td className="px-2 py-2">
                   <div className="flex items-center gap-2.5">
-                    <ChartLeaderThumb code={l.leader} cards={cards} />
+                    <LeaderThumb code={l.leader} cards={cards} size="h-11 w-11" />
                     <ChartLeaderLabel code={l.leader} cards={cards} edition={edition} />
                     {favs.includes(l.leader) && <Icon name="star" filled className="h-4 w-4 shrink-0 text-accent" />}
                   </div>
