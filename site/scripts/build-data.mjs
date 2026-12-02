@@ -68,7 +68,7 @@ export function buildSiteData(dataDir, outDir) {
     }
     for (const l of stats.leaders ?? []) used.add(l.leader);
 
-    writeFileSync(join(outDir, `${format}.json`), JSON.stringify({ format, lastDate: tournaments[0]?.date ?? null, stats, tournaments }));
+    writeFileSync(join(outDir, `${format}.json`), JSON.stringify({ format, lastDate: tournaments[0]?.date ?? null, checkedAt: new Date().toISOString(), stats, tournaments }));
     editions.push({ format, lastDate: tournaments[0]?.date ?? '' });
   }
 

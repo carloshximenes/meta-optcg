@@ -14,12 +14,12 @@ export const loadCards = () => getJson('cards.json');
 export const loadEdition = (format) => getJson(`${encodeURIComponent(format)}.json`);
 
 export const COLOR_HEX = {
-  Red: '#e5484d',
-  Green: '#30a46c',
-  Blue: '#3e63dd',
-  Purple: '#8e4ec6',
-  Black: '#8b8d98',
-  Yellow: '#f5d90a',
+  Red: '#e0262f',
+  Green: '#1f9d55',
+  Blue: '#2563c9',
+  Purple: '#8a3fc4',
+  Black: '#2b2b2b',
+  Yellow: '#f2c200',
 };
 
 export const EVENT_PT = {
@@ -39,13 +39,6 @@ export function leaderName(code, cards) {
 
 export function leaderColors(code, cards) {
   return (cards?.[code]?.colors ?? []).map((c) => COLOR_HEX[c] ?? '#71717a');
-}
-
-/** Fundo com a(s) cor(es) do líder, para barras e marcadores. */
-export function colorFill(code, cards) {
-  const cs = leaderColors(code, cards);
-  if (!cs.length) return '#52525b';
-  return cs.length === 1 ? cs[0] : `linear-gradient(90deg, ${cs.join(', ')})`;
 }
 
 export const dateBR = (iso) => (iso ? iso.split('-').reverse().join('/') : '—');
@@ -84,3 +77,16 @@ export function allDecks(tournaments) {
     t.results.filter((r) => r.deck.length).map((r) => ({ ...r, tournament: t })),
   );
 }
+
+/** "há 2 h", "há 3 dias": tempo desde um instante ISO. */
+export function since(iso, now = Date.now()) {
+  if (!iso) return null;
+  const min = Math.max(0, Math.round((now - new Date(iso).getTime()) / 60000));
+  if (min < 60) return `há ${min} min`;
+  const h = Math.round(min / 60);
+  if (h < 48) return `há ${h} h`;
+  return `há ${Math.round(h / 24)} dias`;
+}
+
+/** Amostra pequena: conversão calculada com menos de 10 participações. */
+export const SMALL_SAMPLE = 10;

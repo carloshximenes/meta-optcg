@@ -1,22 +1,93 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --color-op-red: #e5484d;
-  --color-op-green: #30a46c;
-  --color-op-blue: #3e63dd;
-  --color-op-purple: #8e4ec6;
-  --color-op-black: #8b8d98;
-  --color-op-yellow: #f5d90a;
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* papel e tinta */
+  --color-paper: #f7f7f4;
+  --color-sheet: #ffffff;
+  --color-ink: #141414;
+  --color-ink-2: #45453f;
+  --color-ink-3: #66665f;
+  --color-rule: #d9d9d2;
+  --color-band: #cf0f20;
+  --color-band-deep: #a50b18;
+  --color-mark: #ffd60a;
+
+  /* cores do jogo, só como dado */
+  --color-op-red: #e0262f;
+  --color-op-green: #1f9d55;
+  --color-op-blue: #2563c9;
+  --color-op-purple: #8a3fc4;
+  --color-op-black: #2b2b2b;
+  --color-op-yellow: #f2c200;
 }
 
-html {
-  color-scheme: dark;
+@layer base {
+  html {
+    color-scheme: light;
+    background: var(--color-paper);
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-feature-settings: "tnum" 1;
+    min-height: 100vh;
+  }
+  ::selection {
+    background: var(--color-mark);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-band);
+    outline-offset: 2px;
+  }
+  a {
+    text-underline-offset: 3px;
+  }
+  * {
+    scrollbar-color: var(--color-ink-3) transparent;
+    scrollbar-width: thin;
+  }
 }
 
-body {
-  background:
-    radial-gradient(1200px 500px at 50% -200px, rgb(62 99 221 / 0.18), transparent 70%),
-    var(--color-zinc-950);
-  min-height: 100vh;
+@utility font-display {
+  font-stretch: 72%;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+@utility font-condensed {
+  font-stretch: 82%;
+}
+
+/* Retícula de mangá: pontos na cor do líder (até duas cores, uma em cada grade). */
+@utility tone {
+  --tone-a: var(--color-ink);
+  --tone-b: var(--tone-a);
+  background-color: var(--color-sheet);
+  background-image:
+    radial-gradient(circle, var(--tone-a) 1.15px, transparent 1.35px),
+    radial-gradient(circle, var(--tone-b) 1.15px, transparent 1.35px);
+  background-size: 5px 5px, 5px 5px;
+  background-position: 0 0, 2.5px 2.5px;
+}
+
+@utility tone-dense {
+  background-image:
+    radial-gradient(circle, var(--tone-a) 1.6px, transparent 1.8px),
+    radial-gradient(circle, var(--tone-b) 1.6px, transparent 1.8px);
+  background-size: 4.5px 4.5px, 4.5px 4.5px;
+  background-position: 0 0, 2.25px 2.25px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
 }

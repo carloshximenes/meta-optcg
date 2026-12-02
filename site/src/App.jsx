@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { loadCards, loadEdition, loadEditions } from './data.js';
-import { Link, EmptyState } from './ui.jsx';
+import { Link, EmptyState, Icon } from './ui.jsx';
 import { Dashboard, Tournaments, Tournament, Leaders, Leader } from './pages.jsx';
 
 /** Rota a partir do hash: #/OP18/torneio/abc?lider=OP09-042 */
@@ -25,30 +25,32 @@ function useRoute() {
 }
 
 const NAV = [
-  { page: '', label: 'Dashboard' },
-  { page: 'torneios', label: 'Torneios', match: ['torneio'] },
-  { page: 'lideres', label: 'Líderes', match: ['lider'] },
+  { page: '', label: 'Meta', icon: 'meta' },
+  { page: 'torneios', label: 'Torneios', icon: 'torneios', match: ['torneio'] },
+  { page: 'lideres', label: 'Líderes', icon: 'lideres', match: ['lider'] },
 ];
+
+const isActive = (n, page) => page === n.page || n.match?.includes(page);
 
 function Header({ edition, editions, page }) {
   const onEdition = (e) => {
     window.location.hash = `/${e.target.value}${page ? `/${page === 'torneio' ? 'torneios' : page === 'lider' ? 'lideres' : page}` : ''}`;
   };
   return (
-    <header className="sticky top-0 z-20 border-b border-white/10 bg-zinc-950/80 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
-        <Link to={`/${edition ?? ''}`} className="flex items-center gap-2 font-bold text-white">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 to-violet-600 text-sm">☠</span>
-          <span>Meta OPTCG</span>
+    <header className="sticky top-0 z-30 bg-band text-white">
+      <div className="mx-auto flex h-14 max-w-6xl items-center gap-6 px-4">
+        <Link to={`/${edition ?? ''}`} className="font-display text-[1.65rem] uppercase tracking-[-0.01em]" aria-label="Meta OPTCG, início">
+          Meta <span className="text-mark">OPTCG</span>
         </Link>
-        <nav className="order-last -mx-1 flex w-full gap-1 overflow-x-auto text-sm sm:order-none sm:mx-0 sm:w-auto sm:flex-1">
+        <nav className="hidden h-full items-stretch gap-1 md:flex" aria-label="Seções">
           {NAV.map((n) => {
-            const active = page === n.page || n.match?.includes(page);
+            const active = isActive(n, page);
             return (
               <Link
                 key={n.page}
                 to={`/${edition}${n.page ? `/${n.page}` : ''}`}
-                className={`whitespace-nowrap rounded-lg px-3 py-1.5 font-medium ${active ? 'bg-white/10 text-white' : 'text-zinc-400 hover:text-white'}`}
+                aria-current={active ? 'page' : undefined}
+                className={`flex items-center border-b-4 px-3 pt-1 text-sm font-bold uppercase tracking-wide ${active ? 'border-mark text-white' : 'border-transparent text-white/80 hover:text-white'}`}
               >
                 {n.label}
               </Link>
@@ -56,12 +58,12 @@ function Header({ edition, editions, page }) {
           })}
         </nav>
         {editions.length > 0 && (
-          <label className="ml-auto flex items-center gap-2 text-sm sm:ml-0">
-            <span className="hidden text-zinc-400 md:inline">Edição</span>
+          <label className="relative ml-auto flex items-center">
+            <span className="sr-only">Edição</span>
             <select
               value={edition ?? ''}
               onChange={onEdition}
-              className="rounded-lg border border-white/10 bg-zinc-900 px-2.5 py-1.5 font-semibold text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="h-10 appearance-none rounded-[2px] border-2 border-ink bg-sheet py-0 pl-3 pr-8 font-display text-lg uppercase text-ink"
             >
               {editions.map((e, i) => (
                 <option key={e} value={e}>
@@ -70,10 +72,52 @@ function Header({ edition, editions, page }) {
                 </option>
               ))}
             </select>
+            <Icon name="down" className="pointer-events-none absolute right-2 h-4 w-4 text-ink" />
           </label>
         )}
       </div>
     </header>
+  );
+}
+
+/** Navegação inferior no celular: as três seções sempre ao alcance do polegar. */
+function BottomNav({ edition, page }) {
+  return (
+    <nav
+      className="fixed inset-x-0 bottom-0 z-30 border-t-2 border-ink bg-sheet pb-[env(safe-area-inset-bottom)] md:hidden"
+      aria-label="Seções"
+    >
+      <div className="grid grid-cols-3">
+        {NAV.map((n) => {
+          const active = isActive(n, page);
+          return (
+            <Link
+              key={n.page}
+              to={`/${edition}${n.page ? `/${n.page}` : ''}`}
+              aria-current={active ? 'page' : undefined}
+              className={`flex h-14 flex-col items-center justify-center gap-0.5 border-t-4 text-xs font-bold uppercase tracking-wide ${active ? 'border-band text-band' : 'border-transparent text-ink-2'}`}
+            >
+              <Icon name={n.icon} className="h-5 w-5" />
+              {n.label}
+            </Link>
+          );
+        })}
+      </div>
+    </nav>
+  );
+}
+
+function Loading() {
+  return (
+    <div aria-busy="true" aria-label="Carregando dados">
+      <div className="h-7 w-40 rounded-[2px] bg-rule" />
+      <div className="mt-2 h-4 w-64 rounded-[2px] bg-rule" />
+      <div className="mt-5 space-y-2">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <div key={i} className="tone h-16 rounded-[2px] border-2 border-rule" style={{ '--tone-a': 'var(--color-rule)' }} />
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -112,9 +156,14 @@ export default function App() {
   const ctx = useMemo(() => ({ edition, cards, data: current, query: route.query }), [edition, cards, current, route.query]);
 
   let body;
-  if (error) body = <EmptyState>{error}</EmptyState>;
+  if (error)
+    body = (
+      <EmptyState action={<button type="button" onClick={() => window.location.reload()} className="min-h-11 rounded-[2px] border-2 border-ink bg-sheet px-4 font-bold">Tentar de novo</button>}>
+        Não consegui carregar os dados. Confira a conexão e tente de novo. ({error})
+      </EmptyState>
+    );
   else if (editions && !editions.length) body = <EmptyState>Ainda não há dados. Rode a sincronização com uma edição.</EmptyState>;
-  else if (!current) body = <div className="py-24 text-center text-zinc-500">Carregando…</div>;
+  else if (!current) body = <Loading />;
   else {
     const pages = {
       '': <Dashboard {...ctx} />,
@@ -123,17 +172,20 @@ export default function App() {
       lideres: <Leaders {...ctx} />,
       lider: <Leader {...ctx} code={route.id} />,
     };
-    body = pages[route.page] ?? <EmptyState>Página não encontrada.</EmptyState>;
+    body = pages[route.page] ?? (
+      <EmptyState action={<Link to={`/${edition}`} className="font-bold text-band underline">Voltar ao meta</Link>}>Página não encontrada.</EmptyState>
+    );
   }
 
   return (
     <>
       <Header edition={edition} editions={editions ?? []} page={route.page} />
-      <main className="mx-auto max-w-6xl px-4 pb-16 pt-6">{body}</main>
-      <footer className="border-t border-white/10 py-6 text-center text-xs text-zinc-500">
-        Dados de torneios: <a className="underline hover:text-zinc-300" href="https://deckbuilder.egmanevents.com">Egman Deck Builder</a> · atualizado
-        automaticamente de hora em hora · Card images © Bandai
+      <main className="mx-auto max-w-6xl px-4 pb-28 pt-5 md:pb-16 md:pt-7">{body}</main>
+      <footer className="mx-auto max-w-6xl border-t-2 border-ink px-4 pb-24 pt-4 text-xs leading-relaxed text-ink-2 md:pb-6">
+        Dados de torneios: <a className="font-semibold underline" href="https://deckbuilder.egmanevents.com">Egman Deck Builder</a>, conferidos de hora em hora.
+        Imagens das cartas © Bandai. Site de fãs, sem vínculo oficial.
       </footer>
+      {edition && <BottomNav edition={edition} page={route.page} />}
     </>
   );
 }
