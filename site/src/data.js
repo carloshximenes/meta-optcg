@@ -84,8 +84,3 @@ export function allDecks(tournaments) {
     t.results.filter((r) => r.deck.length).map((r) => ({ ...r, tournament: t })),
   );
 }
-
-/** Cartas do deck com o líder primeiro (códigos diferentes são cartas diferentes, mesmo com o mesmo nome). */
-export function deckSorted(deck, leader) {
-  return [...deck].sort((a, b) => (a.code === leader ? -1 : b.code === leader ? 1 : 0));
-}
