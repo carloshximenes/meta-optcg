@@ -32,7 +32,7 @@ export function loadTournaments(dir) {
     .map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8')));
 }
 
-const CARD_FIELDS = ['card_code', 'name', 'category', 'color', '_defaultImagePath'];
+const CARD_FIELDS = ['card_code', 'name', 'category', 'color', 'cost', 'counter', '_defaultImagePath'];
 
 export function saveCards(cards, file) {
   mkdirSync(dirname(file), { recursive: true });
