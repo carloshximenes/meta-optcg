@@ -8,6 +8,40 @@ import { coverage } from '../../src/stats.mjs';
 
 const readJson = (f) => JSON.parse(readFileSync(f, 'utf8'));
 
+function loadRanked(dataDir, used) {
+  const root = join(dataDir, 'ranked');
+  if (!existsSync(root)) return [];
+  const snapshots = [];
+  for (const dir of readdirSync(root, { withFileTypes: true }).filter((d) => d.isDirectory())) {
+    const format = dir.name;
+    for (const name of readdirSync(join(root, format)).filter((f) => f.endsWith('.json'))) {
+      const path = join(root, format, name);
+      const snapshot = readJson(path);
+      const { date, ranking, matchups } = snapshot;
+      const percent = (n) => n === null || (typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 100);
+      const timestamp = Date.parse(`${date}T00:00:00Z`);
+      const validDate = /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(timestamp)
+        && new Date(timestamp).toISOString().slice(0, 10) === date;
+      if (snapshot.format !== format || !validDate || name !== `${date}.json`
+        || !snapshot.source || !Array.isArray(ranking) || !Array.isArray(matchups?.columns) || !Array.isArray(matchups?.rows)
+        || matchups.columns.some((code) => typeof code !== 'string' || !code)
+        || new Set(matchups.columns).size !== matchups.columns.length
+        || matchups.rows.some((row) => typeof row.leader !== 'string' || !row.leader || !Array.isArray(row.winRates)
+          || row.winRates.length !== matchups.columns.length || row.winRates.some((n) => !percent(n)))
+        || ranking.some((r) => !Number.isInteger(r.rank) || r.rank < 1 || typeof r.leader !== 'string' || !r.leader
+          || ![r.matches, r.wins, r.losses].every((n) => Number.isInteger(n) && n >= 0)
+          || r.matches !== r.wins + r.losses || typeof r.rating !== 'number' || !Number.isFinite(r.rating) || !percent(r.winRate))) {
+        throw new Error(`Levantamento Ranked inválido ou matriz inconsistente: ${path}`);
+      }
+      for (const item of ranking) used.add(item.leader);
+      for (const code of matchups.columns) used.add(code);
+      for (const row of matchups.rows) used.add(row.leader);
+      snapshots.push(snapshot);
+    }
+  }
+  return snapshots.sort((a, b) => b.date.localeCompare(a.date) || b.format.localeCompare(a.format));
+}
+
 function slimTournament(t) {
   const breakdown = new Map();
   for (const l of t.leader_breakdown ?? []) {
@@ -44,6 +78,7 @@ export function buildSiteData(dataDir, outDir) {
   const byCode = Object.fromEntries(allCards.map((c) => [c.card_code, c]));
   const used = new Set();
   const editions = [];
+  const ranked = loadRanked(dataDir, used);
 
   const dirs = existsSync(dataDir)
     ? readdirSync(dataDir, { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(join(dataDir, d.name, 'tournaments')))
@@ -87,6 +122,7 @@ export function buildSiteData(dataDir, outDir) {
     }
   }
   writeFileSync(join(outDir, 'cards.json'), JSON.stringify(cards));
+  writeFileSync(join(outDir, 'ranked.json'), JSON.stringify(ranked));
 
   const ordered = editions.sort((a, b) => b.lastDate.localeCompare(a.lastDate) || b.format.localeCompare(a.format)).map((e) => e.format);
   writeFileSync(join(outDir, 'editions.json'), JSON.stringify(ordered));

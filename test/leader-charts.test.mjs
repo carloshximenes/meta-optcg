@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { createServer } from '../site/node_modules/vite/dist/node/index.js';
 import React from '../site/node_modules/react/index.js';
 import { renderToStaticMarkup } from '../site/node_modules/react-dom/server.node.js';
+import { readFileSync } from 'node:fs';
 
 let server, pages, ui;
 before(async () => {
@@ -30,6 +31,28 @@ const tournament = {
 };
 const data = { stats: { leaders, format: 'OP18', consensus: {} }, tournaments: [tournament], lastDate: '2026-01-01' };
 const render = (component, props) => renderToStaticMarkup(React.createElement(component, props));
+
+test('Ranked mostra o levantamento mais recente e preserva a matriz por linha', () => {
+  assert.equal(typeof pages.Ranked, 'function');
+  const snapshot = JSON.parse(readFileSync('data/ranked/OP18/2026-11-26.json', 'utf8'));
+  const old = { ...snapshot, date: '2026-11-20' };
+  const html = render(pages.Ranked, { snapshots: [old, snapshot], cards: { 'OP17-039': { name: 'Rocks.D.Xebec', colors: ['Blue'] }, 'OP18-060': { name: 'Saint Gunko', colors: ['Purple'] } } });
+  assert.match(html, /OP18 - 26\/11\/2026/);
+  assert.match(html, /OP18 - 20\/11\/2026/);
+  assert.match(html, /Rocks\.D\.Xebec/);
+  assert.match(html, /12\.868/);
+  assert.match(html, /53,4%/);
+  assert.match(html, /56,7%/);
+  assert.match(html, /taxa de vitória do líder da linha/i);
+  assert.ok(html.indexOf('>WR</th>') < html.indexOf('>Partidas</th>'));
+  assert.match(html, /scope="row"/);
+  assert.match(html, /scope="col"/);
+});
+
+test('Ranked informa quando não há levantamentos', () => {
+  assert.equal(typeof pages.Ranked, 'function');
+  assert.match(render(pages.Ranked, { snapshots: [], cards: {} }), /nenhum levantamento/i);
+});
 
 test('ranking é uma lista ordenada com posições e links para cada líder', () => {
   const html = render(pages.Dashboard, { edition: 'OP18', cards, data });

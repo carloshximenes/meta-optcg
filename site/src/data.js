@@ -12,6 +12,7 @@ async function getJson(path) {
 export const loadEditions = () => getJson('editions.json');
 export const loadCards = () => getJson('cards.json');
 export const loadEdition = (format) => getJson(`${encodeURIComponent(format)}.json`);
+export const loadRanked = () => getJson('ranked.json');
 
 export const COLOR_HEX = {
   Red: '#ef5a55',

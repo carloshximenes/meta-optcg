@@ -83,6 +83,7 @@ O site (React + Tailwind, pasta `site/`) é publicado no GitHub Pages depois de 
 - **Dashboard:** contadores, último torneio, líderes em destaque, resumo e distribuição do meta, torneios recentes.
 - **Torneios:** lista com filtro por tipo e página de cada torneio (top cut, líderes jogados, Top 8/16/32 com as decklists).
 - **Líderes:** ranking ordenável (participações, Top 32/16/8/4, títulos, conversão) e página de cada líder com a lista consenso e todas as decklists dele no top, da melhor colocação para baixo.
+- **Ranked:** top 10 e confrontos do simulador, com histórico por formato e data. Esses dados não entram nas estatísticas de torneios; o padrão para adicionar levantamentos está em [docs/ranked.md](docs/ranked.md).
 
 Rodar localmente: `cd site && npm install && npm run dev` (lê os dados de `../data`).
 

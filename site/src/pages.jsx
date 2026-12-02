@@ -1,5 +1,6 @@
 // Páginas do site: Meta (início), Torneios, Torneio, Líderes e Líder.
 import { useMemo } from 'react';
+export { Ranked } from './ranked.jsx';
 
 const OFFICIAL = new Set(['Large Official Event', 'Small Official Event']);
 

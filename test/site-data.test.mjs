@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -51,4 +51,50 @@ test('buildSiteData gera edições, dados por edição e cartas usadas', () => {
 test('buildSiteData sem dados gera lista vazia', () => {
   const out = mkdtempSync(join(tmpdir(), 'site-'));
   assert.deepEqual(buildSiteData(mkdtempSync(join(tmpdir(), 'vazio-')), out).editions, []);
+});
+
+test('publica levantamentos Ranked por data sem misturá-los aos torneios', () => {
+  const data = dataDir();
+  const out = mkdtempSync(join(tmpdir(), 'site-'));
+  const dir = join(data, 'ranked', 'OP18');
+  mkdirSync(dir, { recursive: true });
+  const snapshot = (date) => ({
+    format: 'OP18', date, source: 'Teste',
+    ranking: [{ rank: 1, leader: 'OP09-042', matches: 10, wins: 6, losses: 4, rating: 9, winRate: 60 }],
+    matchups: { columns: ['OP09-042', 'OP11-040'], rows: [{ leader: 'OP09-042', winRates: [50, 60] }] },
+  });
+  for (const date of ['2026-11-20', '2026-11-26']) {
+    writeFileSync(join(dir, `${date}.json`), JSON.stringify(snapshot(date)));
+  }
+  buildSiteData(data, out);
+  const ranked = JSON.parse(readFileSync(join(out, 'ranked.json'), 'utf8'));
+  assert.deepEqual(ranked.map((r) => r.date), ['2026-11-26', '2026-11-20']);
+  assert.deepEqual(ranked[0].matchups.rows[0].winRates, [50, 60]);
+  const op18 = JSON.parse(readFileSync(join(out, 'OP18.json'), 'utf8'));
+  assert.equal(op18.tournaments.length, 2);
+  assert.equal(op18.stats.leaders[0].leader, 'OP09-042');
+  const cards = JSON.parse(readFileSync(join(out, 'cards.json'), 'utf8'));
+  assert.ok(cards['OP11-040']);
+});
+
+test('recusa matriz Ranked com quantidade incorreta de valores', () => {
+  const data = mkdtempSync(join(tmpdir(), 'ranked-'));
+  const dir = join(data, 'ranked', 'OP18');
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, '2026-11-26.json'), JSON.stringify({
+    format: 'OP18', date: '2026-11-26', source: 'Teste', ranking: [],
+    matchups: { columns: ['OP09-042', 'OP11-040'], rows: [{ leader: 'OP09-042', winRates: [50] }] },
+  }));
+  assert.throws(() => buildSiteData(data, mkdtempSync(join(tmpdir(), 'site-'))), /ranked|matriz/i);
+});
+
+test('recusa datas Ranked inexistentes para não afetar a ordenação', () => {
+  const data = mkdtempSync(join(tmpdir(), 'ranked-'));
+  const dir = join(data, 'ranked', 'OP18');
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, '2026-02-30.json'), JSON.stringify({
+    format: 'OP18', date: '2026-02-30', source: 'Teste', ranking: [],
+    matchups: { columns: [], rows: [] },
+  }));
+  assert.throws(() => buildSiteData(data, mkdtempSync(join(tmpdir(), 'site-'))), /ranked|data/i);
 });

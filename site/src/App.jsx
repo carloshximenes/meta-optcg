@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
-import { loadCards, loadEdition, loadEditions } from './data.js';
+import { loadCards, loadEdition, loadEditions, loadRanked } from './data.js';
 import { Link, EmptyState, Icon } from './ui.jsx';
-import { Dashboard, Tournaments, Tournament, Leaders, Leader } from './pages.jsx';
+import { Dashboard, Tournaments, Tournament, Leaders, Leader, Ranked } from './pages.jsx';
 
 /** Rota a partir do hash: #/OP18/torneio/abc?lider=OP09-042 */
 function parseHash() {
@@ -61,6 +61,7 @@ const NAV = [
   { page: '', label: 'Meta', icon: 'meta' },
   { page: 'torneios', label: 'Torneios', icon: 'torneios', match: ['torneio'] },
   { page: 'lideres', label: 'Líderes', icon: 'lideres', match: ['lider'] },
+  { page: 'ranked', label: 'Ranked', icon: 'ranked' },
 ];
 
 const isActive = (n, page) => page === n.page || n.match?.includes(page);
@@ -113,14 +114,14 @@ function Header({ edition, editions, page }) {
   );
 }
 
-/** Navegação inferior no celular: as três seções sempre ao alcance do polegar. */
+/** Navegação inferior no celular: seções ao alcance do polegar. */
 function BottomNav({ edition, page }) {
   return (
     <nav
       className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper pb-[env(safe-area-inset-bottom)] md:hidden"
       aria-label="Seções"
     >
-      <div className="grid grid-cols-3 gap-1 px-2 py-1.5">
+      <div className="grid grid-cols-4 gap-1 px-2 py-1.5">
         {NAV.map((n) => {
           const active = isActive(n, page);
           return (
@@ -160,6 +161,8 @@ export default function App() {
   const [cards, setCards] = useState({});
   const [data, setData] = useState({});
   const [error, setError] = useState(null);
+  const [ranked, setRanked] = useState(null);
+  const [rankedError, setRankedError] = useState(null);
 
   useEffect(() => {
     Promise.all([loadEditions(), loadCards()])
@@ -188,11 +191,17 @@ export default function App() {
   const current = edition ? data[edition] : null;
 
   useEffect(() => {
+    if (route.page === 'ranked' && ranked === null && !rankedError) {
+      loadRanked().then(setRanked).catch((e) => setRankedError(e.message));
+    }
+  }, [route.page, ranked, rankedError]);
+
+  useEffect(() => {
     let title = 'Meta OPTCG';
     if (edition) {
       const t = route.page === 'torneio' && current?.tournaments.find((x) => x.id === route.id);
       const name =
-        route.page === 'torneios' ? 'Torneios' : route.page === 'lideres' ? 'Líderes' : t ? t.name : route.page === 'lider' ? cards[route.id]?.name ?? route.id : 'Meta agora';
+        route.page === 'torneios' ? 'Torneios' : route.page === 'lideres' ? 'Líderes' : route.page === 'ranked' ? 'Ranked' : t ? t.name : route.page === 'lider' ? cards[route.id]?.name ?? route.id : 'Meta agora';
       title = `${name} · ${edition} · Meta OPTCG`;
     }
     document.title = title;
@@ -216,6 +225,9 @@ export default function App() {
       torneio: <Tournament key={route.id} {...ctx} id={route.id} />,
       lideres: <Leaders {...ctx} />,
       lider: <Leader key={route.id} {...ctx} code={route.id} />,
+      ranked: rankedError
+        ? <EmptyState action={<button type="button" onClick={() => setRankedError(null)} className="min-h-11 rounded-xl border border-line bg-sheet px-4 font-bold">Tentar de novo</button>}>Não consegui carregar os dados Ranked. ({rankedError})</EmptyState>
+        : ranked === null ? <Loading /> : <Ranked snapshots={ranked} cards={cards} />,
     };
     body = pages[route.page] ?? (
       <EmptyState action={<Link to={`/${edition}`} className="font-bold text-accent underline">Voltar ao meta</Link>}>Página não encontrada.</EmptyState>
