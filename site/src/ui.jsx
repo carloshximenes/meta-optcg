@@ -1,5 +1,21 @@
 // Componentes visuais reaproveitados pelas páginas.
 import { useState } from 'react';
+
+/** Estado guardado na URL (#/rota?chave=valor), sem criar entrada nova no histórico. */
+export function useQueryState(key, def) {
+  const read = () => new URLSearchParams(window.location.hash.split('?')[1] ?? '').get(key);
+  const [value, setValue] = useState(() => read() ?? def);
+  const set = (next) => {
+    setValue(next);
+    const [path, q = ''] = window.location.hash.slice(1).split('?');
+    const params = new URLSearchParams(q);
+    if (next == null || next === '' || next === def) params.delete(key);
+    else params.set(key, next);
+    const qs = params.toString();
+    window.history.replaceState(window.history.state, '', `#${path}${qs ? `?${qs}` : ''}`);
+  };
+  return [value, set];
+}
 import { COLOR_HEX, cardImage, leaderColors, leaderName, dateParts } from './data.js';
 import { deckGroups, deckStats } from './deck-stats.js';
 
@@ -196,8 +212,11 @@ export function CardTile({ code, qty, cards, highlight = false, caption }) {
         className={`relative aspect-[600/838] overflow-hidden rounded-[3px] border-[1.5px] border-ink ${ok ? 'bg-ink' : 'tone'} ${highlight ? 'outline-[3px] outline-offset-1 outline-mark' : ''}`}
         style={{ '--tone-a': 'var(--color-rule)' }}
       >
+        {!ok && !erro && (
+          <span className="absolute inset-x-1 top-1/2 -translate-y-1/2 rounded-[2px] bg-sheet/90 px-1 py-0.5 text-center text-xs font-semibold leading-tight break-words text-ink-2">{name}</span>
+        )}
         {!erro ? (
-          <img src={cardImage(code, cards)} alt={name} loading="lazy" onLoad={() => setOk(true)} onError={() => setErro(true)} className="h-full w-full object-cover" />
+          <img src={cardImage(code, cards)} alt={name} loading="lazy" onLoad={() => setOk(true)} onError={() => setErro(true)} className={`relative h-full w-full object-cover ${ok ? '' : 'opacity-0'}`} />
         ) : (
           <div className="flex h-full items-center justify-center bg-sheet p-1 text-center text-xs leading-tight text-ink-2">{name}</div>
         )}
@@ -299,5 +318,35 @@ export function EmptyState({ children, action }) {
       <p>{children}</p>
       {action && <div className="mt-3">{action}</div>}
     </Panel>
+  );
+}
+
+/** "Como ler os números": definições sempre visíveis no toque (sem depender de title). */
+export function HowToRead({ cuts, small = 10, className = '' }) {
+  return (
+    <details className={`group mt-3 rounded-[2px] border-2 border-ink bg-sheet ${className}`}>
+      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-3 font-bold [&::-webkit-details-marker]:hidden">
+        Como ler os números
+        <Icon name="down" className="h-4 w-4 transition-transform group-open:rotate-180" />
+      </summary>
+      <dl className="grid gap-x-4 gap-y-2 border-t-2 border-ink px-3 py-3 text-sm sm:grid-cols-[auto_1fr]">
+        <dt className="font-bold">No top</dt>
+        <dd className="text-ink-2">Vezes que o líder entrou no top cut publicado de um torneio.</dd>
+        <dt className="font-bold">T32, T16, T8, T4</dt>
+        <dd className="text-ink-2">
+          Entradas até aquela colocação, contando só torneios que publicaram pelo menos esse número de colocações
+          {cuts ? ` (${cuts.map(([n, c]) => `T${n}: ${c} ${c === 1 ? 'torneio' : 'torneios'}`).join(', ')})` : ''}. Por isso um corte maior pode ter número menor.
+        </dd>
+        <dt className="font-bold">Jogado</dt>
+        <dd className="text-ink-2">Participações registradas. "n/d" quando o líder só aparece em torneios que não publicaram os líderes de todos.</dd>
+        <dt className="font-bold">Conversão</dt>
+        <dd className="text-ink-2">
+          No top ÷ jogado, só nos torneios em que pelo menos 90% dos jogadores têm líder registrado. Com menos de {small} participações nessa base, aparece como
+          "amostra pequena" e vai para o fim quando a lista é ordenada por conversão.
+        </dd>
+        <dt className="font-bold">% do top</dt>
+        <dd className="text-ink-2">Fatia das vagas de top cut da edição que o líder ocupou.</dd>
+      </dl>
+    </details>
   );
 }

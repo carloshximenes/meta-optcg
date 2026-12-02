@@ -1,11 +1,16 @@
 // Páginas do site: Meta (início), Torneios, Torneio, Líderes e Líder.
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { EVENT_PT, SMALL_SAMPLE, dateBR, leaderColors, leaderName, metaShare, pct, since } from './data.js';
 import {
-  CardTile, DateBadge, DeckGrid, DeckStats, EmptyState, Figure, Icon, LeaderLabel, LeaderThumb, Link, MoreLink, Panel, Placement, Section, ToneMeter, ColorDots,
+  CardTile, DateBadge, DeckGrid, DeckStats, EmptyState, Figure, HowToRead, Icon, LeaderLabel, LeaderThumb, Link, MoreLink, Panel, Placement, Section, ToneMeter, ColorDots, useQueryState,
 } from './ui.jsx';
 
 const nf = new Intl.NumberFormat('pt-BR');
+/** Quantos torneios publicaram cada corte (T32, T16, T8, T4). */
+const cutCounts = (tournaments) => [32, 16, 8, 4].map((n) => [n, tournaments.filter((t) => t.results.length >= n).length]);
+/** "Outros" (líder desconhecido) sempre por último. */
+const othersLast = (rows) => [...rows].sort((a, b) => (a.leader == null) - (b.leader == null));
+const played = (l) => (l.participations ? nf.format(l.participations) : 'n/d');
 const winnerOf = (t) => t.results.find((r) => r.placement === 1) ?? t.results[0];
 
 function EventTag({ type }) {
@@ -32,18 +37,17 @@ function Conversion({ l }) {
 function LeaderRow({ l, rank, cards, edition, value, valueLabel, meter, meterMax }) {
   const colors = leaderColors(l.leader, cards);
   return (
-    <Link to={`/${edition}/lider/${l.leader}`} className="group flex items-center gap-3 px-3 py-2.5 hover:bg-paper">
-      <span className={`w-6 shrink-0 text-center font-display text-2xl tabular-nums ${rank === 1 ? 'text-band' : 'text-ink'}`}>{rank}</span>
-      <LeaderThumb code={l.leader} cards={cards} size="h-12 w-12" />
+    <Link to={`/${edition}/lider/${l.leader}`} className="group flex items-center gap-2.5 px-2.5 py-2.5 hover:bg-paper">
+      <span className={`w-5 shrink-0 text-center font-display text-2xl tabular-nums ${rank === 1 ? 'text-band' : 'text-ink'}`}>{rank}</span>
+      <LeaderThumb code={l.leader} cards={cards} size="h-11 w-11" />
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1.5">
           <ColorDots code={l.leader} cards={cards} />
           <span className="truncate font-bold group-hover:underline">{l.name ?? leaderName(l.leader, cards)}</span>
-          <span className="shrink-0 text-xs text-ink-3">{l.leader}</span>
         </div>
         <ToneMeter value={meter} max={meterMax} colors={colors} className="mt-1.5 h-2.5" />
         <div className="mt-1 truncate text-xs text-ink-2">
-          T8 <b className="text-ink">{l.top8 ?? '—'}</b> · títulos <b className="text-ink">{l.wins}</b> · <Conversion l={l} />
+          <span className="text-ink-3">{l.leader}</span> · T8 <b className="text-ink">{l.top8 ?? '—'}</b> · <Conversion l={l} />
         </div>
       </div>
       <div className="shrink-0 text-right">
@@ -109,16 +113,16 @@ export function Dashboard({ edition, cards, data }) {
               cards={cards}
               edition={edition}
               value={pct(topTotal ? l.topCut / topTotal : 0)}
-              valueLabel={`${l.topCut}× top`}
+              valueLabel={`${l.topCut}× no top`}
               meter={l.topCut}
               meterMax={top[0]?.topCut}
             />
           ))}
         </Panel>
-        <div className="flex items-center justify-between gap-3">
-          <p className="text-xs text-ink-3">% = fatia das vagas de top cut publicadas na edição.</p>
+        <div className="flex justify-end">
           <MoreLink to={`/${edition}/lideres`}>Todos os líderes</MoreLink>
         </div>
+        <HowToRead cuts={cutCounts(tournaments)} small={SMALL_SAMPLE} className="mt-1" />
 
         {report.length > 0 && (
           <Section title="Leitura do meta">
@@ -240,7 +244,7 @@ function PageTitle({ children, sub }) {
 }
 
 export function Tournaments({ edition, cards, data }) {
-  const [type, setType] = useState('all');
+  const [type, setType] = useQueryState('tipo', 'all');
   const list = data.tournaments.filter((t) => type === 'all' || t.eventType === type);
   return (
     <>
@@ -350,7 +354,9 @@ function BackLink({ to, children }) {
 
 export function Tournament({ edition, cards, data, id }) {
   const t = data.tournaments.find((x) => x.id === id);
-  const [open, setOpen] = useState(() => new Set());
+  const [openRaw, setOpenRaw] = useQueryState('listas', '');
+  const open = new Set(openRaw ? openRaw.split('|') : []);
+  const setOpen = (fn) => setOpenRaw([...(typeof fn === 'function' ? fn(open) : fn)].join('|'));
   if (!t)
     return (
       <EmptyState action={<Link to={`/${edition}/torneios`} className="font-bold text-band underline">Ver torneios</Link>}>Torneio não encontrado nesta edição.</EmptyState>
@@ -403,11 +409,11 @@ export function Tournament({ edition, cards, data, id }) {
 
       <div className="grid gap-x-8 lg:grid-cols-2">
         <Section title="Líderes no top" aside={`${t.results.length} jogadores`}>
-          <BreakdownBars rows={groupResults(t.results)} total={t.results.length} cards={cards} edition={edition} />
+          <BreakdownBars rows={othersLast(groupResults(t.results))} total={t.results.length} cards={cards} edition={edition} />
         </Section>
         <Section title="Líderes jogados" aside={partial ? `${registered} de ${t.players} registrados` : `${registered} jogadores`}>
           {t.breakdown.length ? (
-            <BreakdownBars rows={t.breakdown.slice(0, 10)} total={registered} cards={cards} edition={edition} />
+            <BreakdownBars rows={othersLast(t.breakdown).slice(0, 10)} total={registered} cards={cards} edition={edition} />
           ) : (
             <p className="text-sm text-ink-2">O torneio não publicou os líderes dos participantes.</p>
           )}
@@ -430,18 +436,37 @@ const COLS = [
   { key: 'top4', label: 'T4', short: 'top 4' },
 ];
 
-const fmt = (l, key) => (key === 'conversion' ? pct(l.conversion, 1) : l[key] == null ? '—' : nf.format(l[key]));
+function SortLabel({ label, dir }) {
+  return (
+    <span className="inline-flex items-center gap-1">
+      {label}
+      <Icon name="down" className={`h-3.5 w-3.5 ${dir === 'asc' ? 'rotate-180' : ''}`} />
+    </span>
+  );
+}
+
+const fmt = (l, key) => (key === 'conversion' ? pct(l.conversion, 1) : key === 'participations' ? played(l) : l[key] == null ? '—' : nf.format(l[key]));
 
 export function Leaders({ edition, cards, data }) {
-  const [sort, setSort] = useState('topCut');
+  const [sort, setSortKey] = useQueryState('ordem', 'topCut');
+  const [dir, setDir] = useQueryState('sentido', 'desc');
+  const setSort = (k) => {
+    if (k === sort) setDir(dir === 'desc' ? 'asc' : 'desc');
+    else {
+      setSortKey(k);
+      setDir('desc');
+    }
+  };
+  const sign = dir === 'asc' ? -1 : 1;
   const col = COLS.find((c) => c.key === sort);
-  const rows = [...(data.stats.leaders ?? [])].sort((a, b) => (b[sort] ?? -1) - (a[sort] ?? -1) || b.topCut - a.topCut);
+  const weak = (l) => sort === 'conversion' && (l.conversion == null || l.participationsBase < SMALL_SAMPLE);
+  const rows = [...(data.stats.leaders ?? [])].sort((a, b) => weak(a) - weak(b) || sign * ((b[sort] ?? -1) - (a[sort] ?? -1)) || b.topCut - a.topCut);
   const max = Math.max(...rows.map((l) => l[sort] ?? 0), 0);
   return (
     <>
       <PageTitle sub={`${rows.length} líderes com resultado na ${edition}.`}>Líderes</PageTitle>
       <div className="mt-4 md:hidden">
-        <Chips options={COLS.slice(0, 5).map((c) => ({ key: c.key, label: c.label }))} value={sort} onChange={setSort} label="Ordenar por" />
+        <Chips options={COLS.slice(0, 5).map((c) => ({ key: c.key, label: c.key === sort ? <SortLabel label={c.label} dir={dir} /> : c.label }))} value={sort} onChange={setSort} label="Ordenar por (toque de novo para inverter)" />
       </div>
 
       {/* celular: lista */}
@@ -469,13 +494,13 @@ export function Leaders({ edition, cards, data }) {
               <th className="px-3 py-2.5 font-display text-base uppercase">#</th>
               <th className="px-2 py-2.5 font-display text-base uppercase">Líder</th>
               {COLS.map((c) => (
-                <th key={c.key} className="px-1 py-1.5 text-right" title={c.title} aria-sort={sort === c.key ? 'descending' : undefined}>
+                <th key={c.key} className="px-1 py-1.5 text-right" title={c.title} aria-sort={sort === c.key ? (dir === 'asc' ? 'ascending' : 'descending') : undefined}>
                   <button
                     type="button"
                     onClick={() => setSort(c.key)}
                     className={`min-h-9 rounded-[2px] px-2 font-display text-base uppercase ${sort === c.key ? 'bg-ink text-sheet' : 'hover:bg-paper'}`}
                   >
-                    {c.label}
+                    {sort === c.key ? <SortLabel label={c.label} dir={dir} /> : c.label}
                   </button>
                 </th>
               ))}
@@ -508,10 +533,7 @@ export function Leaders({ edition, cards, data }) {
           </tbody>
         </table>
       </Panel>
-      <p className="mt-3 max-w-prose text-xs leading-relaxed text-ink-3">
-        Conversão = vezes no top ÷ vezes jogado, só nos torneios em que pelo menos 90% dos jogadores têm líder registrado. Com menos de {SMALL_SAMPLE} participações
-        na base, a amostra é pequena. Os cortes (T32, T16…) contam só torneios que publicaram aquele número de colocações.
-      </p>
+      <HowToRead cuts={cutCounts(data.tournaments)} small={SMALL_SAMPLE} />
     </>
   );
 }
@@ -544,7 +566,8 @@ export function Leader({ edition, cards, data, code }) {
         .sort((a, b) => a.placement - b.placement || (b.tournament.date ?? '').localeCompare(a.tournament.date ?? '')),
     [data.tournaments, code],
   );
-  const [open, setOpen] = useState(null);
+  const [open, setOpenKey] = useQueryState('lista', null);
+  const setOpen = (k) => setOpenKey(k);
   if (!l)
     return <EmptyState action={<Link to={`/${edition}/lideres`} className="font-bold text-band underline">Ver líderes</Link>}>Líder sem dados nesta edição.</EmptyState>;
 
@@ -570,7 +593,7 @@ export function Leader({ edition, cards, data, code }) {
             <Figure value={l.topCut} label="no top" strong />
             <Figure value={l.top8 ?? '—'} label="top 8" />
             <Figure value={l.wins} label="títulos" />
-            <Figure value={nf.format(l.participations)} label="jogado" />
+            <Figure value={played(l)} label="jogado" />
             <Figure
               value={pct(l.conversion, 1)}
               label={l.conversion == null ? 'conversão (sem base)' : l.participationsBase < SMALL_SAMPLE ? `conv. · amostra pequena (${l.participationsBase})` : `conversão · base ${l.participationsBase}`}
