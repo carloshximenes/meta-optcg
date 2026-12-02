@@ -45,3 +45,25 @@ export function deckStats(deck, leader, cards) {
     counter,
   };
 }
+
+const GROUP_ORDER = ['Leader', 'Character', 'Event', 'Stage', 'Other'];
+
+/**
+ * Cartas da decklist separadas como no deckbuilder: Líder, Personagens, Eventos e Stages
+ * (e "Other" para cartas sem dados), cada grupo ordenado por custo.
+ * @returns {{key: string, count: number, cards: {code: string, qty: number}[]}[]}
+ */
+export function deckGroups(deck, leader, cards) {
+  const groups = new Map();
+  for (const c of deck) {
+    const info = cards?.[c.code];
+    const key = c.code === leader ? 'Leader' : GROUP_ORDER.includes(info?.category) && info?.category !== 'Leader' ? info.category : 'Other';
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(c);
+  }
+  const cost = (code) => (Number.isFinite(cards?.[code]?.cost) ? cards[code].cost : 99);
+  return GROUP_ORDER.filter((k) => groups.has(k)).map((key) => {
+    const list = groups.get(key).sort((a, b) => cost(a.code) - cost(b.code) || a.code.localeCompare(b.code));
+    return { key, count: list.reduce((s, c) => s + c.qty, 0), cards: list };
+  });
+}
