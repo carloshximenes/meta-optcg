@@ -1,0 +1,71 @@
+name: Sincronizar torneios
+
+on:
+  schedule:
+    # De hora em hora, das 8h às 23h de Brasília (UTC−3 → 11h–02h UTC).
+    - cron: '0 0-2,11-23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Cache do Chromium (Playwright)
+        id: pw-cache
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Instalar Chromium
+        run: |
+          if [ "${{ steps.pw-cache.outputs.cache-hit }}" = "true" ]; then
+            npx playwright install-deps chromium
+          else
+            npx playwright install --with-deps chromium
+          fi
+
+      - name: Testes
+        run: npm test
+
+      - name: Sincronizar
+        id: sync
+        run: npm run sync
+
+      - name: Publicar imagens dos torneios novos
+        if: steps.sync.outputs.image_count > 0
+        uses: actions/upload-artifact@v6
+        with:
+          name: imagens-${{ github.run_number }}
+          path: out/
+          retention-days: 7
+
+      - name: Salvar dados no repositório
+        run: |
+          git add data/
+          if git diff --cached --quiet; then
+            echo "Sem mudanças nos dados."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "dados: ${{ steps.sync.outputs.total_new }} torneio(s) novo(s)"
+          git push
