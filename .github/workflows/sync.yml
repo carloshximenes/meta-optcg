@@ -2,8 +2,9 @@ name: Sincronizar torneios
 
 on:
   schedule:
-    # De hora em hora, das 8h às 23h de Brasília (UTC−3 → 11h–02h UTC).
-    - cron: '0 0-2,11-23 * * *'
+    # De hora em hora, das 8h às 23h de Brasília (UTC−3 → 11h–02h UTC), no minuto 17:
+    # o GitHub atrasa ou descarta agendamentos no minuto 0, o horário mais concorrido.
+    - cron: '17 0-2,11-23 * * *'
   workflow_dispatch:
     inputs:
       format:
