@@ -1,7 +1,7 @@
 // Componentes visuais reaproveitados pelas páginas.
 import { useState } from 'react';
-import { COLOR_HEX, cardImage, colorFill, leaderColors, leaderName, deckSorted, dateParts } from './data.js';
-import { deckStats } from './deck-stats.js';
+import { COLOR_HEX, cardImage, colorFill, leaderColors, leaderName, dateParts } from './data.js';
+import { deckGroups, deckStats } from './deck-stats.js';
 
 export const Link = ({ to, className = '', children, ...rest }) => (
   <a href={`#${to}`} className={className} {...rest}>
@@ -115,13 +115,23 @@ export function Placement({ n }) {
   return <span className={`w-8 shrink-0 text-center text-lg font-bold tabular-nums ${medal}`}>{n}</span>;
 }
 
-/** Grade de cartas de uma decklist, com a quantidade de cada uma. */
+const GROUP_PT = { Leader: 'Líder', Character: 'Personagens', Event: 'Eventos', Stage: 'Stages', Other: 'Outras' };
+
+/** Grade de cartas da decklist, separada em Líder, Personagens, Eventos e Stages (por custo). */
 export function DeckGrid({ deck, leader, cards }) {
+  const groups = deckGroups(deck, leader, cards);
   return (
-    <div className="grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-8">
-      {deckSorted(deck, leader).map((c) => (
-        <CardTile key={c.code} code={c.code} qty={c.qty} cards={cards} highlight={c.code === leader} />
-      ))}
+    <div className="grid grid-cols-4 gap-x-2 gap-y-3 sm:grid-cols-6 lg:grid-cols-8">
+      {groups.flatMap((g) =>
+        g.cards.map((c, i) => (
+          <div key={c.code} className="min-w-0">
+            <div className="h-5 overflow-visible whitespace-nowrap text-xs font-semibold text-zinc-300">
+              {i === 0 && (g.key === 'Leader' ? GROUP_PT.Leader : `${GROUP_PT[g.key]} · ${g.count}`)}
+            </div>
+            <CardTile code={c.code} qty={c.qty} cards={cards} highlight={c.code === leader} />
+          </div>
+        )),
+      )}
     </div>
   );
 }
@@ -213,7 +223,7 @@ export function DeckStats({ deck, leader, cards }) {
       )}
       <div>
         <StatTitle>Tipos</StatTitle>
-        <StatRows rows={Object.entries(s.types).sort((a, b) => b[1] - a[1]).map(([k, v]) => [TYPE_PT[k] ?? k, v])} />
+        <StatRows rows={Object.keys(TYPE_PT).filter((k) => s.types[k]).map((k) => [TYPE_PT[k], s.types[k]])} />
       </div>
       <div>
         <StatTitle>Counter</StatTitle>
