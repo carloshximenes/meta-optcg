@@ -2,7 +2,7 @@
 import { useMemo, useState } from 'react';
 import { EVENT_PT, allDecks, cardImage, colorFill, dateBR, leaderName, metaShare, pct } from './data.js';
 import {
-  Bar, CardTile, DateBadge, DeckGrid, EmptyState, LeaderLabel, LeaderThumb, Link, Panel, Placement, Section, SectionLink, StatCard,
+  Bar, CardTile, DateBadge, DeckGrid, DeckStats, EmptyState, LeaderLabel, LeaderThumb, Link, Panel, Placement, Section, SectionLink, StatCard,
 } from './ui.jsx';
 
 const nf = new Intl.NumberFormat('pt-BR');
@@ -292,6 +292,7 @@ function ResultRow({ r, cards, edition, open, onToggle, tournament }) {
       {open && (
         <div className="px-3 pb-4">
           <DeckGrid deck={r.deck} leader={r.leader} cards={cards} />
+          <DeckStats deck={r.deck} leader={r.leader} cards={cards} />
           {r.deckUrl && (
             <a href={r.deckUrl} target="_blank" rel="noreferrer" className="mt-3 inline-block text-xs text-blue-400 hover:text-blue-300">
               Abrir no Egman Deck Builder ↗
