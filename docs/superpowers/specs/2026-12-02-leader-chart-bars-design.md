@@ -2,7 +2,7 @@
 
 ## Status
 
-Direção visual aprovada pelo usuário. A implementação das imagens depende da renovação do certificado TLS do CDN Nova Era.
+Direção visual aprovada pelo usuário. As miniaturas disponíveis são mantidas no projeto; as ausentes usam a imagem anterior da carta.
 
 ## Objetivo
 
@@ -45,13 +45,9 @@ Assim, 2 de 8 ocupa 25% da trilha e 11 de 81 ocupa aproximadamente 13,6%. Percen
 
 ## Imagens
 
-Usar o padrão indicado pelo usuário para as miniaturas:
+Usar as miniaturas quadradas disponíveis em `site/public/images/leaders/squares/`, respeitando o caminho base da implantação. Quando a miniatura não existir ou falhar, usar a imagem anterior da carta no Egman; se ela também falhar, manter o fallback colorido, sem exibir ícone de imagem quebrada.
 
-`https://cdn-novaera.lotusbr.com.br/images/leaders/squares/{codigo}.webp`
-
-O exemplo informado foi `OP17-039.webp`. O certificado do host estava expirado em 23/11/2026 quando verificado, e o acesso por HTTP expirou sem resposta. Portanto, não implementar o carregamento por esse host até o HTTPS estar válido; não contornar TLS nem usar HTTP em páginas HTTPS. O EGMAN foi usado somente nas imagens demonstrativas do mockup.
-
-Quando o host estiver válido, manter o fallback de miniatura para imagens ausentes ou falhas de carregamento, sem exibir ícone de imagem quebrada.
+As miniaturas de EB06-001, ST37-001, ST38-001 e WT100-001 ficam para uma atualização futura.
 
 ## Implementação prevista
 

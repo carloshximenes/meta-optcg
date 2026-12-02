@@ -1,0 +1,127 @@
+import { after, before, test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createServer } from '../site/node_modules/vite/dist/node/index.js';
+import React from '../site/node_modules/react/index.js';
+import { renderToStaticMarkup } from '../site/node_modules/react-dom/server.node.js';
+
+let server, pages, ui;
+before(async () => {
+  server = await createServer({ configFile: 'site/vite.config.js', root: 'site', server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' });
+  pages = await server.ssrLoadModule('/src/pages.jsx');
+  ui = await server.ssrLoadModule('/src/ui.jsx');
+  globalThis.window = { location: { hash: '' } };
+  globalThis.localStorage = { getItem: () => '["OP01-001"]' };
+});
+after(async () => { await server?.close(); delete globalThis.window; delete globalThis.localStorage; });
+
+const cards = {
+  'OP01-001': { name: 'Luffy', colors: ['Red', 'Green'], image: 'original.webp' },
+  'EB06-001': { name: 'Novo', colors: ['Blue'], image: 'novo.webp' },
+};
+const leaders = [
+  { leader: 'OP01-001', name: 'Luffy', topCut: 2, top8: 2, wins: 1, participations: 11 },
+  { leader: 'EB06-001', name: 'Novo', topCut: 1, top8: 1, wins: 0, participations: 70 },
+  { leader: 'UNKNOWN', topCut: 5, top8: 5, wins: 1, participations: 0 },
+];
+const tournament = {
+  id: 'a', name: 'Teste', eventType: 'Large Official Event', date: '2026-01-01', players: 81,
+  results: [{ leader: 'OP01-001', placement: 1, deck: [] }, { leader: 'OP01-001', placement: 2, deck: [] }, { leader: 'EB06-001', placement: 3, deck: [] }],
+  breakdown: [{ leader: 'OP01-001', count: 11 }, { leader: 'EB06-001', count: 70 }],
+};
+const data = { stats: { leaders, format: 'OP18', consensus: {} }, tournaments: [tournament], lastDate: '2026-01-01' };
+const render = (component, props) => renderToStaticMarkup(React.createElement(component, props));
+
+test('ranking e favoritos usam todas as vagas, não o primeiro colocado', () => {
+  const html = render(pages.Dashboard, { edition: 'OP18', cards, data });
+  assert.match(html, /width:25%/);
+  assert.match(html, /width:12\.5%/);
+  assert.match(html, /linear-gradient\(90deg, #ef5a55, #2fc47a\)/);
+  assert.match(html, /width:13\.580246913580247%/);
+});
+
+test('código do líder ocupa sua própria linha abaixo do nome', () => {
+  const html = render(pages.Dashboard, { edition: 'OP18', cards, data });
+  assert.match(html, />Luffy<\/span><\/div><div[^>]*>OP01-001<\/div>/);
+  assert.doesNotMatch(html, />OP01-001<\/span> · T8/);
+});
+
+test('barra do ranking fica abaixo da identificação e do valor', () => {
+  const html = render(pages.Dashboard, { edition: 'OP18', cards, data });
+  const row = html.match(/<a[^>]*href="#\/OP18\/lider\/OP01-001"[\s\S]*?<\/a>/)?.[0];
+  assert.ok(row);
+  assert.ok(row.indexOf('das vagas') < row.indexOf('width:25%'));
+});
+
+test('listagem mantém base total mesmo ao buscar ou favorecer líder', () => {
+  window.location.hash = '#/OP18/lideres?busca=Luffy';
+  const html = render(pages.Leaders, { edition: 'OP18', cards, data });
+  assert.match(html, /width:25%/);
+  window.location.hash = '#/OP18/lideres?ordem=conversion&busca=Luffy';
+  const converted = { ...data, stats: { ...data.stats, leaders: leaders.map((l) => ({ ...l, conversion: l.leader === 'OP01-001' ? 0.125 : 0.5 })) } };
+  assert.match(render(pages.Leaders, { edition: 'OP18', cards, data: converted }), /width:12\.5%/);
+  window.location.hash = '#/OP18/lideres?ordem=participations&busca=Luffy';
+  assert.match(render(pages.Leaders, { edition: 'OP18', cards, data }), /width:13\.580246913580247%/);
+  window.location.hash = '';
+});
+
+test('tabela de líderes também usa a miniatura local e o código abaixo do nome', () => {
+  const html = render(pages.Leaders, { edition: 'OP18', cards, data });
+  const table = html.match(/<table[\s\S]*?<\/table>/)?.[0];
+  assert.ok(table);
+  assert.match(table, /\/images\/leaders\/squares\/OP01-001\.webp/);
+  assert.match(table, />Luffy<\/span><\/span><span[^>]*>OP01-001<\/span>/);
+});
+
+test('filtro oficial e torneio usam suas próprias bases completas', () => {
+  window.location.hash = '#/OP18?eventos=oficiais';
+  const dashboard = render(pages.Dashboard, { edition: 'OP18', cards, data });
+  assert.match(dashboard, /width:66\.66666666666666%/);
+  assert.match(dashboard, /width:33\.33333333333333%/);
+  window.location.hash = '';
+  const html = render(pages.Tournament, { edition: 'OP18', cards, data, id: 'a' });
+  assert.match(html, /width:66\.66666666666666%/);
+  assert.match(html, /width:13\.580246913580247%/);
+});
+
+test('medidor de líder não inventa largura mínima e limita valores', () => {
+  assert.match(render(ui.LeaderMeter, { value: 1, max: 1000 }), /width:0\.1%/);
+  assert.match(render(ui.LeaderMeter, { value: 3, max: 2 }), /width:100%/);
+  assert.doesNotMatch(render(ui.LeaderMeter, { value: -1, max: 2 }), /width:/);
+  assert.doesNotMatch(render(ui.LeaderMeter, { value: 1, max: 0 }), /width:/);
+});
+
+test('miniaturas de gráficos usam arquivos existentes, Egman e depois fallback', () => {
+  const html = render(pages.Dashboard, { edition: 'OP18', cards, data });
+  assert.match(html, /\/images\/leaders\/squares\/OP01-001\.webp/);
+  assert.match(html, /https:\/\/img\.egmanevents\.com\/optcg\/novo\.webp/);
+  assert.doesNotMatch(html, /\/images\/leaders\/squares\/EB06-001\.webp/);
+  assert.equal(ui.nextLeaderImage('local'), 'card');
+  assert.equal(ui.nextLeaderImage('card'), 'fallback');
+  const first = ui.ChartLeaderThumb({ code: 'OP01-001', cards });
+  const second = ui.ChartLeaderThumb({ code: 'EB06-001', cards });
+  const updated = ui.ChartLeaderThumb({ code: 'OP01-001', cards: { ...cards, 'OP01-001': { ...cards['OP01-001'], image: 'nova.webp' } } });
+  assert.notEqual(first.key, second.key);
+  assert.notEqual(first.key, updated.key);
+});
+
+test('miniaturas locais respeitam a base de implantação', async () => {
+  process.env.SITE_BASE = '/projeto/';
+  const other = await createServer({ configFile: 'site/vite.config.js', root: 'site', server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' });
+  try {
+    const components = await other.ssrLoadModule('/src/ui.jsx');
+    assert.match(render(components.ChartLeaderThumb, { code: 'OP01-001', cards }), /\/projeto\/images\/leaders\/squares\/OP01-001\.webp/);
+  } finally {
+    await other.close();
+    delete process.env.SITE_BASE;
+  }
+});
+
+test('curva de custo continua proporcional ao maior valor e mantém mínimo visual', () => {
+  const deckCards = {
+    A: { category: 'Character', cost: 0, colors: ['Red'] },
+    B: { category: 'Character', cost: 1, colors: ['Red'] },
+  };
+  const html = render(ui.DeckStats, { deck: [{ code: 'A', qty: 100 }, { code: 'B', qty: 1 }], cards: deckCards });
+  assert.match(html, /height:60px/);
+  assert.match(html, /height:5px/);
+});

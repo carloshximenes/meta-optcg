@@ -142,6 +142,41 @@ export function LeaderThumb({ code, cards, size = 'h-10 w-10' }) {
   );
 }
 
+const leaderSquares = new Set(__LEADER_SQUARES__);
+export const nextLeaderImage = (stage) => (stage === 'local' ? 'card' : 'fallback');
+
+function ChartThumbImage({ code, cards, local, card }) {
+  const [stage, setStage] = useState(local ? 'local' : 'card');
+  if (stage === 'fallback') {
+    return <div className="h-11 w-11 shrink-0 rounded-lg border border-line" style={{ background: splitFill(leaderColors(code, cards), '#2a3a52') }} />;
+  }
+  return (
+    <img src={stage === 'local' ? local : card} alt="" loading="lazy"
+      onError={() => setStage(nextLeaderImage(stage))}
+      className="h-11 w-11 shrink-0 rounded-lg border border-line bg-sheet-2 object-cover object-[50%_22%]" />
+  );
+}
+
+export function ChartLeaderThumb({ code, cards }) {
+  const local = code && leaderSquares.has(code) ? `${import.meta.env.BASE_URL}images/leaders/squares/${encodeURIComponent(code)}.webp` : null;
+  const card = code ? cardImage(code, cards) : null;
+  if (!code) return <div className="h-11 w-11 shrink-0 rounded-lg border border-line" style={{ background: '#2a3a52' }} />;
+  return <ChartThumbImage key={JSON.stringify([code, local, card])} code={code} cards={cards} local={local} card={card} />;
+}
+
+export function ChartLeaderLabel({ code, cards, edition }) {
+  const content = (
+    <span className="block min-w-0">
+      <span className="flex min-w-0 items-center gap-1.5">
+        <ColorDots code={code} cards={cards} />
+        <span className="truncate font-semibold">{leaderName(code, cards)}</span>
+      </span>
+      {code && <span className="block truncate text-xs text-ink-3">{code}</span>}
+    </span>
+  );
+  return code ? <Link to={`/${edition}/lider/${code}`} className="block min-w-0 hover:underline">{content}</Link> : content;
+}
+
 export function LeaderLabel({ code, cards, edition, small = false, showCode = true }) {
   const content = (
     <span className="inline-flex min-w-0 items-center gap-1.5">
@@ -176,6 +211,18 @@ export function ToneMeter({ value, max = 1, colors = [], className = 'h-2.5' }) 
     <div className={`relative w-full ${className}`} aria-hidden>
       <div className="absolute inset-0 rounded-full bg-white/[0.06]" />
       {w > 0 && <div className="relative h-full rounded-full" style={{ width: `${w}%`, background: splitFill(colors.length ? colors : [a]) }} />}
+    </div>
+  );
+}
+
+export function LeaderMeter({ value, max = 1, colors = [], className = 'h-2.5' }) {
+  const ratio = Number.isFinite(value) && Number.isFinite(max) && max > 0 ? value / max : 0;
+  const width = Math.max(0, Math.min(1, ratio)) * 100;
+  const background = colors.length > 1 ? `linear-gradient(90deg, ${colors[0]}, ${colors[1]})` : colors[0] ?? 'var(--color-ink-3)';
+  return (
+    <div className={`relative w-full ${className}`} aria-hidden>
+      <div className="absolute inset-0 rounded-full bg-white/[0.06]" />
+      {width > 0 && <div className="relative h-full rounded-full" style={{ width: `${width}%`, background }} />}
     </div>
   );
 }

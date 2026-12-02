@@ -134,13 +134,13 @@ components:
 
 A dark navy scoreboard that sits beside OPlayTCG and ChinoizeCupStats as a peer: same category convention, same finish. Convention is the commitment. The ground is a near-black night navy with two faint radial glows fixed to the viewport; everything readable lives on rounded navy sheets with a soft 1px border. Numbers are the heroes: share of top cut, Top 8, conversion, each set in Mona Sans expanded at 800 weight with tabular figures, so the eye lands on the figure first and the label second.
 
-The system is phone-first and dense on purpose. A ranking row is about 80px tall and carries rank, leader art, name, colour dots, a split-colour bar, a code/T8/conversion line and the headline percentage, so six or more leaders fit in one 390x844 viewport. Colour is spent sparingly: cyan marks what is active or tappable, gold marks first place, and the six One Piece card colours appear only as data (dots, bars, thumbnails, deck charts). There is no ornament layer; depth comes from tone, not shadow.
+The system is phone-first and dense on purpose. A ranking row is about 80px tall and carries rank, leader art, name, colour dots, a leader-colour bar, a code/T8/conversion line and the headline percentage, so six or more leaders fit in one 390x844 viewport. Colour is spent sparingly: cyan marks what is active or tappable, gold marks first place, and the six One Piece card colours appear only as data (dots, bars, thumbnails, deck charts). There is no ornament layer; depth comes from tone, not shadow.
 
 **Key Characteristics:**
 - Night navy ground with fixed radial glows; navy sheets with 1px line borders and 12px corners.
 - Mona Sans variable throughout: expanded 800 for headings and figures, regular 400 for body.
 - Cyan for active state and links, gold for first place, game colours only as data.
-- Rounded ranking bars split hard down the middle in the leader's two colours, never a gradient.
+- Rounded ranking bars use a continuous gradient between a leader's two colours, or a solid fill for one colour.
 - Card art as the imagery: face-cropped leader thumbnails and full card tiles in deck grids.
 - Bottom tab bar on phones, inline pill nav on desktop; every control at least 44px tall.
 
@@ -165,7 +165,7 @@ A cold, low-chroma navy ramp carrying one cyan voice and one gold signal, with t
 - Neutral white overlays on the ground: 6% for meter tracks, 8% and 14% for the small and large official-event tags.
 
 ### Tertiary: game colours (data only)
-- **Red, Green, Blue, Purple, Black, Yellow** (game-*): a leader's card colours, used in colour dots, split ranking bars, thumbnail fallbacks and the deck colour chart. Their source of truth is `COLOR_HEX` in `site/src/data.js`. Unknown colour falls back to a neutral slate.
+- **Red, Green, Blue, Purple, Black, Yellow** (game-*): a leader's card colours, used in colour dots, ranking bars, thumbnail fallbacks and the deck colour chart. Their source of truth is `COLOR_HEX` in `site/src/data.js`. Unknown colour falls back to a neutral slate.
 
 ### Named Rules
 **The One Voice Rule.** Cyan is the only interactive colour. If it is cyan it is active, selected or tappable; nothing decorative is cyan.
@@ -247,13 +247,13 @@ Quiet navy blocks that turn cyan when they are on.
 - **Phone:** fixed bottom tab bar, three equal tabs (Meta / Torneios / Líderes), 52px tall, icon over 0.75rem bold label, safe-area padding; the active tab is a Raised Sheet pill with cyan icon and label, inactive tabs are Slate.
 
 ### Ranking Row (signature)
-The core unit of the system. Rank numeral (display, 1.5rem; gold for #1), 44px face-cropped leader thumbnail, then a stack of colour dots + bold name, a 10px split-colour meter, and a 0.75rem data line (code in Slate, T8 and conversion values bold in Frost). The headline figure (1.7rem display) and its Slate unit label sit right-aligned. The whole row is one link with a Raised Sheet hover.
+The core unit of the system. Rank numeral (display, 1.5rem; gold for #1), 44px leader thumbnail, then a stack of colour dots + bold name, the card code, a 0.75rem data line (T8 and conversion values bold in Frost), and a 10px leader-colour meter. The headline figure (1.7rem display) and its Slate unit label sit right-aligned. The whole row is one link with a Raised Sheet hover.
 
-### Split-Colour Meter (signature)
-A fully rounded bar on a 6% white track. Width is the value (minimum 3% when non-zero). Fill is the leader's single colour, or its two colours split hard at 50% with no blend. Used in the ranking (10px), most-played list (8px) and tournament breakdowns.
+### Leader-Colour Meter (signature)
+A fully rounded bar on a 6% white track. Width is the value divided by the relevant total, clamped to 0–100% without a minimum. Fill is the leader's single colour, or a continuous gradient from the first to the second. Used in the ranking (10px), most-played list (8px) and tournament breakdowns; other charts keep their own scales.
 
 ### Leader Thumbnail and Card Tile
-Thumbnails crop the leader card toward the face (`object-position: 50% 22%`), 8px corners, 1px line border, Raised Sheet behind. When the image fails, the thumbnail becomes a square of the leader's split colours. Card tiles show the full card at its true ratio, a Night Navy quantity badge in the bottom-right corner (8px top-left radius), and the card name and code as text until the image loads.
+Chart thumbnails use the local 44px square when available, otherwise the Egman card image, and then the leader's split-colour square if the image fails. Other thumbnails crop the leader card toward the face (`object-position: 50% 22%`). Both have 8px corners, a 1px line border and Raised Sheet behind. Card tiles show the full card at its true ratio, a Night Navy quantity badge in the bottom-right corner (8px top-left radius), and the card name and code as text until the image loads.
 
 ### Placement and Date Badges
 Placement is a 32px square numeral: gold fill with navy numeral for 1st, Frost for 2nd-4th, Slate below. Date badges are 44x48px Deep Sheet tiles with a Slate month above a display-voice day.
@@ -267,9 +267,9 @@ A Deep Sheet panel with a 44px bold summary row and a rotating chevron; opens to
 - **Do** keep the night navy ramp (paper, sheet, sheet-2) and 1px line borders as the only surface vocabulary.
 - **Do** reserve Signal Cyan for active, selected and tappable things, and Podium Gold for first place.
 - **Do** set every scanned number in the expanded 800 display voice with tabular figures.
-- **Do** split two-colour leaders hard at 50% in meters and fallbacks.
+- **Do** blend two-colour leader meters continuously; keep the hard split for thumbnail fallbacks.
 - **Do** give every control a 44px minimum target and keep text at 12px or above.
-- **Do** use card art (face-cropped thumbnails, full tiles) as the imagery, with the split-colour square as the fallback.
+- **Do** use local square art in leader charts and card art elsewhere, with the split-colour square as the thumbnail fallback.
 - **Do** keep icons as inline 24x24 SVG with a 2px round stroke.
 
 ### Don't:
