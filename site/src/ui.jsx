@@ -1,6 +1,7 @@
 // Componentes visuais reaproveitados pelas páginas.
 import { useState } from 'react';
-import { cardImage, colorFill, leaderColors, leaderName, deckSorted, dateParts } from './data.js';
+import { COLOR_HEX, cardImage, colorFill, leaderColors, leaderName, deckSorted, dateParts } from './data.js';
+import { deckStats } from './deck-stats.js';
 
 export const Link = ({ to, className = '', children, ...rest }) => (
   <a href={`#${to}`} className={className} {...rest}>
@@ -148,6 +149,78 @@ export function CardTile({ code, qty, cards, highlight = false, caption }) {
       </div>
       {caption && <figcaption className="mt-1 truncate text-center text-[11px] text-zinc-400">{caption}</figcaption>}
     </figure>
+  );
+}
+
+const TYPE_PT = { Character: 'Personagens', Event: 'Eventos', Stage: 'Stages' };
+
+function StatTitle({ children, extra }) {
+  return (
+    <div className="mb-3 flex items-baseline gap-2 text-sm font-semibold text-white">
+      {children}
+      {extra && <span className="font-normal text-zinc-400">{extra}</span>}
+    </div>
+  );
+}
+
+function StatRows({ rows }) {
+  return (
+    <div className="space-y-1.5 text-sm">
+      {rows.map(([label, value]) => (
+        <div key={label} className="flex items-baseline gap-3">
+          <span className="w-6 text-right font-semibold tabular-nums text-white">{value}</span>
+          <span className="text-zinc-400">{label}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Curva de custo, cores, tipos e counter de uma decklist (sem o líder). */
+export function DeckStats({ deck, leader, cards }) {
+  const s = deckStats(deck, leader, cards);
+  if (!s.total) return null;
+  const maxCurve = Math.max(...s.curve, 1);
+  const maxColor = Math.max(...s.colors.map((c) => c.count), 1);
+  const BAR = 64; // altura máxima das barras, em px
+  return (
+    <div className="mt-4 grid gap-x-8 gap-y-5 rounded-xl border border-white/10 bg-zinc-950/60 p-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,2.2fr)_auto_1fr_1fr]">
+      <div className="min-w-0">
+        <StatTitle extra={s.avgCost != null ? <>Custo médio <b className="text-white">{String(s.avgCost).replace('.', ',')}</b></> : null}>Curva de custo</StatTitle>
+        <div className="flex items-end gap-1.5">
+          {s.curve.map((n, i) => (
+            <div key={i} className="flex min-w-0 flex-1 flex-col items-center">
+              <span className="mb-1 h-4 text-xs font-semibold tabular-nums text-zinc-200">{n || ''}</span>
+              <div className="w-full max-w-5 rounded-t-sm bg-sky-500/80" style={{ height: n ? `${Math.max(4, (n / maxCurve) * BAR)}px` : '2px', opacity: n ? 1 : 0.25 }} />
+              <span className="mt-1 text-[11px] tabular-nums text-zinc-500">{i === 10 ? '10+' : i}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      {s.colors.length > 0 && (
+        <div>
+          <StatTitle>Cores</StatTitle>
+          <div className="flex items-end gap-3">
+            {s.colors.map((c) => (
+              <div key={c.color} className="flex w-8 flex-col items-center" title={c.color}>
+                <span className="mb-1 text-xs font-semibold tabular-nums text-zinc-200">{c.count}</span>
+                <div className="w-6 rounded-t-sm" style={{ height: `${Math.max(4, (c.count / maxColor) * BAR)}px`, background: COLOR_HEX[c.color] ?? '#71717a' }} />
+                <span className="mt-1.5 h-3 w-3 rounded-full" style={{ background: COLOR_HEX[c.color] ?? '#71717a' }} />
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+      <div>
+        <StatTitle>Tipos</StatTitle>
+        <StatRows rows={Object.entries(s.types).sort((a, b) => b[1] - a[1]).map(([k, v]) => [TYPE_PT[k] ?? k, v])} />
+      </div>
+      <div>
+        <StatTitle>Counter</StatTitle>
+        <StatRows rows={[['+1000', s.counter.plus1000], ['+2000', s.counter.plus2000], ['Sem counter', s.counter.none]]} />
+      </div>
+      {s.unknown > 0 && <p className="text-xs text-zinc-500 sm:col-span-2 lg:col-span-4">{s.unknown} carta(s) sem dados no catálogo ficaram fora das contas.</p>}
+    </div>
   );
 }
 
