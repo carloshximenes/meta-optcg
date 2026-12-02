@@ -1,0 +1,24 @@
+name: Teste de acesso ao site
+
+on:
+  workflow_dispatch:
+
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Testar endpoints com fetch
+        run: node scripts/teste-acesso.mjs
+
+      - name: Testar a página com browser automático (Playwright)
+        run: |
+          npm install --no-save playwright@1
+          npx playwright install --with-deps chromium
+          node scripts/teste-browser.mjs
