@@ -1,18 +1,25 @@
 // Ponto de entrada: `npm run sync`.
-// Coleta → guarda os brutos → reconstrói base e estatísticas → gera imagens dos torneios novos.
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+// Para cada edição informada na variável FORMAT (obrigatória; ex.: "OP18" ou "OP17,OP18"):
+// coleta → guarda os brutos da edição → reconstrói base e estatísticas → gera imagens dos torneios novos.
+import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fetchJson, TOURNAMENTS_URL, CARDS_URL } from './fetch.mjs';
-import { saveTournaments, loadTournaments, saveCards, loadCards } from './store.mjs';
+import { saveTournaments, loadTournaments, saveCards, loadCards, matchesFormat } from './store.mjs';
 import { buildDatabase } from './db.mjs';
 import { leaderStats, consensusList } from './stats.mjs';
 import { selectForImages } from './images/select.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
-const DATA = join(ROOT, 'data');
-const OUT = join(ROOT, 'out');
+const DATA = process.env.DATA_DIR || join(ROOT, 'data');
+const OUT = process.env.OUT_DIR || join(ROOT, 'out');
 const config = JSON.parse(readFileSync(join(ROOT, 'config.json'), 'utf8'));
+
+/** Edições a processar, vindas de FORMAT (ex.: "OP18" ou "OP17,OP18"). Não há padrão. */
+function formatsToRun() {
+  const list = (process.env.FORMAT ?? '').split(',').map((f) => f.trim().toUpperCase()).filter(Boolean);
+  return [...new Set(list)];
+}
 
 async function load(name, url) {
   // MOCK_DIR=test/fixtures permite rodar sem internet (lê <name>.json do diretório).
@@ -20,25 +27,30 @@ async function load(name, url) {
   return fetchJson(url);
 }
 
-function writeStats(tournaments, cards) {
+/** Remove a estrutura antiga, em que todas as edições ficavam misturadas em data/. */
+function removeLegacyLayout() {
+  for (const p of ['tournaments', 'meta.sqlite', 'stats']) rmSync(join(DATA, p), { recursive: true, force: true });
+}
+
+function writeStats(format, tournaments, cards, file) {
   const names = Object.fromEntries(cards.map((c) => [c.card_code, c.name]));
-  const leaders = leaderStats(tournaments, config).map((r) => ({ ...r, name: names[r.leader] ?? r.leader }));
+  const opts = { format, minCoverage: config.minCoverage };
+  const leaders = leaderStats(tournaments, opts).map((r) => ({ ...r, name: names[r.leader] ?? r.leader }));
   const consensus = {};
   for (const r of leaders.filter((l) => l.topCut > 0)) {
-    const c = consensusList(tournaments, { format: config.format, leader: r.leader });
+    const c = consensusList(tournaments, { format, leader: r.leader });
     consensus[r.leader] = { decks: c.decks, cards: c.cards.map((x) => ({ ...x, name: names[x.code] ?? x.code })) };
   }
-  const doFormato = tournaments.filter((t) => t.format === config.format && t.event_type !== 'Total Leader Data');
+  const validos = tournaments.filter((t) => t.event_type !== 'Total Leader Data');
   const stats = {
-    format: config.format,
+    format,
     minCoverage: config.minCoverage,
-    tournaments: doFormato.length,
-    lastTournamentDate: doFormato.map((t) => t.start_date).sort().at(-1) ?? null,
+    tournaments: validos.length,
+    lastTournamentDate: validos.map((t) => t.start_date).sort().at(-1) ?? null,
     leaders,
     consensus,
   };
-  mkdirSync(join(DATA, 'stats'), { recursive: true });
-  writeFileSync(join(DATA, 'stats', `${config.format}.json`), JSON.stringify(stats, null, 1) + '\n');
+  writeFileSync(file, JSON.stringify(stats, null, 1) + '\n');
 }
 
 function report(lines, outputs) {
@@ -50,6 +62,22 @@ function report(lines, outputs) {
 }
 
 async function main() {
+  const formats = formatsToRun();
+  if (!formats.length) {
+    report(
+      [
+        '## ❌ Informe a edição',
+        '',
+        'Nenhuma edição foi informada, então nada foi coletado nem alterado.',
+        '',
+        '- **Execuções automáticas:** crie a variável `EDICAO` (ex.: `OP18`) em Settings → Secrets and variables → Actions → aba Variables.',
+        '- **Execução manual:** preencha o campo **Edição** em Run workflow.',
+      ],
+      { total_new: 0, new_count: 0, image_count: 0, formats: '' },
+    );
+    process.exit(1);
+  }
+
   // 1) Coleta. Se falhar, sai aqui sem tocar em nenhum dado.
   let rawTournaments, rawCards;
   try {
@@ -57,56 +85,71 @@ async function main() {
     if (!Array.isArray(rawTournaments) || !rawTournaments.length) throw new Error('lista de torneios vazia ou inválida');
     if (!Array.isArray(rawCards) || !rawCards.length) throw new Error('lista de cartas vazia ou inválida');
   } catch (e) {
-    report([`## ❌ Coleta falhou`, '', e.message, '', 'Nenhum dado foi alterado.'], { total_new: 0, new_count: 0, image_count: 0 });
+    report([`## ❌ Coleta falhou`, '', e.message, '', 'Nenhum dado foi alterado.'], { total_new: 0, new_count: 0, image_count: 0, formats: formats.join(',') });
     process.exit(1);
   }
 
-  // 2) Brutos.
-  const primeiraVez = !existsSync(join(DATA, 'tournaments'));
-  const novos = saveTournaments(rawTournaments, join(DATA, 'tournaments'));
+  removeLegacyLayout();
   saveCards(rawCards, join(DATA, 'cards.json'));
-  const tournaments = loadTournaments(join(DATA, 'tournaments'));
   const cards = loadCards(join(DATA, 'cards.json'));
-
-  // 3) Base e estatísticas (só quando há novidade, para não gerar commits vazios).
-  const statsFile = join(DATA, 'stats', `${config.format}.json`);
-  if (novos.length || !existsSync(join(DATA, 'meta.sqlite')) || !existsSync(statsFile) || process.env.FORCE_REBUILD) {
-    buildDatabase(tournaments, cards, join(DATA, 'meta.sqlite'));
-    writeStats(tournaments, cards);
-  }
-
-  // 4) Imagens dos torneios novos do formato acompanhado.
-  const selecionados = selectForImages(novos, tournaments, config);
   const byCode = Object.fromEntries(cards.map((c) => [c.card_code, c]));
+
+  const lines = [];
   const novidades = [];
-  if (selecionados.length && !process.env.SKIP_IMAGES) {
-    const { launchBrowser, renderTournamentImages } = await import('./images/render.mjs');
-    const browser = await launchBrowser();
-    try {
-      for (const t of selecionados) {
-        const images = await renderTournamentImages(browser, t, byCode, join(OUT, 'images'));
-        novidades.push({ id: t.id, name: t.tournament_name, date: t.start_date, format: t.format, images: images.map((p) => p.replace(ROOT, '')) });
+  let totalNovos = 0;
+  let browser = null;
+
+  try {
+    for (const format of formats) {
+      const dir = join(DATA, format);
+      const daEdicao = rawTournaments.filter((t) => matchesFormat(t, format));
+      const primeiraVez = !existsSync(join(dir, 'tournaments'));
+
+      // 2) Brutos da edição.
+      const novos = saveTournaments(daEdicao, join(dir, 'tournaments'));
+      totalNovos += novos.length;
+      const tournaments = loadTournaments(join(dir, 'tournaments'));
+
+      // 3) Base e estatísticas (só quando há novidade, para não gerar commits vazios).
+      const dbFile = join(dir, 'meta.sqlite');
+      const statsFile = join(dir, 'stats.json');
+      if (tournaments.length && (novos.length || !existsSync(dbFile) || !existsSync(statsFile) || process.env.FORCE_REBUILD)) {
+        buildDatabase(tournaments, cards, dbFile);
+        writeStats(format, tournaments, cards, statsFile);
       }
-    } finally {
-      await browser.close();
+
+      // 4) Imagens dos torneios novos e recentes.
+      const selecionados = selectForImages(novos, tournaments, { format, imageMaxAgeDays: config.imageMaxAgeDays });
+      for (const t of selecionados) {
+        let images = [];
+        if (!process.env.SKIP_IMAGES) {
+          const { launchBrowser, renderTournamentImages } = await import('./images/render.mjs');
+          browser ??= await launchBrowser();
+          images = (await renderTournamentImages(browser, t, byCode, join(OUT, 'images', format))).map((p) => p.replace(OUT, 'out'));
+        }
+        novidades.push({ id: t.id, name: t.tournament_name, date: t.start_date, format, images });
+      }
+
+      lines.push(
+        `### ${format}${primeiraVez ? ' (primeira importação)' : ''}`,
+        '',
+        daEdicao.length ? `- Torneios no site: ${daEdicao.length} · guardados: ${tournaments.length}` : `- ⚠️ Nenhum torneio com format = "${format}" no site. Confira o nome da edição.`,
+        `- Torneios novos: ${novos.length}`,
+        `- Com imagens (últimos ${config.imageMaxAgeDays} dias): ${selecionados.length}`,
+        ...selecionados.map((t) => `  - ${t.start_date} · ${t.tournament_name}`),
+        '',
+      );
     }
-  } else {
-    for (const t of selecionados) novidades.push({ id: t.id, name: t.tournament_name, date: t.start_date, format: t.format, images: [] });
+  } finally {
+    if (browser) await browser.close();
   }
+
   mkdirSync(OUT, { recursive: true });
   writeFileSync(join(OUT, 'new.json'), JSON.stringify(novidades, null, 2) + '\n');
-
   const imageCount = novidades.reduce((s, n) => s + n.images.length, 0);
   report(
-    [
-      `## ✅ Sincronização concluída${primeiraVez ? ' (primeira importação)' : ''}`,
-      '',
-      `- Torneios no site: ${rawTournaments.length} · guardados: ${tournaments.length}`,
-      `- Torneios novos: ${novos.length}`,
-      `- Com imagens (${config.format}, últimos ${config.imageMaxAgeDays} dias): ${novidades.length} → ${imageCount} imagens`,
-      ...novidades.map((n) => `  - ${n.date} · ${n.name}`),
-    ],
-    { total_new: novos.length, new_count: novidades.length, image_count: imageCount },
+    [`## ✅ Sincronização concluída`, '', ...lines, `**Imagens geradas:** ${imageCount}`],
+    { total_new: totalNovos, new_count: novidades.length, image_count: imageCount, formats: formats.join(',') },
   );
 }
 
