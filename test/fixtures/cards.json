@@ -1,0 +1,79 @@
+[
+ {
+  "card_code": "OP09-042",
+  "name": "Buggy",
+  "category": "Leader",
+  "color": [
+   "Blue"
+  ],
+  "_defaultImagePath": "OP09-042.webp",
+  "effect": "x",
+  "power": 5000
+ },
+ {
+  "card_code": "OP11-040",
+  "name": "Monkey.D.Luffy",
+  "category": "Leader",
+  "color": [
+   "Blue"
+  ],
+  "_defaultImagePath": "OP11-040.webp",
+  "effect": "x",
+  "power": 5000
+ },
+ {
+  "card_code": "OP17-039",
+  "name": "Rocks.D.Xebec",
+  "category": "Leader",
+  "color": [
+   "Blue"
+  ],
+  "_defaultImagePath": "OP17-039.webp",
+  "effect": "x",
+  "power": 5000
+ },
+ {
+  "card_code": "OP18-079",
+  "name": "Saint Gunko",
+  "category": "Leader",
+  "color": [
+   "Black"
+  ],
+  "_defaultImagePath": "OP18-079.webp",
+  "effect": "x",
+  "power": 5000
+ },
+ {
+  "card_code": "OP18-002",
+  "name": "Franky",
+  "category": "Leader",
+  "color": [
+   "Green"
+  ],
+  "_defaultImagePath": "OP18-002.webp",
+  "effect": "x",
+  "power": 5000
+ },
+ {
+  "card_code": "OP13-001",
+  "name": "Monkey.D.Luffy",
+  "category": "Leader",
+  "color": [
+   "Red"
+  ],
+  "_defaultImagePath": "OP13-001.webp",
+  "effect": "x",
+  "power": 5000
+ },
+ {
+  "card_code": "EB05-021",
+  "name": "Mr.3",
+  "category": "Character",
+  "color": [
+   "Blue"
+  ],
+  "_defaultImagePath": "EB05-021-r1792938164686.webp",
+  "effect": "x",
+  "power": 5000
+ }
+]
