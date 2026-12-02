@@ -43,16 +43,20 @@ O site mostra os mesmos líderes nas duas direções, na mesma ordem: primeiro o
 líderes das colunas originais e depois os líderes presentes somente nas linhas,
 na ordem em que aparecem. Para cada confronto:
 
-- Um valor presente na imagem tem prioridade e é exibido sem alteração.
+- Confrontos de um líder contra ele mesmo são exibidos como 50% por padrão,
+  mesmo que a imagem não contenha esse valor ou informe outro.
+- Para líderes diferentes, um valor presente na imagem tem prioridade e é
+  exibido sem alteração.
 - Se não houver valor direto, mas houver valor para o confronto inverso, o site
   mostra `100% - valor inverso`, arredondado a uma casa decimal, com um
   asterisco e uma legenda que o identificam como calculado.
-- Sem valor direto ou inverso, o site mostra `—`, inclusive na diagonal quando
-  não houver dado para ela. Nenhum valor é acrescentado ao JSON original.
+- Sem valor direto ou inverso entre líderes diferentes, o site mostra `?`.
+  Nenhum valor é acrescentado ao JSON original.
 
 O cálculo do complemento foi autorizado pelo usuário e pressupõe taxas
-complementares; valores informados em ambas as direções nunca são substituídos,
-mesmo que o arredondamento faça seus totais diferirem de 100%.
+complementares; valores informados em ambas as direções entre líderes diferentes
+nunca são substituídos, mesmo que o arredondamento faça seus totais diferirem de
+100%.
 
 O site deve permitir selecionar levantamentos por formato e data, exibindo por
 padrão o de data mais recente. Um envio posterior com data anterior permanece

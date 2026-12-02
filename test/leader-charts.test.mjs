@@ -84,6 +84,11 @@ test('matriz Ranked identifica líderes por imagens nas linhas e colunas sem per
   }
   assert.match(matrix, /<table class="[^"]*\bw-full\b/);
   assert.match(matrix, /56,7%/);
+  const columnHeaders = [...matrix.matchAll(/<th[^>]*scope="col"[^>]*>/g)].map((match) => match[0]);
+  const matchupCells = [...matrix.matchAll(/<td[^>]*>/g)].map((match) => match[0]);
+  for (const cell of [...columnHeaders, ...matchupCells]) {
+    assert.match(cell, /class="[^"]*\bborder-r\b/);
+  }
 });
 
 test('matriz Ranked alinha líderes e calcula apenas confrontos inversos disponíveis', () => {
@@ -92,7 +97,7 @@ test('matriz Ranked alinha líderes e calcula apenas confrontos inversos dispon�
     matchups: {
       columns: ['B', 'A', 'D'],
       rows: [
-        { leader: 'A', winRates: [32, 50, 0] },
+        { leader: 'A', winRates: [32, 33, 0] },
         { leader: 'B', winRates: [50, 67.9, null] },
         { leader: 'C', winRates: [80, 60, null] },
       ],
@@ -113,8 +118,12 @@ test('matriz Ranked alinha líderes e calcula apenas confrontos inversos dispon�
   assert.match(cells(rows[1])[3], /^40,0%/); // C contra A = 60%
   assert.match(cells(rows[2])[1], /^100,0%/); // A contra D = 0%
   assert.match(cells(rows[2])[1], /calculado a partir do confronto inverso/i);
-  assert.equal(cells(rows[2])[0], '—');
-  assert.equal(cells(rows[2])[2], '—');
+  for (const [index, row] of rows.entries()) {
+    assert.equal(cells(row)[index], '50,0%');
+  }
+  assert.match(cells(rows[2])[0], /aria-label="Sem dados"[^>]*>\?<\/span>/);
+  assert.match(html, /\? sem dados/i);
+  assert.match(html, /mesmo líder.*50%/i);
   assert.match(html, /calculado a partir do confronto inverso/i);
 });
 
