@@ -42,7 +42,9 @@ test('buildSiteData gera edições, dados por edição e cartas usadas', () => {
   assert.ok(op18.stats.consensus['OP09-042'].cards.length > 0);
 
   const cards = JSON.parse(readFileSync(join(out, 'cards.json'), 'utf8'));
-  assert.deepEqual(cards['OP09-042'], { name: 'Buggy', colors: ['Blue'], category: 'Leader', image: 'OP09-042.webp' });
+  assert.deepEqual(cards['OP09-042'], { name: 'Buggy', colors: ['Blue'], category: 'Leader', cost: null, counter: null, image: 'OP09-042.webp' });
+  assert.equal(cards['EB05-021'].cost, 2);
+  assert.equal(cards['EB05-021'].counter, 1000);
   assert.equal(cards['EB05-021'].image, 'EB05-021-r1792938164686.webp');
 });
 
