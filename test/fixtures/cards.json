@@ -74,6 +74,8 @@
   ],
   "_defaultImagePath": "EB05-021-r1792938164686.webp",
   "effect": "x",
-  "power": 5000
+  "power": 5000,
+  "cost": 2,
+  "counter": 1000
  }
 ]
