@@ -31,6 +31,17 @@ const tournament = {
 const data = { stats: { leaders, format: 'OP18', consensus: {} }, tournaments: [tournament], lastDate: '2026-01-01' };
 const render = (component, props) => renderToStaticMarkup(React.createElement(component, props));
 
+test('ranking é uma lista ordenada com posições e links para cada líder', () => {
+  const html = render(pages.Dashboard, { edition: 'OP18', cards, data });
+  const ranking = html.match(/<ol aria-label="Ranking de líderes"[^>]*>[\s\S]*?<\/ol>/)?.[0];
+  assert.ok(ranking);
+  assert.equal((ranking.match(/<li>/g) ?? []).length, 3);
+  assert.match(ranking, /href="#\/OP18\/lider\/OP01-001"/);
+  assert.match(ranking, /width:25%/);
+  assert.match(ranking, /<span class="sr-only">das vagas<\/span>/);
+  assert.match(html, />Vagas \(%\)<\/span>/);
+});
+
 test('ranking e favoritos usam todas as vagas, não o primeiro colocado', () => {
   const html = render(pages.Dashboard, { edition: 'OP18', cards, data });
   assert.match(html, /width:25%/);

@@ -14,14 +14,14 @@ Unresolved: data freshness wording once scheduled sync is confirmed; favorites s
 
 ## Direction contract
 
-THESIS: A phone-first meta tracker that sits beside OPlayTCG and ChinoizeCupStats at their finish level: who is topping, in one scan, then the lists. Refuses ornament and novelty skins; convention is the commitment.
+THESIS: A phone-first meta tracker with its own tournament-score-sheet identity: who is topping, in one scan, then the lists. Reference sites inform the finish, not the visual identity.
 
-OWN-WORLD: Night navy ground (#050b16) with faint radial glows, surfaces #0c1a2d / #11233a with 1px #1e2f47 borders and 12px radius, text #f3f6fa / #c5cdd8 / #97a3b4, cyan accent #5ccbf2 for active state and links, gold #f2c14e for 1st place, game colours as data. Mona Sans variable: expanded 800 for headings and figures, regular for body. Signature: rounded ranking bars with a continuous gradient between a leader's colours, with card art thumbnails.
+OWN-WORLD: Warm charcoal ground (#151514), graphite surfaces #222220 / #30302d with 1px #85857e borders, ink #f5f2e7 / #d3d5c6 / #b6bca9, warm orange #f2ac75 for active state and links, and #e7c77f for first place. Game colours remain data. Mona Sans variable uses expanded 800 for figures and regular for body. Ranking is a ruled score sheet with leader thumbnails and proportional bars.
 
 STORY: The player opens the site and sees the ranking of leaders topping the edition (share of top cut spots, Top 8, conversion with its base), filters to official events if wanted, taps a leader, opens its best lists by placement, favourites it, and comes back to the same place.
 
-FIRST VIEWPORT: Translucent navy header (wordmark, edition select). "Meta agora OP18" heading, data line with tournaments, top cut spots and last check. Segmented "Todos os torneios / Só oficiais". Ranking panel: rank, thumb, name + colour dots, code, T8/conversion line, leader-colour bar, share % right. Bottom tab bar Meta / Torneios / Líderes with active pill.
+FIRST VIEWPORT: Opaque charcoal header (wordmark, edition select). "Meta agora OP18" heading, data line with tournaments, top cut spots and last check. Segmented "Todos os torneios / Só oficiais". A graphite header identifies the ordered ranking and percentage column; each row contains rank, thumb, name + colour dots, code, T8/conversion, leader-colour bar and share. Bottom tabs mark the active page with an orange top rule.
 
-FORM: seed: none (pinned) — world pinned by the user: "Use esses 2 sites como referencias de design system: https://chinoizecupstats.com/ https://oplaytcg.com/en". First surface pinned by confirmed answers: "Celular primeiro", PRODUCT.md top priority "Ver o que está topando", and "Tudo" (address every critique finding, including F2's "Meta agora" first screen).
+FORM: Mesa de torneio — user-approved replacement identity. The reference sites are inspiration rather than visual templates. First surface remains mobile-first, with the ranking immediately visible.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

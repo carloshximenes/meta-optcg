@@ -70,7 +70,7 @@ function Header({ edition, editions, page }) {
     window.location.hash = `/${e.target.value}${page ? `/${page === 'torneio' ? 'torneios' : page === 'lider' ? 'lideres' : page}` : ''}`;
   };
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-paper/85 backdrop-blur-md">
+    <header className="sticky top-0 z-30 border-b border-line bg-paper">
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-6 px-4">
         <Link to={`/${edition ?? ''}`} className="font-display text-[1.65rem] tracking-[-0.01em]" aria-label="Meta OPTCG, início">
           Meta <span className="text-accent">OPTCG</span>
@@ -83,7 +83,7 @@ function Header({ edition, editions, page }) {
                 key={n.page}
                 to={`/${edition}${n.page ? `/${n.page}` : ''}`}
                 aria-current={active ? 'page' : undefined}
-                className={`my-auto flex h-11 items-center rounded-lg px-3 text-sm font-semibold ${active ? 'bg-sheet-2 text-ink' : 'text-ink-3 hover:text-ink'}`}
+                className={`my-auto flex h-11 items-center border-b-2 px-3 text-sm font-semibold ${active ? 'border-accent text-ink' : 'border-transparent text-ink-3 hover:text-ink'}`}
               >
                 {n.label}
               </Link>
@@ -117,7 +117,7 @@ function Header({ edition, editions, page }) {
 function BottomNav({ edition, page }) {
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper pb-[env(safe-area-inset-bottom)] md:hidden"
       aria-label="Seções"
     >
       <div className="grid grid-cols-3 gap-1 px-2 py-1.5">
@@ -128,7 +128,7 @@ function BottomNav({ edition, page }) {
               key={n.page}
               to={`/${edition}${n.page ? `/${n.page}` : ''}`}
               aria-current={active ? 'page' : undefined}
-              className={`flex h-13 flex-col items-center justify-center gap-0.5 rounded-xl text-xs font-semibold ${active ? 'bg-sheet-2 text-accent' : 'text-ink-3'}`}
+              className={`flex h-13 flex-col items-center justify-center gap-0.5 border-t-2 text-xs font-semibold ${active ? 'border-accent bg-sheet-2 text-ink' : 'border-transparent text-ink-3'}`}
             >
               <Icon name={n.icon} className="h-5 w-5" />
               {n.label}

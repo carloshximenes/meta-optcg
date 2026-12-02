@@ -1,16 +1,16 @@
 ---
 name: Meta OPTCG
-description: Phone-first One Piece TCG meta tracker, at the finish level of OPlayTCG and ChinoizeCupStats.
+description: Phone-first One Piece TCG meta tracker with a tournament-score-sheet identity.
 colors:
-  paper: "#050b16"
-  sheet: "#0c1a2d"
-  sheet-2: "#11233a"
-  line: "#1e2f47"
-  ink: "#f3f6fa"
-  ink-2: "#c5cdd8"
-  ink-3: "#97a3b4"
-  accent: "#5ccbf2"
-  mark: "#f2c14e"
+  paper: "#151514"
+  sheet: "#222220"
+  sheet-2: "#30302d"
+  line: "#85857e"
+  ink: "#f5f2e7"
+  ink-2: "#d3d5c6"
+  ink-3: "#b6bca9"
+  accent: "#f2ac75"
+  mark: "#e7c77f"
   game-red: "#ef5a55"
   game-green: "#2fc47a"
   game-blue: "#5aa6f2"
@@ -112,7 +112,7 @@ components:
     rounded: "{rounded.xl}"
   nav-tab-active:
     backgroundColor: "{colors.sheet-2}"
-    textColor: "{colors.accent}"
+    textColor: "{colors.ink}"
     rounded: "{rounded.xl}"
     height: "52px"
   nav-tab:
@@ -130,35 +130,35 @@ components:
 
 ## Overview
 
-**Creative North Star: "The Night Scoreboard"**
+**Creative North Star: "Mesa de torneio"**
 
-A dark navy scoreboard that sits beside OPlayTCG and ChinoizeCupStats as a peer: same category convention, same finish. Convention is the commitment. The ground is a near-black night navy with two faint radial glows fixed to the viewport; everything readable lives on rounded navy sheets with a soft 1px border. Numbers are the heroes: share of top cut, Top 8, conversion, each set in Mona Sans expanded at 800 weight with tabular figures, so the eye lands on the figure first and the label second.
+A tournament score sheet translated into a phone-first interface. Warm charcoal grounds dark graphite surfaces, with orange for interactive emphasis and fine rules separating the data. Numbers lead: share of top cut, Top 8 and conversion use Mona Sans expanded at 800 weight with tabular figures. Reference sites inform the finish, not the identity.
 
-The system is phone-first and dense on purpose. A ranking row is about 80px tall and carries rank, leader art, name, colour dots, a leader-colour bar, a code/T8/conversion line and the headline percentage, so six or more leaders fit in one 390x844 viewport. Colour is spent sparingly: cyan marks what is active or tappable, gold marks first place, and the six One Piece card colours appear only as data (dots, bars, thumbnails, deck charts). There is no ornament layer; depth comes from tone, not shadow.
+The system is dense on purpose. A ranking row is about 80px tall and carries rank, leader art, name, colour dots, a proportional leader-colour bar, card code, T8, conversion and percentage. A shared column heading identifies vacancies so the row can give names more space. Game colours remain data; the first-place mark is distinct from the interface accent.
 
 **Key Characteristics:**
-- Night navy ground with fixed radial glows; navy sheets with 1px line borders and 12px corners.
+- Warm charcoal ground, graphite sheets, 1px rules and 12px panel corners.
 - Mona Sans variable throughout: expanded 800 for headings and figures, regular 400 for body.
-- Cyan for active state and links, gold for first place, game colours only as data.
+- Warm orange for active state and links, muted gold for first place, game colours only as data.
 - Rounded ranking bars use a continuous gradient between a leader's two colours, or a solid fill for one colour.
 - Card art as the imagery: local square leader thumbnails when available and full card tiles in deck grids.
 - Bottom tab bar on phones, inline pill nav on desktop; every control at least 44px tall.
 
 ## Colors
 
-A cold, low-chroma navy ramp carrying one cyan voice and one gold signal, with the game's six colours reserved for data.
+A warm charcoal and graphite ramp carrying an orange interactive accent and a muted podium mark, with the game's six colours reserved for data.
 
 ### Primary
-- **Signal Cyan** (accent): active chips and toggles (filled, with paper text), the active bottom tab label, links and "more" links, the edition code in page titles, the wordmark's "OPTCG", the cost-curve bars (at 80%), count badges in deck grids (15% fill), text selection and the focus ring.
+- **Burnt Orange** (accent): active chips and toggles, navigation rules, links, edition code, wordmark, cost-curve bars, text selection and focus ring.
 
 ### Secondary
 - **Podium Gold** (mark): first place only. The rank numeral of the #1 ranking row, the filled 32px placement square for 1st, the trophy icon beside a tournament winner, the outline around the leader card in a deck grid, and the star inside an active favourite button.
 
 ### Neutral
-- **Night Navy** (paper): page ground, the translucent header and tab bar (85-90% opacity with backdrop blur), text on cyan and gold fills, quantity badges on card tiles (90%).
+- **Warm Charcoal** (paper): page ground, opaque header and tab bar, text on accent and podium fills, quantity badges on card tiles.
 - **Deep Sheet** (sheet): panels, tournament rows, date badges, inputs, the edition select, unselected chips and secondary buttons.
-- **Raised Sheet** (sheet-2): hover on rows and secondary buttons, the active nav pill, image placeholders, loading skeleton bars.
-- **Hairline Navy** (line): every border and divider: panel outlines, row dividers, table rules, deck-group rules, the header and tab-bar edge, the scrollbar thumb.
+- **Raised Sheet** (sheet-2): hover on rows and secondary buttons, active mobile navigation, ranking heading, image placeholders and loading skeleton bars.
+- **Graphite Rule** (line): borders and dividers: panel outlines, rows, tables, deck groups, navigation edges and scrollbar thumb.
 - **Frost** (ink): primary text, headings, figures.
 - **Mist** (ink-2): secondary text, data lines under titles, meta prose, footer.
 - **Slate** (ink-3): tertiary text: card codes, unit labels under figures, table headers, inactive nav, placeholders, "amostra pequena" and "sem base".
@@ -168,7 +168,7 @@ A cold, low-chroma navy ramp carrying one cyan voice and one gold signal, with t
 - **Red, Green, Blue, Purple, Black, Yellow** (game-*): a leader's card colours, used in colour dots, ranking bars, thumbnail fallbacks and the deck colour chart. Their source of truth is `COLOR_HEX` in `site/src/data.js`. Unknown colour falls back to a neutral slate.
 
 ### Named Rules
-**The One Voice Rule.** Cyan is the only interactive colour. If it is cyan it is active, selected or tappable; nothing decorative is cyan.
+**The One Voice Rule.** Orange identifies interactive emphasis; active navigation also uses a rule and semantic current-page state.
 
 **The Podium Rule.** Gold means first place and nothing else. Second place and below stay in ink or slate.
 
@@ -205,58 +205,58 @@ Scroll position is remembered per route: going back restores the place, followin
 
 ## Elevation & Depth
 
-Flat. No box shadows exist in the system. Depth is tonal: night navy ground, then Deep Sheet surfaces, then Raised Sheet for hover and active, each step outlined by the 1px Hairline Navy border. The only atmospheric depth is the pair of fixed radial glows on the body (deep blue at 27-33% opacity, top left and top right) and the backdrop blur on the translucent header and tab bar.
+Flat. No box shadows or background glows: depth is tonal, from warm charcoal ground to graphite sheets and the raised hover and active surfaces, with 1px rules.
 
 ### Named Rules
-**The Tone Not Shadow Rule.** A surface rises by moving one step up the navy ramp, never by casting a shadow.
+**The Tone Not Shadow Rule.** A surface rises by moving one step up the graphite ramp, never by casting a shadow.
 
 ## Shapes
 
-Soft, consistent rounding: 12px on everything you touch or read inside (panels, tournament cards, buttons, chips, inputs, the edition select, nav tabs, date badges); 8px on art and small squares (leader thumbnails, card tiles, placement squares, desktop nav pills, sort buttons); 6px on tags and count badges; fully round for meters and colour dots. Card tiles keep the real card aspect ratio (600:838). Borders are always 1px Hairline Navy; the only heavier stroke is the 3px gold outline on the leader card in a deck grid.
+Soft, consistent rounding: 12px on panels, tournament cards, buttons, chips, inputs and date badges; 8px on art and small squares; 6px on tags and count badges; fully round for meters and colour dots. Card tiles keep the real card aspect ratio (600:838). Navigation uses a 2px active rule; the leader card in a deck grid has a 3px gold outline.
 
 Icons are hand-drawn inline SVG on a 24x24 grid, 2px round-capped stroke, set at 16 or 20px.
 
 ## Components
 
 ### Buttons
-Quiet navy blocks that turn cyan when they are on.
+Quiet graphite blocks that turn orange when selected.
 - **Shape:** gently rounded (12px), 44px minimum height, 12px horizontal padding, bold 0.875rem label.
 - **Secondary (default):** Deep Sheet fill, 1px line border, Frost text; hover moves to Raised Sheet.
-- **Primary / on state:** Signal Cyan fill with Night Navy text. Used for the on state of toggles ("Ver lista" open, favourite on, active sort), not as a decorative call to action.
-- **Text links:** cyan, semibold, underline on hover; "more" links carry a chevron and a 44px hit area.
+- **Primary / on state:** Burnt Orange fill with Warm Charcoal text. Used for the on state of toggles ("Ver lista" open, favourite on, active sort).
+- **Text links:** orange, semibold, underline on hover; "more" links carry a chevron and a 44px hit area.
 - **State changes are instant.** No transitions except the chevron rotation on disclosures.
 
 ### Chips
 - **Style:** the button shape used as a segmented choice in a horizontally scrolling row ("Todos os torneios / Só oficiais", event-type filters), with `aria-pressed`.
-- **State:** selected is cyan fill with navy text; unselected is Deep Sheet with Frost text and a Raised Sheet hover.
+- **State:** selected is orange fill with charcoal text; unselected is Deep Sheet with Frost text and a Raised Sheet hover.
 
 ### Cards / Containers
 - **Corner Style:** 12px.
 - **Background:** Deep Sheet; rows inside hover to Raised Sheet.
 - **Shadow Strategy:** none (see Elevation & Depth).
-- **Border:** 1px Hairline Navy; rows inside a panel are separated by hairline dividers.
+- **Border:** 1px Graphite Rule; rows inside a panel are separated by dividers.
 - **Internal Padding:** 10-12px for rows, 12px for tournament cards, 20px x 32px for empty states.
 
 ### Inputs / Fields
 - **Style:** 44px tall, Deep Sheet fill, 1px line border, 12px corners, 1rem text (prevents phone zoom), Slate placeholder, leading search icon in Mist and a 44px clear button.
-- **Focus:** the global focus ring: 2px Signal Cyan outline, 2px offset, on every focusable element.
+- **Focus:** the global focus ring: 2px Burnt Orange outline, 2px offset, on every focusable element.
 
 ### Navigation
-- **Header:** sticky, 56px, Night Navy at 85% with backdrop blur and a bottom hairline. Wordmark "Meta OPTCG" in the display voice (1.65rem) with "OPTCG" in cyan; edition select on the right (44px, 12px corners, chevron).
-- **Desktop:** inline section pills (44px, 8px corners): active is Raised Sheet with Frost text, inactive is Slate with Frost on hover.
-- **Phone:** fixed bottom tab bar, three equal tabs (Meta / Torneios / Líderes), 52px tall, icon over 0.75rem bold label, safe-area padding; the active tab is a Raised Sheet pill with cyan icon and label, inactive tabs are Slate.
+- **Header:** sticky, 56px, opaque Warm Charcoal with a bottom rule. Wordmark "Meta OPTCG" uses orange for "OPTCG"; the edition select sits on the right.
+- **Desktop:** inline section links, with an orange bottom rule on the active page.
+- **Phone:** fixed bottom tab bar with three equal tabs, icon and label, safe-area padding; the active tab has a Raised Sheet fill and orange top rule.
 
 ### Ranking Row (signature)
-The core unit of the system. Rank numeral (display, 1.5rem; gold for #1), 44px leader thumbnail, then colour dots and bold name opposite the headline figure (1.7rem display) and its Slate unit label. The second line has the card code and T8/conversion values, followed by a 10px leader-colour meter. The whole row is one link with a Raised Sheet hover.
+The core unit of the system. A labelled score-sheet header identifies the percentage column. Each ordered-list row has a rank numeral (gold for #1), leader thumbnail, colour dots and bold name opposite the percentage. The second line has the card code and T8/conversion values, followed by a 10px leader-colour meter. The whole row is one link with a Raised Sheet hover.
 
 ### Leader-Colour Meter (signature)
 A fully rounded bar on a 6% white track. Width is the value divided by the relevant total, clamped to 0–100% without a minimum. Fill is the leader's single colour, or a continuous gradient from the first to the second. Used in the ranking (10px), most-played list (8px) and tournament breakdowns; other charts keep their own scales.
 
 ### Leader Thumbnail and Card Tile
-Leader thumbnails use the local square when available, otherwise the Egman card image cropped toward the face (`object-position: 50% 22%`), and then the leader's split-colour square if the image fails. They have 8px corners, a 1px line border and Raised Sheet behind. Card tiles show the full card at its true ratio, a Night Navy quantity badge in the bottom-right corner (8px top-left radius), and the card name and code as text until the image loads.
+Leader thumbnails use the local square when available, otherwise the Egman card image cropped toward the face (`object-position: 50% 22%`), and then the leader's split-colour square if the image fails. They have 8px corners, a 1px line border and Raised Sheet behind. Card tiles show the full card at its true ratio, a Warm Charcoal quantity badge in the bottom-right corner, and the card name and code as text until the image loads.
 
 ### Placement and Date Badges
-Placement is a 32px square numeral: gold fill with navy numeral for 1st, Frost for 2nd-4th, Slate below. Date badges are 44x48px Deep Sheet tiles with a Slate month above a display-voice day.
+Placement is a 32px square numeral: gold fill with charcoal numeral for 1st, Frost for 2nd-4th, Slate below. Date badges are 44x48px Deep Sheet tiles with a Slate month above a display-voice day.
 
 ### Disclosure ("Como ler os números")
 A Deep Sheet panel with a 44px bold summary row and a rotating chevron; opens to a definition list (bold terms, Mist definitions) above a hairline.
@@ -264,8 +264,8 @@ A Deep Sheet panel with a 44px bold summary row and a rotating chevron; opens to
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep the night navy ramp (paper, sheet, sheet-2) and 1px line borders as the only surface vocabulary.
-- **Do** reserve Signal Cyan for active, selected and tappable things, and Podium Gold for first place.
+- **Do** keep the warm charcoal and graphite ramp (paper, sheet, sheet-2) and 1px rules.
+- **Do** use orange for active, selected and tappable things, and Podium Gold for first place.
 - **Do** set every scanned number in the expanded 800 display voice with tabular figures.
 - **Do** blend two-colour leader meters continuously; keep the hard split for thumbnail fallbacks.
 - **Do** give every control a 44px minimum target and keep text at 12px or above.
@@ -274,7 +274,7 @@ A Deep Sheet panel with a 44px bold summary row and a rotating chevron; opens to
 
 ### Don't:
 - **Don't** add box shadows; raise a surface by one tonal step instead.
-- **Don't** blend leader colours into gradients, or use game colours for chrome.
-- **Don't** use cyan or gold decoratively, or gold for anything but first place.
+- **Don't** use game colours for chrome.
+- **Don't** use the podium mark for ordinary navigation.
 - **Don't** load fonts or assets from a CDN; the site must work offline at the venue.
 - **Don't** put uppercase tracked labels above headings as kickers; the uppercase label belongs only to table headers and in-grid group rules.

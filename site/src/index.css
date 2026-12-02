@@ -3,17 +3,15 @@
 @theme {
   --font-sans: "Mona Sans Variable", ui-sans-serif, system-ui, sans-serif;
 
-  /* superfícies: azul-marinho noturno, como nas referências (OPlayTCG / ChinoizeCupStats) */
-  --color-paper: #050b16;
-  --color-sheet: #0c1a2d;
-  --color-sheet-2: #11233a;
-  --color-line: #1e2f47;
-  --color-ink: #f3f6fa;
-  --color-ink-2: #c5cdd8;
-  --color-ink-3: #97a3b4;
-  --color-accent: #5ccbf2;
-  --color-mark: #f2c14e;
-
+  --color-paper: #151514;
+  --color-sheet: #222220;
+  --color-sheet-2: #30302d;
+  --color-line: #85857e;
+  --color-ink: #f5f2e7;
+  --color-ink-2: #d3d5c6;
+  --color-ink-3: #b6bca9;
+  --color-accent: #f2ac75;
+  --color-mark: #e7c77f;
 }
 
 @layer base {
@@ -21,13 +19,10 @@
     color-scheme: dark;
     background: var(--color-paper);
     -webkit-tap-highlight-color: transparent;
+    scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
   }
   body {
     background-color: var(--color-paper);
-    background-image:
-      radial-gradient(1100px 600px at 12% -8%, rgb(18 48 90 / 0.33), transparent 60%),
-      radial-gradient(900px 520px at 100% 0, rgb(15 42 74 / 0.27), transparent 55%);
-    background-attachment: fixed;
     color: var(--color-ink);
     min-height: 100vh;
   }
@@ -45,6 +40,20 @@
   * {
     scrollbar-color: var(--color-line) transparent;
     scrollbar-width: thin;
+  }
+}
+
+@media (forced-colors: active) {
+  :root {
+    --color-paper: Canvas;
+    --color-sheet: Canvas;
+    --color-sheet-2: Canvas;
+    --color-line: CanvasText;
+    --color-ink: CanvasText;
+    --color-ink-2: CanvasText;
+    --color-ink-3: CanvasText;
+    --color-accent: LinkText;
+    --color-mark: CanvasText;
   }
 }
 

@@ -54,11 +54,11 @@ function Conversion({ l }) {
 /* ───────────────────────────── Ranking ───────────────────────────── */
 
 /** Linha do ranking de líderes: posição, rosto, nome, medidor em retícula e o número que manda. */
-function LeaderRow({ l, rank, cards, edition, value, valueLabel, meter, meterMax, fav = false }) {
+function LeaderRow({ l, rank, cards, edition, value, valueLabel, meter, meterMax, fav = false, labelInHeader = false }) {
   const colors = leaderColors(l.leader, cards);
   return (
-    <Link to={`/${edition}/lider/${l.leader}`} className="group flex items-center gap-2.5 px-2.5 py-2.5 hover:bg-sheet-2 max-[375px]:gap-1.5 max-[375px]:px-2">
-      <span className={`w-5 shrink-0 text-center font-display text-2xl tabular-nums max-[375px]:w-4 ${rank === 1 ? 'text-mark' : 'text-ink'}`}>{rank}</span>
+    <Link to={`/${edition}/lider/${l.leader}`} className="group flex items-center gap-2.5 px-3 py-2.5 hover:bg-sheet-2 max-[375px]:gap-1.5 max-[375px]:px-2">
+      <span className={`w-5 shrink-0 text-center font-display text-xl tabular-nums max-[375px]:w-4 ${rank === 1 ? 'text-mark' : 'text-ink-2'}`}>{rank}</span>
       <LeaderThumb code={l.leader} cards={cards} size="h-11 w-11 max-[375px]:h-9 max-[375px]:w-9" />
       <div className="min-w-0 flex-1">
         <div className="flex items-center justify-between gap-2">
@@ -69,7 +69,7 @@ function LeaderRow({ l, rank, cards, edition, value, valueLabel, meter, meterMax
           </div>
           <div className="flex shrink-0 items-baseline gap-1">
             <span className="font-display text-[1.7rem] leading-none tabular-nums max-[375px]:text-xl">{value}</span>
-            <span className="whitespace-nowrap text-xs text-ink-3 max-[375px]:text-[0.65rem]">{valueLabel}</span>
+            <span className={labelInHeader ? 'sr-only' : 'whitespace-nowrap text-xs text-ink-3'}>{valueLabel}</span>
           </div>
         </div>
         <div className="flex min-w-0 items-center justify-between gap-2 text-xs">
@@ -152,20 +152,28 @@ export function Dashboard({ edition, cards, data }) {
             Nenhum torneio oficial publicado nesta edição ainda.
           </EmptyState>
         ) : (
-        <Panel className="mt-3 divide-y divide-line">
-          {top.map((l, i) => (
-            <LeaderRow
-              key={l.leader}
-              l={l}
-              rank={i + 1}
-              cards={cards}
-              edition={edition}
-              value={pct(topTotal ? l.topCut / topTotal : 0)}
-              valueLabel="das vagas"
-              meter={l.topCut}
-              meterMax={topTotal}
-            />
-          ))}
+        <Panel className="mt-3 overflow-hidden">
+          <div className="flex items-center justify-between border-b border-line bg-sheet-2 px-3 py-2 text-xs font-bold text-ink-2">
+            <span>Ranking do top</span>
+            <span>Vagas (%)</span>
+          </div>
+          <ol aria-label="Ranking de líderes" className="divide-y divide-line">
+            {top.map((l, i) => (
+              <li key={l.leader}>
+                <LeaderRow
+                  l={l}
+                  rank={i + 1}
+                  cards={cards}
+                  edition={edition}
+                  value={pct(topTotal ? l.topCut / topTotal : 0)}
+                  valueLabel="das vagas"
+                  labelInHeader
+                  meter={l.topCut}
+                  meterMax={topTotal}
+                />
+              </li>
+            ))}
+          </ol>
         </Panel>
         )}
         {mine.length > 0 && (

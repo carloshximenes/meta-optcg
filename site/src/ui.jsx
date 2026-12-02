@@ -90,7 +90,7 @@ export function Icon({ name, className = 'h-5 w-5', filled = false }) {
 export function Section({ id, title, aside, action, children, className = '' }) {
   return (
     <section id={id} className={`mt-9 scroll-mt-20 ${className}`}>
-      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-line pb-2">
         <h2 className="shrink-0 font-display text-xl text-ink">{title}</h2>
         {aside && <span className="text-xs text-ink-3">{aside}</span>}
       </div>
@@ -115,7 +115,7 @@ export function ColorDots({ code, cards }) {
   const cs = leaderColors(code, cards);
   return (
     <span className="inline-flex shrink-0 gap-0.5" aria-hidden>
-      {(cs.length ? cs : ['#56657c']).map((c, i) => (
+      {(cs.length ? cs : ['var(--color-ink-3)']).map((c, i) => (
         <span key={i} className="h-2.5 w-2.5 rounded-full ring-1 ring-white/20" style={{ background: c }} />
       ))}
     </span>
@@ -128,7 +128,7 @@ export const nextLeaderImage = (stage) => (stage === 'local' ? 'card' : 'fallbac
 function LeaderThumbImage({ code, cards, local, card, size }) {
   const [stage, setStage] = useState(local ? 'local' : 'card');
   if (stage === 'fallback') {
-    return <div className={`${size} shrink-0 rounded-lg border border-line`} style={{ background: splitFill(leaderColors(code, cards), '#2a3a52') }} />;
+    return <div className={`${size} shrink-0 rounded-lg border border-line`} style={{ background: splitFill(leaderColors(code, cards), 'var(--color-sheet-2)') }} />;
   }
   return (
     <img src={stage === 'local' ? local : card} alt="" loading="lazy"
@@ -140,7 +140,7 @@ function LeaderThumbImage({ code, cards, local, card, size }) {
 export function LeaderThumb({ code, cards, size = 'h-10 w-10' }) {
   const local = code && leaderSquares.has(code) ? `${import.meta.env.BASE_URL}images/leaders/squares/${encodeURIComponent(code)}.webp` : null;
   const card = code ? cardImage(code, cards) : null;
-  if (!code) return <div className={`${size} shrink-0 rounded-lg border border-line`} style={{ background: '#2a3a52' }} />;
+  if (!code) return <div className={`${size} shrink-0 rounded-lg border border-line bg-sheet-2`} />;
   return <LeaderThumbImage key={JSON.stringify([code, local, card])} code={code} cards={cards} local={local} card={card} size={size} />;
 }
 
