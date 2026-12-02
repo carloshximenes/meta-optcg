@@ -66,7 +66,19 @@ test('ranking Ranked mostra as cores de cada líder junto ao nome', () => {
   const twoColors = table.match(/<tr>(?:(?!<\/tr>)[\s\S])*?Saint Gunko[\s\S]*?<\/tr>/)?.[0];
   assert.match(singleColor, /background:#5aa6f2/);
   assert.match(twoColors, /background:#aa7bfe/);
-  assert.match(twoColors, /background:#8b95a7/);
+  assert.match(twoColors, /ring-white\/60[^"]*" style="background:#000000/);
+});
+
+test('indicadores e gráficos de cartas pretas usam preto com contorno visível', () => {
+  const blackCards = { BLACK: { colors: ['Black'], cost: 1 } };
+  const dot = render(ui.ColorDots, { code: 'BLACK', cards: blackCards });
+  assert.match(dot, /ring-white\/60[^"]*" style="background:#000000/);
+
+  const meter = render(ui.LeaderMeter, { value: 1, colors: ['#000000'] });
+  assert.match(meter, /ring-white\/60[^"]*" style="[^"]*background:#000000/);
+
+  const stats = render(ui.DeckStats, { deck: [{ code: 'BLACK', qty: 1 }], cards: blackCards });
+  assert.match(stats, /ring-white\/60[^"]*" style="[^"]*background:#000000/);
 });
 
 test('matriz Ranked identifica líderes por imagens nas linhas e colunas sem perder os nomes acessíveis', () => {
@@ -122,8 +134,11 @@ test('matriz Ranked alinha líderes e calcula apenas confrontos inversos dispon�
     assert.equal(cells(row)[index], '50,0%');
   }
   assert.match(cells(rows[2])[0], /aria-label="Sem dados"[^>]*>\?<\/span>/);
-  assert.match(html, /\? sem dados/i);
-  assert.match(html, /mesmo líder.*50%/i);
+  const legend = html.match(/<aside[^>]*aria-label="Legenda dos confrontos"[\s\S]*?<\/aside>/)?.[0];
+  assert.ok(legend);
+  assert.match(legend, /50%<\/[^>]+>[^<]*mesmo líder/i);
+  assert.match(legend, /\?<\/[^>]+>[^<]*sem dados/i);
+  assert.match(legend, /\*<\/[^>]+>[^<]*calculado a partir do confronto inverso/i);
   assert.match(html, /calculado a partir do confronto inverso/i);
 });
 

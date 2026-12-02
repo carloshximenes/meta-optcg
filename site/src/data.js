@@ -19,7 +19,7 @@ export const COLOR_HEX = {
   Green: '#2fc47a',
   Blue: '#5aa6f2',
   Purple: '#aa7bfe',
-  Black: '#8b95a7',
+  Black: '#000000',
   Yellow: '#f2c14e',
 };
 

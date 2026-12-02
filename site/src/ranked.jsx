@@ -96,7 +96,16 @@ export function Ranked({ snapshots, cards }) {
       </Section>
 
       <Section title="Confrontos" aside="Taxa de vitória no simulador">
-        <p className="mb-3 text-sm text-ink-2">Cada valor é a taxa de vitória do líder da linha contra o líder da coluna. Confrontos do mesmo líder são exibidos como 50% por padrão. * Calculado a partir do confronto inverso; ? sem dados. Deslize para ver os confrontos.</p>
+        <aside aria-label="Legenda dos confrontos" className="mb-3 rounded-xl border border-line bg-sheet px-4 py-3 text-sm text-ink-2">
+          <p className="font-semibold text-ink">Legenda</p>
+          <p className="mt-1">Cada valor é a taxa de vitória do líder da linha contra o líder da coluna.</p>
+          <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+            <li><span className="font-semibold text-ink">50%</span> para o mesmo líder</li>
+            <li><span className="font-semibold text-ink">*</span> calculado a partir do confronto inverso</li>
+            <li><span className="font-semibold text-ink">?</span> sem dados</li>
+          </ul>
+          <p className="mt-2 text-xs text-ink-3">Deslize para ver os confrontos.</p>
+        </aside>
         <div role="region" aria-label="Matriz de confrontos Ranked" tabIndex={0} className="overflow-x-auto rounded-xl border border-line bg-sheet">
           <table className="w-full border-collapse text-left text-xs tabular-nums">
             <caption className="sr-only">Taxa de vitória dos líderes das linhas contra os líderes das colunas</caption>

@@ -117,7 +117,7 @@ export function ColorDots({ code, cards }) {
   return (
     <span className="inline-flex shrink-0 gap-0.5" aria-hidden>
       {(cs.length ? cs : ['var(--color-ink-3)']).map((c, i) => (
-        <span key={i} className="h-2.5 w-2.5 rounded-full ring-1 ring-white/20" style={{ background: c }} />
+        <span key={i} className={`h-2.5 w-2.5 rounded-full ring-1 ${c === COLOR_HEX.Black ? 'ring-white/60' : 'ring-white/20'}`} style={{ background: c }} />
       ))}
     </span>
   );
@@ -191,7 +191,7 @@ export function ToneMeter({ value, max = 1, colors = [], className = 'h-2.5' }) 
   return (
     <div className={`relative w-full ${className}`} aria-hidden>
       <div className="absolute inset-0 rounded-full bg-white/[0.06]" />
-      {w > 0 && <div className="relative h-full rounded-full" style={{ width: `${w}%`, background: splitFill(colors.length ? colors : [a]) }} />}
+      {w > 0 && <div className={`relative h-full rounded-full ${colors.includes(COLOR_HEX.Black) ? 'ring-1 ring-inset ring-white/60' : ''}`} style={{ width: `${w}%`, background: splitFill(colors.length ? colors : [a]) }} />}
     </div>
   );
 }
@@ -203,7 +203,7 @@ export function LeaderMeter({ value, max = 1, colors = [], className = 'h-2.5' }
   return (
     <div className={`relative w-full ${className}`} aria-hidden>
       <div className="absolute inset-0 rounded-full bg-white/[0.06]" />
-      {width > 0 && <div className="relative h-full rounded-full" style={{ width: `${width}%`, background }} />}
+      {width > 0 && <div className={`relative h-full rounded-full ${colors.includes(COLOR_HEX.Black) ? 'ring-1 ring-inset ring-white/60' : ''}`} style={{ width: `${width}%`, background }} />}
     </div>
   );
 }
@@ -356,7 +356,7 @@ export function DeckStats({ deck, leader, cards }) {
               <div key={c.color} className="flex w-9 flex-col items-center">
                 <span className="mb-0.5 text-xs font-bold tabular-nums">{c.count}</span>
                 <div
-                  className="w-7 rounded-t-md"
+                  className={`w-7 rounded-t-md ${c.color === 'Black' ? 'ring-1 ring-inset ring-white/60' : ''}`}
                   style={{ height: `${Math.max(5, (c.count / maxColor) * BAR)}px`, background: COLOR_HEX[c.color] ?? '#71717a' }}
                 />
                 <span className="w-full border-t border-line pt-0.5 text-center text-xs text-ink-2">{COLOR_PT[c.color] ?? c.color}</span>
