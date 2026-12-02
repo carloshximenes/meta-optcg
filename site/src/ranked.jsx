@@ -84,11 +84,11 @@ export function Ranked({ snapshots, cards }) {
             <caption className="sr-only">Taxa de vitória dos líderes das linhas contra os líderes das colunas</caption>
             <thead>
               <tr>
-                <th scope="col" className="sticky left-0 z-10 min-w-36 border-b border-r border-line bg-sheet-2 px-3 py-2">Líder / contra</th>
+                <th scope="col" className="sticky left-0 z-10 min-w-16 border-b border-r border-line bg-sheet-2 px-2 py-2 text-center">Líder / contra</th>
                 {current.matchups.columns.map((code) => (
-                  <th key={code} scope="col" className="min-w-24 border-b border-line bg-sheet-2 px-2 py-2 text-center">
-                    <span className="block">{leaderName(code, cards)}</span>
-                    <span className="block font-normal text-ink-3">{code}</span>
+                  <th key={code} scope="col" title={`${leaderName(code, cards)} ${code}`} className="min-w-16 border-b border-line bg-sheet-2 px-2 py-2 text-center">
+                    <span className="inline-flex"><LeaderThumb code={code} cards={cards} /></span>
+                    <span className="sr-only">{leaderName(code, cards)} {code}</span>
                   </th>
                 ))}
               </tr>
@@ -96,9 +96,9 @@ export function Ranked({ snapshots, cards }) {
             <tbody>
               {current.matchups.rows.map((row) => (
                 <tr key={row.leader}>
-                  <th scope="row" className="sticky left-0 z-10 border-b border-r border-line bg-sheet px-3 py-2">
-                    <span className="block whitespace-nowrap">{leaderName(row.leader, cards)}</span>
-                    <span className="block font-normal text-ink-3">{row.leader}</span>
+                  <th scope="row" title={`${leaderName(row.leader, cards)} ${row.leader}`} className="sticky left-0 z-10 border-b border-r border-line bg-sheet px-2 py-2 text-center">
+                    <span className="inline-flex"><LeaderThumb code={row.leader} cards={cards} /></span>
+                    <span className="sr-only">{leaderName(row.leader, cards)} {row.leader}</span>
                   </th>
                   {row.winRates.map((value, index) => (
                     <td key={current.matchups.columns[index]} className={`border-b border-line px-2 py-3 text-center font-semibold ${value == null || value === 50 ? '' : value > 50 ? 'bg-green-900/35' : 'bg-red-900/35'}`}>

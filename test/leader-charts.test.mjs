@@ -54,6 +54,21 @@ test('Ranked informa quando não há levantamentos', () => {
   assert.match(render(pages.Ranked, { snapshots: [], cards: {} }), /nenhum levantamento/i);
 });
 
+test('matriz Ranked identifica líderes por imagens nas linhas e colunas sem perder os nomes acessíveis', () => {
+  const snapshot = JSON.parse(readFileSync('data/ranked/OP18/2026-11-26.json', 'utf8'));
+  const html = render(pages.Ranked, { snapshots: [snapshot], cards: { 'OP18-060': { name: 'Saint Gunko', colors: ['Purple'] } } });
+  const matrix = html.match(/<table[^>]*><caption[^>]*>Taxa de vitória dos líderes das linhas[\s\S]*?<\/table>/)?.[0];
+  assert.ok(matrix);
+  const column = matrix.match(/<th[^>]*scope="col"[^>]*title="Saint Gunko OP18-060"[\s\S]*?<\/th>/)?.[0];
+  const row = matrix.match(/<th[^>]*scope="row"[^>]*title="Saint Gunko OP18-060"[\s\S]*?<\/th>/)?.[0];
+  for (const header of [column, row]) {
+    assert.ok(header);
+    assert.match(header, /<img[^>]*\/images\/leaders\/squares\/OP18-060\.webp/);
+    assert.match(header, /<span class="sr-only">Saint Gunko OP18-060<\/span>/);
+  }
+  assert.match(matrix, /56,7%/);
+});
+
 test('ranking é uma lista ordenada com posições e links para cada líder', () => {
   const html = render(pages.Dashboard, { edition: 'OP18', cards, data });
   const ranking = html.match(/<ol aria-label="Ranking de líderes"[^>]*>[\s\S]*?<\/ol>/)?.[0];
