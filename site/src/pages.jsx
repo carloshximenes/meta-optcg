@@ -598,7 +598,7 @@ export function Leaders({ edition, cards, data }) {
                   <button
                     type="button"
                     onClick={() => setSort(c.key)}
-                    className={`min-h-9 rounded-lg px-2 text-xs font-bold uppercase tracking-[0.06em] ${sort === c.key ? 'bg-accent text-paper' : 'text-ink-3 hover:bg-sheet-2 hover:text-ink'}`}
+                    className={`min-h-11 rounded-lg px-2 text-xs font-bold uppercase tracking-[0.06em] ${sort === c.key ? 'bg-accent text-paper' : 'text-ink-3 hover:bg-sheet-2 hover:text-ink'}`}
                   >
                     {sort === c.key ? <SortLabel label={c.label} dir={dir} /> : c.label}
                   </button>

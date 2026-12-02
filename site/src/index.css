@@ -12,17 +12,8 @@
   --color-ink-2: #c5cdd8;
   --color-ink-3: #97a3b4;
   --color-accent: #5ccbf2;
-  --color-accent-soft: #9bdff7;
-  --color-action: #fff4e2;
   --color-mark: #f2c14e;
 
-  /* cores do jogo, só como dado */
-  --color-op-red: #ef5a55;
-  --color-op-green: #2fc47a;
-  --color-op-blue: #5aa6f2;
-  --color-op-purple: #aa7bfe;
-  --color-op-black: #8b95a7;
-  --color-op-yellow: #f2c14e;
 }
 
 @layer base {

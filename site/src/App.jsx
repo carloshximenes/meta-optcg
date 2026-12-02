@@ -83,7 +83,7 @@ function Header({ edition, editions, page }) {
                 key={n.page}
                 to={`/${edition}${n.page ? `/${n.page}` : ''}`}
                 aria-current={active ? 'page' : undefined}
-                className={`my-auto flex h-9 items-center rounded-lg px-3 text-sm font-semibold ${active ? 'bg-sheet-2 text-ink' : 'text-ink-3 hover:text-ink'}`}
+                className={`my-auto flex h-11 items-center rounded-lg px-3 text-sm font-semibold ${active ? 'bg-sheet-2 text-ink' : 'text-ink-3 hover:text-ink'}`}
               >
                 {n.label}
               </Link>
