@@ -1,0 +1,52 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { buildSiteData } from '../site/scripts/build-data.mjs';
+
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const QUIET = { GITHUB_OUTPUT: '', GITHUB_STEP_SUMMARY: '' };
+
+function dataDir() {
+  const data = mkdtempSync(join(tmpdir(), 'data-'));
+  for (const FORMAT of ['OP18', 'OP17']) {
+    execFileSync(process.execPath, ['--no-warnings', 'src/sync.mjs'], {
+      cwd: ROOT,
+      env: { ...process.env, ...QUIET, MOCK_DIR: 'test/fixtures', SKIP_IMAGES: '1', DATA_DIR: data, OUT_DIR: mkdtempSync(join(tmpdir(), 'out-')), FORMAT },
+      stdio: 'pipe',
+    });
+  }
+  return data;
+}
+
+test('buildSiteData gera edições, dados por edição e cartas usadas', () => {
+  const out = mkdtempSync(join(tmpdir(), 'site-'));
+  const { editions } = buildSiteData(dataDir(), out);
+  assert.deepEqual(editions, ['OP18', 'OP17']); // mais nova primeiro
+  assert.deepEqual(JSON.parse(readFileSync(join(out, 'editions.json'), 'utf8')), ['OP18', 'OP17']);
+
+  const op18 = JSON.parse(readFileSync(join(out, 'OP18.json'), 'utf8'));
+  assert.equal(op18.format, 'OP18');
+  assert.deepEqual(op18.tournaments.map((t) => t.id), ['t-chinoize-142', 't-alicante']); // sem "Total Leader Data", mais recente primeiro
+  const t = op18.tournaments[0];
+  assert.equal(t.players, 111);
+  assert.equal(t.results[0].player, 'mirkosp95');
+  assert.equal(t.results[0].leader, 'OP09-042');
+  assert.equal(t.results[5].leader, 'OP09-042'); // "OP09-42 Buggy" normalizado
+  assert.deepEqual(t.results[1].deck[0], { code: 'OP11-040', qty: 1 });
+  assert.equal(t.breakdown.find((b) => b.leader === null).count, 52); // "Other"
+  assert.equal(op18.stats.leaders[0].leader, 'OP09-042');
+  assert.ok(op18.stats.consensus['OP09-042'].cards.length > 0);
+
+  const cards = JSON.parse(readFileSync(join(out, 'cards.json'), 'utf8'));
+  assert.deepEqual(cards['OP09-042'], { name: 'Buggy', colors: ['Blue'], category: 'Leader', image: 'OP09-042.webp' });
+  assert.equal(cards['EB05-021'].image, 'EB05-021-r1792938164686.webp');
+});
+
+test('buildSiteData sem dados gera lista vazia', () => {
+  const out = mkdtempSync(join(tmpdir(), 'site-'));
+  assert.deepEqual(buildSiteData(mkdtempSync(join(tmpdir(), 'vazio-')), out).editions, []);
+});
