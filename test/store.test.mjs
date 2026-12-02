@@ -31,7 +31,7 @@ test('saveCards guarda só os campos necessários', () => {
   const file = join(mkdtempSync(join(tmpdir(), 'meta-')), 'cards.json');
   saveCards(cards, file);
   const saved = JSON.parse(readFileSync(file, 'utf8'));
-  assert.deepEqual(Object.keys(saved[0]).sort(), ['_defaultImagePath', 'card_code', 'category', 'color', 'name']);
+  assert.deepEqual(Object.keys(saved[0]).sort(), ['_defaultImagePath', 'card_code', 'category', 'color', 'cost', 'counter', 'name']);
 });
 
 function servidor(status, body, type) {
