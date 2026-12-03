@@ -3391,7 +3391,7 @@
    "Red",
    "Black"
   ],
-  "cost": 5000,
+  "cost": null,
   "counter": null,
   "_defaultImagePath": "EB06-001.webp"
  },
@@ -3416,6 +3416,17 @@
   "cost": 1,
   "counter": 2000,
   "_defaultImagePath": "EB06-017.webp"
+ },
+ {
+  "card_code": "EB06-024",
+  "name": "Buggy",
+  "category": "Character",
+  "color": [
+   "Blue"
+  ],
+  "cost": 3,
+  "counter": null,
+  "_defaultImagePath": "EB06-024.webp"
  },
  {
   "card_code": "OP01-001",
@@ -28744,6 +28755,17 @@
   "_defaultImagePath": "P-161.jpg"
  },
  {
+  "card_code": "P-162",
+  "name": "Mr.Prince",
+  "category": "Character",
+  "color": [
+   "Blue"
+  ],
+  "cost": 1,
+  "counter": 2000,
+  "_defaultImagePath": "P-162.webp"
+ },
+ {
   "card_code": "PRB01-001",
   "name": "Sanji",
   "category": "Leader",
@@ -33215,7 +33237,7 @@
    "Blue"
   ],
   "cost": 3,
-  "counter": 10000,
+  "counter": 1000,
   "_defaultImagePath": "ST37-013.webp"
  },
  {
