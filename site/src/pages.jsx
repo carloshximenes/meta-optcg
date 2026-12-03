@@ -1,5 +1,5 @@
 // Páginas do site: Meta (início), Torneios, Torneio, Líderes e Líder.
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 export { Ranked } from './ranked.jsx';
 export { Oplay } from './oplay.jsx';
 
@@ -24,7 +24,7 @@ function rankFrom(tournaments, stats) {
 import { EVENT_PT, SMALL_SAMPLE, dateBR, leaderColors, leaderName, metaShare, normalizeSearch, pct, since } from './data.js';
 import { LeaderTable } from './leader-table.jsx';
 import {
-  CardTile, ChartLeaderLabel, DateBadge, DeckGrid, DeckStats, EmptyState, Figure, HowToRead, Icon, LeaderLabel, LeaderMeter, LeaderThumb, Link, MoreLink, Panel, Placement, Section, ColorDots, useQueryState, useFavorites,
+  Block, CardStatsTile, CardTile, ChartLeaderLabel, DateBadge, DeckGrid, DeckListRow, DeckStats, EmptyState, Figure, HowToRead, Icon, LeaderLabel, LeaderMeter, LeaderThumb, Link, MoreLink, Panel, Placement, Section, ColorDots, useQueryState, useFavorites,
   ds,
 } from './ui.jsx';
 
@@ -376,8 +376,8 @@ function groupResults(results) {
 
 function ResultRow({ r, cards, edition, open, onToggle, tournament }) {
   return (
-    <div className="border-b border-line last:border-0">
-      <div className="flex items-center gap-2.5 px-3 py-2">
+    <DeckListRow open={open} onToggle={onToggle} hasDeck={r.deck.length > 0}
+      identity={<>
         <Placement n={r.placement} />
         <LeaderThumb code={r.leader} cards={cards} size="h-10 w-10" />
         <div className="min-w-0 flex-1">
@@ -395,38 +395,13 @@ function ResultRow({ r, cards, edition, open, onToggle, tournament }) {
             </div>
           )}
         </div>
-        {r.deck.length > 0 ? (
-          <button
-            type="button"
-            onClick={onToggle}
-            aria-expanded={open}
-            className={`shrink-0 ${open ? ds.buttonGhost : ds.buttonOutline}`}
-          >
-            {open ? 'Fechar' : 'Ver lista'}
-          </button>
-        ) : (
-          <span className="shrink-0 text-meta text-ink-3">sem lista</span>
-        )}
-      </div>
-      {open && (
-        <div className="px-3 pb-4 pt-1">
-          <DeckGrid deck={r.deck} leader={r.leader} cards={cards} />
-          <DeckStats deck={r.deck} leader={r.leader} cards={cards} />
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-            {r.deckUrl ? (
-              <a href={r.deckUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1 text-ui font-semibold text-accent hover:underline">
-                Abrir no Egman Deck Builder <Icon name="out" className="h-4 w-4" />
-              </a>
-            ) : (
-              <span />
-            )}
-            <button type="button" onClick={onToggle} className={ds.buttonGhost}>
-              Fechar lista
-            </button>
-          </div>
-        </div>
-      )}
-    </div>
+      </>}
+      footer={r.deckUrl && <a href={r.deckUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1 text-ui font-semibold text-accent hover:underline">
+        Abrir no Egman Deck Builder <Icon name="out" className="h-4 w-4" />
+      </a>}>
+      <DeckGrid deck={r.deck} leader={r.leader} cards={cards} />
+      <DeckStats deck={r.deck} leader={r.leader} cards={cards} />
+    </DeckListRow>
   );
 }
 
@@ -633,7 +608,7 @@ export function Leaders({ edition, cards, data }) {
   );
 }
 
-function ConsensusGroup({ title, hint, cards: list, cardsMap }) {
+function ConsensusGroup({ title, hint, cards: list, cardsMap, distribution }) {
   if (!list.length) return null;
   return (
     <div className="mt-5 first:mt-0">
@@ -642,11 +617,13 @@ function ConsensusGroup({ title, hint, cards: list, cardsMap }) {
         <span className="text-meta text-ink-2">{hint}</span>
         <span className="h-px flex-1 bg-line" />
       </div>
-      <div className="grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-8">
+      <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-7">
         {list.map((c) => (
-          <CardTile key={c.code} code={c.code} cards={cardsMap} qty={String(Math.round(c.avgCopies * 10) / 10).replace('.', ',')} caption={`${pct(c.inclusion)} das listas`} />
+          <CardStatsTile key={c.code} code={c.code} name={cardsMap[c.code]?.name ?? c.name ?? c.code} cards={cardsMap}
+            usage={pct(c.inclusion)} usageLabel="das listas" average={String(Math.round(c.avgCopies * 10) / 10).replace('.', ',')}
+            distribution={distribution(c)} />
         ))}
-      </div>
+      </ul>
     </div>
   );
 }
@@ -669,6 +646,7 @@ export function Leader({ edition, cards, data, code }) {
     setOpenRaw([...n].join('|'));
   };
   const [favs, toggleFav] = useFavorites();
+  const [consensusOpen, setConsensusOpen] = useState(true);
   const isFav = favs.includes(code);
   if (!l)
     return <EmptyState action={<Link to={`/${edition}/lideres`} className="font-bold text-accent underline">Ver líderes</Link>}>Líder sem dados nesta edição.</EmptyState>;
@@ -679,16 +657,34 @@ export function Leader({ edition, cards, data, code }) {
   const listKeys = results.filter((r) => r.deck.length).map((r) => `${r.tournament.id}-${r.placement}-${r.player}`);
   const withList = listKeys.length;
   const allOpen = withList > 0 && listKeys.every((k) => open.has(k));
+  const consensusDecks = results.filter((result) => result.deck.length);
+  const copiesByCard = new Map();
+  for (const result of consensusDecks) for (const card of result.deck) {
+    const counts = copiesByCard.get(card.code) ?? new Map();
+    counts.set(card.qty, (counts.get(card.qty) ?? 0) + 1);
+    copiesByCard.set(card.code, counts);
+  }
+  const distribution = (card) => {
+    if (consensusDecks.length !== consensus?.decks) return null;
+    const counts = copiesByCard.get(card.code);
+    if (!counts || [...counts.keys()].some((qty) => !Number.isInteger(qty) || qty < 1 || qty > 4)) return null;
+    const entries = [...counts.entries()].sort(([a], [b]) => a - b);
+    const total = entries.reduce((sum, [, count]) => sum + count, 0);
+    const copies = entries.reduce((sum, [qty, count]) => sum + qty * count, 0);
+    if (Math.round(total / consensus.decks * 10000) / 10000 !== card.inclusion
+      || Math.round(copies / total * 100) / 100 !== card.avgCopies) return null;
+    return entries;
+  };
 
   return (
     <>
       <BackLink to={`/${edition}/lideres`}>Líderes</BackLink>
-      <div className="mt-1 flex gap-4">
-        <div className="w-20 shrink-0 sm:w-28">
-          <CardTile code={code} cards={cards} />
+      <div className="mt-1 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4">
+        <div className="sm:row-span-2">
+          <LeaderThumb code={code} cards={cards} size="h-20 w-20 sm:h-28 sm:w-28" />
         </div>
         <div className="min-w-0 flex-1">
-          <h1 className="font-display text-display sm:text-hero">{l.name ?? leaderName(code, cards)}</h1>
+          <h1 className="break-words font-display text-display sm:text-hero">{l.name ?? leaderName(code, cards)}</h1>
           <div className="mt-1 flex items-center gap-1.5 text-data text-ink-2">
             <ColorDots code={code} cards={cards} />
             {code} · {edition}
@@ -706,23 +702,27 @@ export function Leader({ edition, cards, data, code }) {
           {consensus?.decks > 0 && (
             <button
               type="button"
-              onClick={() => document.getElementById('consenso')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+              onClick={() => {
+                setConsensusOpen(true);
+                requestAnimationFrame(() => document.getElementById('consenso')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+              }}
               className={ds.buttonGhost}
             >
               Lista consenso
             </button>
           )}
           </div>
-          <div className="mt-3 grid grid-cols-3 gap-x-3 gap-y-2 sm:grid-cols-5">
-            <Figure value={l.topCut} label="no top" />
-            <Figure value={l.top8 ?? '—'} label="top 8" />
-            <Figure value={l.wins} label="títulos" />
-            <Figure value={played(l)} label="participações" />
-            <Figure
-              value={pct(l.conversion, 1)}
-              label={l.conversion == null ? 'conversão (sem base)' : l.participationsBase < SMALL_SAMPLE ? `conversão (amostra pequena: ${l.participationsBase})` : `conversão (${l.participationsBase})`}
-            />
-          </div>
+        </div>
+        <div aria-label={`Resumo de ${l.name ?? leaderName(code, cards)}`} className="col-span-2 mt-3 grid grid-cols-2 gap-2 min-[400px]:grid-cols-3 sm:col-span-1 lg:grid-cols-5">
+          <Figure value={l.topCut} label="no top" />
+          <Figure value={l.top8 ?? '—'} label="top 8" />
+          <Figure value={l.wins} label="títulos" />
+          <Figure value={played(l)} label="participações" />
+          <Figure
+            value={pct(l.conversion, 1)}
+            label="conversão"
+            detail={l.conversion == null ? 'sem base' : l.participationsBase < SMALL_SAMPLE ? `amostra pequena: ${l.participationsBase}` : `(${l.participationsBase})`}
+          />
         </div>
       </div>
 
@@ -755,20 +755,21 @@ export function Leader({ edition, cards, data, code }) {
         )}
       </Section>
 
-      <Section id="consenso" title="Lista consenso" aside={consensus?.decks ? `${consensus.decks} listas do top` : null}>
+      <Block id="consenso" className="scroll-mt-20" heading="h2" title="Lista consenso"
+        aside={consensus?.decks ? `${consensus.decks} listas do top` : null} open={consensusOpen} onOpenChange={setConsensusOpen}>
         {consensus?.decks ? (
           <>
             <p className="mb-4 max-w-prose text-data text-pretty text-ink-2">
-              O número no canto é a média de cópias; embaixo, em quantas listas do top a carta aparece. Comece pelo núcleo e ajuste com as opções.
+              A porcentagem mostra em quantas listas do top a carta aparece; a média considera apenas as listas que a incluem. As barras mostram a distribuição de cópias.
             </p>
-            <ConsensusGroup title="Núcleo" hint="90% ou mais das listas" cards={core} cardsMap={cards} />
-            <ConsensusGroup title="Frequentes" hint="50% a 89%" cards={freq} cardsMap={cards} />
-            <ConsensusGroup title="Opções" hint="menos da metade" cards={flex} cardsMap={cards} />
+            <ConsensusGroup title="Núcleo" hint="90% ou mais das listas" cards={core} cardsMap={cards} distribution={distribution} />
+            <ConsensusGroup title="Frequentes" hint="50% a 89%" cards={freq} cardsMap={cards} distribution={distribution} />
+            <ConsensusGroup title="Opções" hint="menos da metade" cards={flex} cardsMap={cards} distribution={distribution} />
           </>
         ) : (
           <EmptyState>Nenhuma decklist publicada para este líder.</EmptyState>
         )}
-      </Section>
+      </Block>
     </>
   );
 }

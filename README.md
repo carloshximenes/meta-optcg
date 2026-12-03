@@ -83,7 +83,7 @@ O site (React + Tailwind, pasta `site/`) é publicado no GitHub Pages depois de 
 
 - **Dashboard:** contadores, último torneio, líderes em destaque, resumo e distribuição do meta, torneios recentes.
 - **Torneios:** lista com filtro por tipo e página de cada torneio (top cut, líderes jogados, Top 8/16/32 com as decklists).
-- **Líderes:** ranking ordenável (participações, Top 32/16/8/4, títulos, conversão) e página de cada líder com a lista consenso e todas as decklists dele no top, da melhor colocação para baixo.
+- **Líderes:** ranking ordenável (participações, Top 32/16/8/4, títulos, conversão) e página de cada líder com a lista consenso e todas as decklists dele no top, da melhor colocação para baixo. Os cartões da lista consenso mostram a distribuição de cópias quando as decklists disponíveis correspondem aos dados do consenso.
 - **Ranked:** rankings de jogadores global e brasileiro com decklists, além de top 20, matriz e confrontos individuais de líderes do simulador. Esses dados não entram nas estatísticas de torneios; o padrão para adicionar dados está em [docs/ranked.md](docs/ranked.md).
 - **OPlay:** tier list, resumo e confrontos ilustrados por líder e matriz ordenável dos 12 líderes da fonte, separados do Ranked e dos torneios. A página identifica o formato, os filtros e a data da fonte.
 

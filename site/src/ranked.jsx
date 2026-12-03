@@ -1,6 +1,6 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { dateBR } from './data.js';
-import { EmptyState, Section, ds } from './ui.jsx';
+import { EmptyState, Figure, Section, Tabs, ds } from './ui.jsx';
 import { LeaderIdentity, LeaderSelector, LeaderTable, Table, cellClass, rateText } from './leader-table.jsx';
 import { MatchupMatrix } from './matchup-matrix.jsx';
 import { RankedLeaderboard } from './ranked-leaderboard.jsx';
@@ -69,11 +69,8 @@ function SimulatorRanked({ snapshot, cards }) {
             ['Vitórias', leader.overall_wr, leader.total_games],
             ['Em primeiro', leader.first_wr, leader.first_games_sample],
             ['Em segundo', leader.second_wr, leader.second_games_sample],
-          ].map(([label, value, games]) => <div key={label} className={`${ds.card} px-3 py-2`}>
-            <p className="text-meta text-ink-3">{label}</p>
-            <p className={`mt-1 font-display text-figure tabular-nums ${rateText(value)}`}>{percent(value)}</p>
-            <p className="text-meta text-ink-2">{number.format(games)} partidas</p>
-          </div>)}
+          ].map(([label, value, games]) => <Figure key={label} label={label} value={percent(value)}
+            valueClassName={rateText(value)} detail={`${number.format(games)} partidas`} />)}
         </div>
         <p className="mt-2 text-meta text-ink-3">As amostras de 1º e 2º não representam necessariamente todas as partidas.</p>
         <div id="ranked-leader-matchups" className="mt-4">
@@ -123,34 +120,15 @@ const tabs = [
 ];
 
 export function Ranked({ snapshots, cards, leaderboard = null }) {
-  const [tab, setTab] = useState('global');
-  const tabRefs = useRef([]);
   if (!leaderboard) return <RankedStatistics snapshots={snapshots} cards={cards} />;
-  const onTabKeyDown = (event, index) => {
-    const next = event.key === 'ArrowRight' ? (index + 1) % tabs.length
-      : event.key === 'ArrowLeft' ? (index + tabs.length - 1) % tabs.length
-        : event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : null;
-    if (next === null) return;
-    event.preventDefault();
-    setTab(tabs[next].id);
-    tabRefs.current[next]?.focus();
-  };
   return (
     <div>
       <h1 className="font-display text-display sm:text-hero">Ranked</h1>
       <p className="mt-1.5 max-w-2xl text-lead text-ink-2">Dados do simulador · TCG Matchmaking. Não fazem parte dos resultados de torneios.</p>
-      <div role="tablist" aria-label="Seções Ranked" className={`mt-5 pt-2 ${ds.tabList}`}>
-        {tabs.map((item, index) => <button key={item.id} id={`ranked-tab-${item.id}`} type="button" role="tab"
-          aria-selected={tab === item.id} aria-controls={`ranked-panel-${item.id}`} tabIndex={tab === item.id ? 0 : -1}
-          ref={(element) => { tabRefs.current[index] = element; }} onClick={() => setTab(item.id)}
-          onKeyDown={(event) => onTabKeyDown(event, index)} className={ds.tab(tab === item.id)}>{item.label}</button>)}
-      </div>
-      {tabs.map((item) => <div key={item.id} id={`ranked-panel-${item.id}`} role="tabpanel"
-        aria-labelledby={`ranked-tab-${item.id}`} hidden={tab !== item.id}>
-        {tab === item.id && (item.id === 'leaders'
+      <Tabs tabs={tabs} label="Seções Ranked" idPrefix="ranked" renderPanel={(id) =>
+        id === 'leaders'
           ? <RankedStatistics snapshots={snapshots} cards={cards} embedded />
-          : <RankedLeaderboard key={item.id} leaderboard={leaderboard} scope={item.id} cards={cards} />)}
-      </div>)}
+          : <RankedLeaderboard key={id} leaderboard={leaderboard} scope={id} cards={cards} />} />
     </div>
   );
 }

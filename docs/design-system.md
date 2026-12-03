@@ -36,9 +36,10 @@ Cabeçalho, conteúdo e rodapé usam `mx-auto max-w-[1452px]`, a mesma largura m
 | Botão com contorno | `ds.buttonOutline` | 26 px, `rounded-full`, borda e texto no tom de destaque, 11 px/500; ao passar o mouse, fundo no tom de destaque | “Exibir todos (93)”, “Ver lista”, “Tentar de novo” |
 | Botão neutro | `ds.buttonGhost` | Mesma forma, borda `line` e texto `ink-2` | “Fechar lista”, “Favoritar”, “Lista consenso” |
 | Controle segmentado | `ds.segmented` + `ds.segment(on)` | Contorno `rounded-full` com `p-0.5`; itens de 28 px (36 px no celular), 12 px; o ativo tem fundo no tom de destaque, sem borda | Tipo de torneio, ordenação da matriz e da tabela de líderes |
-| Abas | `ds.tabList` + `ds.tab(on)` | 41 px, `rounded-t-box`, 14 px; a aba ativa tem borda, fundo `sheet` e se funde à linha de baixo; não há sublinhado | Tier list / Por líder / Confrontos |
+| Abas | `Tabs` | `ds.tabList` + `ds.tab(on)`; 41 px, `rounded-t-box`, 14 px; a aba ativa tem borda, fundo `sheet` e se funde à linha de baixo; não há sublinhado | OPlay e Ranked |
 | Chip de filtro | `ds.chip(on)` | 26 px, `rounded-full`, 11 px; o ativo tem borda no tom de destaque e fundo a 12%; clicar de novo remove o filtro | Favoráveis / Equilibrados / Desfavoráveis |
-| Cartão | `ds.card` | `rounded-box`, borda `line`, fundo `sheet` | Resumos, decks e definições |
+| Cartão | `ds.card` / `Panel` | `rounded-box`, borda `line`, fundo `sheet` | Resumos, decks e definições |
+| Cartão de estatística | `Figure` | Cartão com rótulo, valor e detalhe opcional; a cor do valor pode indicar a taxa de vitória | Resumos de líderes nos torneios, OPlay e Ranked |
 | Controle | `ds.control` | Cartão com borda no tom de destaque ao passar o mouse | Seletor de líder, de edição e do Ranked |
 | Seção | `Block` / `ds.sectionHead` + `ds.sectionTitle` | Barra de destaque de 4×14 px, título de 12 px/600 em maiúsculas, espaçamento de 0.08em, seta, linha inferior e `pb-1.5`; 32 px entre seções; recolhível | Confrontos, Cartas nos decks, Mão inicial, Decks populares, Curva mais comum, Como ler os números |
 
@@ -57,7 +58,7 @@ Use `<details>` apenas para conteúdo opcional fora dessas seções, como “Com
 
 ### Cartas
 
-Quando o texto citar uma carta, mostre a imagem dela (`CardArt` em `oplay.jsx`, com `cardImage` e `alt` igual ao nome). Se a imagem falhar, o nome aparece no lugar. Layouts seguidos do OPlay:
+Quando o texto citar uma carta, mostre a imagem dela (`CardArt` em `ui.jsx`, com `cardImage` e `alt` igual ao nome). Se a imagem falhar, o nome aparece no lugar. Layouts seguidos do OPlay:
 
 As cartas completas usam `CardZoom`: no desktop, passar o mouse mostra uma prévia; em qualquer dispositivo, clicar ou ativar pelo teclado abre a imagem em um modal. As miniaturas de líderes preservam a navegação existente.
 

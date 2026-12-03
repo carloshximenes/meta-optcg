@@ -39,6 +39,11 @@ estatísticas do ranking de líderes. Cada deck informa suas próprias partidas 
 data da última utilização. A lista estruturada de cartas não inclui o líder,
 que é apresentado separadamente a partir do código informado pela fonte. As
 decklists mostram a mesma curva de custo, cores, tipos e counters das listas de
-torneios, sem contar o líder nessas estatísticas.
+torneios, sem contar o líder nessas estatísticas, e usam os mesmos controles
+para abrir listas individualmente ou todas de uma vez.
+
+Os países conhecidos são mostrados por bandeiras locais, com o nome acessível.
+Quando a fonte informa um país não reconhecido, seu nome é preservado em texto;
+países não informados aparecem como `—`.
 Para atualizar, substitua o JSON fornecido e execute os testes e o build;
 não há coleta automática.

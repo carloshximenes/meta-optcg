@@ -55,7 +55,12 @@ test('ranking de jogadores separa Global e Brasil e exibe decklist com líder e 
   assert.match(page, />Líderes e confrontos<\/button>/);
   assert.match(page, /Jogador Global/);
   assert.doesNotMatch(page, /Jogador Brasil/);
-  assert.match(page, /<th scope="row"[^>]*>(?:(?!<\/th>)[\s\S])*?Jogador Global(?:(?!<\/th>)[\s\S])*?Ver detalhes<\/button>(?:(?!<\/th>)[\s\S])*?<\/th>/);
+  assert.match(page, /Abrir todas as listas/);
+  assert.match(page, /<button[^>]*aria-expanded="false"[^>]*>Ver lista<\/button>/);
+  assert.doesNotMatch(page, /<summary[^>]*>[\s\S]*?Última partida:/);
+  assert.match(page, /<th scope="row"[^>]*>(?:(?!<\/th>)[\s\S])*?Jogador Global(?:(?!<\/th>)[\s\S])*?<\/th>/);
+  assert.match(page, /<th scope="col"[^>]*>País<\/th><th scope="col"[^>]*>Detalhes<\/th>/);
+  assert.match(page, /<td[^>]*>—<\/td><td[^>]*><button[^>]*aria-label="Ver detalhes de Jogador Global"[^>]*>Ver detalhes<\/button><\/td>/);
   const rankedLeaderboard = await server.ssrLoadModule('/src/ranked-leaderboard.jsx');
   const brazil = render(rankedLeaderboard.RankedLeaderboard, { leaderboard: snapshot, scope: 'brazil', cards });
   assert.match(brazil, /Jogador Brasil/);
@@ -72,6 +77,34 @@ test('ranking de jogadores separa Global e Brasil e exibe decklist com líder e 
   assert.match(details, />4<\/span>[\s\S]*?>\+1000<\/span>/);
   assert.doesNotMatch(details, />Verm\.<\/span>/);
   assert.match(page, /8 partidas/);
+});
+
+test('ranking de jogadores exibe bandeiras com país acessível e preserva países não reconhecidos', async () => {
+  const { RankedLeaderboard } = await server.ssrLoadModule('/src/ranked-leaderboard.jsx');
+  const player = {
+    rank: 1, player_id: 1, username: 'jogador', display_name: 'Jogador',
+    rating: 1000, wins: 1, losses: 0, matches: 1, win_rate: 100, leader_most_played: 'OP01-001',
+    top_leaders: [], decklists: [],
+  };
+  const players = ['Brazil', 'United States', 'Taiwan, Republic Of China', 'País desconhecido', null]
+    .map((country, index) => ({ ...player, rank: index + 1, player_id: index + 1, country }));
+  const leaderboard = {
+    game_mode: 'Ranked', snapshot_at: '2026-12-03T17:35:46Z',
+    global: { total_ranked_players: players.length, top20: players },
+  };
+  const html = render(RankedLeaderboard, { leaderboard, scope: 'global', cards });
+  assert.match(html, /<img[^>]*BR\.svg[^>]*alt="Brasil"/);
+  assert.match(html, /<img[^>]*US\.svg[^>]*alt="United States"/);
+  assert.match(html, /<img[^>]*TW\.svg[^>]*alt="Taiwan, Republic Of China"/);
+  assert.match(html, />País desconhecido<\/td>/);
+  assert.match(html, />—<\/td><td[^>]*><button/);
+  const actual = JSON.parse(readFileSync('data/ranked/leaderboard_standard_top20.json', 'utf8'));
+  for (const scope of ['global', 'brazil']) {
+    const table = render(RankedLeaderboard, { leaderboard: actual, scope, cards });
+    for (const country of new Set(actual[scope].top20.map((item) => item.country).filter(Boolean))) {
+      assert.ok(table.includes(`alt="${country === 'Brazil' ? 'Brasil' : country}"`), `Bandeira ausente para ${country}`);
+    }
+  }
 });
 
 test('Ranked exibe top 20 e consulta individual sem inventar rating ou amostras', () => {
@@ -129,6 +162,20 @@ test('OPlay começa na tier list com abas acessíveis e sem dados JSON na interf
   assert.match(html, /background:#5aa6f2/);
   assert.match(html, /60%/);
   assert.doesNotMatch(html, /Baixar dados completos|Dados completos do líder|data\/oplay\.json/);
+});
+
+test('abas compartilhadas mantêm painéis identificados e só montam o painel ativo', () => {
+  assert.equal(typeof ui.Tabs, 'function');
+  const html = render(ui.Tabs, {
+    label: 'Exemplo', idPrefix: 'exemplo',
+    tabs: [{ id: 'um', label: 'Um' }, { id: 'dois', label: 'Dois' }],
+    renderPanel: (id) => `Conteúdo ${id}`,
+  });
+  assert.match(html, /aria-label="Exemplo"/);
+  assert.match(html, /id="exemplo-tab-um"[^>]*aria-selected="true"[^>]*aria-controls="exemplo-panel-um"/);
+  assert.match(html, /id="exemplo-panel-um"[^>]*aria-labelledby="exemplo-tab-um"[^>]*>Conteúdo um/);
+  assert.match(html, /id="exemplo-panel-dois"[^>]*aria-labelledby="exemplo-tab-dois"[^>]*hidden/);
+  assert.doesNotMatch(html, /Conteúdo dois/);
 });
 
 test('tier list separa as taxas de suas margens e quantidades de partidas', () => {
@@ -526,13 +573,28 @@ test('miniaturas fora dos gráficos usam a imagem local e preservam tamanho e fa
   assert.notEqual(first.key, updated.key);
 });
 
-test('vencedores e resultados usam miniaturas, mas o detalhe do líder mantém a carta completa', () => {
+test('vencedores, resultados e detalhe do líder usam miniaturas locais', () => {
   const tournaments = render(pages.Tournaments, { edition: 'OP18', cards, data });
   const results = render(pages.Tournament, { edition: 'OP18', cards, data, id: 'a' });
   const detail = render(pages.Leader, { edition: 'OP18', cards, data, code: 'OP01-001' });
   assert.match(tournaments, /\/images\/leaders\/squares\/OP01-001\.webp[^>]*class="h-7 w-7/);
   assert.match(results, /\/images\/leaders\/squares\/OP01-001\.webp[^>]*class="h-10 w-10/);
-  assert.match(detail, /https:\/\/img\.egmanevents\.com\/optcg\/original\.webp/);
+  assert.match(detail, /\/images\/leaders\/squares\/OP01-001\.webp[^>]*class="h-20 w-20 sm:h-28 sm:w-28/);
+  assert.doesNotMatch(detail, /aria-label="Ampliar carta Luffy/);
+});
+
+test('estatísticas do líder ocupam toda a largura no celular', () => {
+  const detail = render(pages.Leader, { edition: 'OP18', cards, data, code: 'OP01-001' });
+  assert.match(detail, /class="[^"]*\bcol-span-2\b[^"]*\bgrid-cols-2\b[^"]*"[^>]*>[\s\S]*?no top[\s\S]*?participações[\s\S]*?conversão/);
+});
+
+test('resumo do líder usa cartões de estatísticas como os de outras páginas', () => {
+  const detail = render(pages.Leader, { edition: 'OP18', cards, data, code: 'OP01-001' });
+  const summary = detail.match(/<div aria-label="Resumo de Luffy"[\s\S]*?(?=<section)/)?.[0];
+  assert.ok(summary);
+  assert.equal((summary.match(/rounded-box border border-line bg-sheet/g) ?? []).length, 5);
+  assert.match(summary, /no top[\s\S]*?>2</);
+  assert.match(summary, /conversão[\s\S]*?sem base/);
 });
 
 test('cartas de deck permitem abrir ampliação pelo teclado ou toque', () => {
@@ -651,6 +713,40 @@ test('seções do líder mostram as cartas com imagem no layout do OPlay', () =>
   for (const part of [deckCards, hand, decks, curve]) {
     assert.match(part, /<button[^>]*aria-label="Ampliar carta Mr\. 2[^"]*"[^>]*>[\s\S]*?<img[^>]*alt="Mr\. 2"/);
   }
+});
+
+test('lista consenso compartilha o visual das cartas OPlay e mostra a distribuição real de cópias', () => {
+  const consensus = { decks: 2, cards: [
+    { code: 'EB06-001', inclusion: 1, avgCopies: 3.5 },
+    { code: 'OP09-057', inclusion: 0.5, avgCopies: 2 },
+  ] };
+  const results = [
+    { leader: 'OP01-001', placement: 1, deck: [{ code: 'EB06-001', qty: 3 }, { code: 'OP09-057', qty: 2 }] },
+    { leader: 'OP01-001', placement: 2, deck: [{ code: 'EB06-001', qty: 4 }] },
+  ];
+  const fixture = { ...data, stats: { ...data.stats, consensus: { 'OP01-001': consensus } },
+    tournaments: [{ ...tournament, results }] };
+  const html = render(pages.Leader, { edition: 'OP18', cards, data: fixture, code: 'OP01-001' });
+  const section = html.slice(html.indexOf('id="consenso"'));
+  assert.match(section, /<h2[^>]*><button[^>]*aria-expanded="true"[^>]*>[\s\S]*?Lista consenso/);
+  assert.match(section, /2 listas do top/);
+  assert.match(section, /grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-7/);
+  assert.match(section, /bg-black\/65[^>]*>[\s\S]*?100%[\s\S]*?das listas/);
+  assert.match(section, /Novo[\s\S]*?EB06-001[\s\S]*?3,5 cópias em média/);
+  assert.match(section, /aria-label="Cópias por deck: 3× em 1, 4× em 1"/);
+  assert.match(section, /aria-label="Cópias por deck: 2× em 1"/);
+  assert.match(section, /Ampliar carta Novo/);
+});
+
+test('lista consenso não apresenta distribuição quando as listas e o consenso divergem', () => {
+  const fixture = { ...data, stats: { ...data.stats, consensus: { 'OP01-001': {
+    decks: 2, cards: [{ code: 'EB06-001', inclusion: 1, avgCopies: 4 }],
+  } } } };
+  const html = render(pages.Leader, { edition: 'OP18', cards, data: fixture, code: 'OP01-001' });
+  const section = html.slice(html.indexOf('id="consenso"'));
+  assert.match(section, /Distribuição de cópias indisponível/);
+  assert.doesNotMatch(section, /aria-label="Cópias por deck:/);
+  assert.match(section, /4 cópias em média/);
 });
 
 test('abas e ordenação OPlay usam abas acopladas e controle segmentado', () => {

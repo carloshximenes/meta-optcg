@@ -1,5 +1,5 @@
 // Componentes visuais reaproveitados pelas páginas.
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { CardZoom } from './card-zoom.jsx';
 
 /** Estado guardado na URL (#/rota?chave=valor), sem criar entrada nova no histórico. */
@@ -118,28 +118,91 @@ export const ds = {
   sectionTitle: 'text-label font-semibold uppercase tracking-[0.08em] text-ink',
 };
 
-/** Seção recolhível: o rótulo é um botão com aria-expanded; aberta por padrão. */
-export function Block({ title, aside, children, className = '', defaultOpen = true }) {
-  const [open, setOpen] = useState(defaultOpen);
-  const id = useId();
+export function Tabs({ tabs, label, idPrefix, renderPanel, focusPanel = false }) {
+  const [selected, setSelected] = useState(tabs[0].id);
+  const refs = useRef([]);
+  const onKeyDown = (event, index) => {
+    const next = event.key === 'ArrowRight' ? (index + 1) % tabs.length
+      : event.key === 'ArrowLeft' ? (index + tabs.length - 1) % tabs.length
+        : event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : null;
+    if (next === null) return;
+    event.preventDefault();
+    setSelected(tabs[next].id);
+    refs.current[next]?.focus();
+  };
   return (
-    <section className={`mt-8 ${className}`}>
+    <>
+      <div role="tablist" aria-label={label} className={`mt-5 pt-2 ${ds.tabList}`}>
+        {tabs.map((item, index) => (
+          <button key={item.id} id={`${idPrefix}-tab-${item.id}`} type="button" role="tab"
+            aria-selected={selected === item.id} aria-controls={`${idPrefix}-panel-${item.id}`}
+            tabIndex={selected === item.id ? 0 : -1} ref={(element) => { refs.current[index] = element; }}
+            onClick={() => setSelected(item.id)} onKeyDown={(event) => onKeyDown(event, index)}
+            className={ds.tab(selected === item.id)}>{item.label}</button>
+        ))}
+      </div>
+      {tabs.map((item) => (
+        <div key={item.id} id={`${idPrefix}-panel-${item.id}`} role="tabpanel"
+          aria-labelledby={`${idPrefix}-tab-${item.id}`} hidden={selected !== item.id}
+          tabIndex={focusPanel && selected === item.id ? 0 : undefined}>
+          {selected === item.id && renderPanel(item.id)}
+        </div>
+      ))}
+    </>
+  );
+}
+
+/** Seção recolhível: o rótulo é um botão com aria-expanded; aberta por padrão. */
+export function Block({ title, aside, children, className = '', defaultOpen = true, id, heading: Heading = 'h3', open: controlledOpen, onOpenChange }) {
+  const [internalOpen, setInternalOpen] = useState(defaultOpen);
+  const open = controlledOpen ?? internalOpen;
+  const contentId = useId();
+  return (
+    <section id={id} className={`mt-8 ${className}`}>
       <div className={ds.sectionHead}>
-        <h3 className="min-w-0">
-          <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}
+        <Heading className="min-w-0">
+          <button type="button" aria-expanded={open} aria-controls={contentId} onClick={() => {
+            if (controlledOpen == null) setInternalOpen(!open);
+            else onOpenChange(!open);
+          }}
             className={`group flex min-h-9 items-center gap-2 text-left ${ds.sectionTitle} hover:text-accent`}>
             <span aria-hidden="true" className="h-3.5 w-1 shrink-0 rounded-full bg-accent" />{title}
             <Icon name="down" className={`h-3.5 w-3.5 shrink-0 text-ink-3 transition-transform group-hover:text-accent ${open ? 'rotate-180' : ''}`} />
           </button>
-        </h3>
+        </Heading>
         {aside && <span className="ml-auto text-meta text-ink-3">{aside}</span>}
       </div>
-      <div id={id} hidden={!open}>{children}</div>
+      <div id={contentId} hidden={!open}>{children}</div>
     </section>
   );
 }
 
-export const Panel = ({ className = '', children }) => <div className={`rounded-box border border-line bg-sheet ${className}`}>{children}</div>;
+export const Panel = ({ className = '', children }) => <div className={`${ds.card} ${className}`}>{children}</div>;
+
+export function DeckListRow({ identity, open, onToggle, hasDeck = true, actionLabel, footer, children }) {
+  return (
+    <div className="border-b border-line last:border-0">
+      <div className="flex items-center gap-2.5 px-3 py-2">
+        {identity}
+        {hasDeck ? (
+          <button type="button" onClick={onToggle} aria-expanded={open} aria-label={actionLabel}
+            className={`shrink-0 ${open ? ds.buttonGhost : ds.buttonOutline}`}>
+            {open ? 'Fechar' : 'Ver lista'}
+          </button>
+        ) : <span className="shrink-0 text-meta text-ink-3">sem lista</span>}
+      </div>
+      {open && (
+        <div className="px-3 pb-4 pt-1">
+          {children}
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+            {footer || <span />}
+            <button type="button" onClick={onToggle} className={ds.buttonGhost}>Fechar lista</button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export function MoreLink({ to, children }) {
   return (
@@ -246,12 +309,12 @@ export function LeaderMeter({ value, max = 1, colors = [], className = 'h-2.5' }
   );
 }
 
-/** Número de destaque + rótulo pequeno. */
-export function Figure({ value, label, strong = false, className = '' }) {
+export function Figure({ value, label, detail, valueClassName = 'text-ink', className = '' }) {
   return (
-    <div className={`min-w-0 ${className}`}>
-      <div className={`font-display text-figure tabular-nums ${strong ? 'text-accent' : 'text-ink'}`}>{value}</div>
-      <div className="mt-0.5 text-meta text-ink-3">{label}</div>
+    <div className={`${ds.card} min-w-0 px-3 py-2 ${className}`}>
+      <p className="text-meta text-ink-3">{label}</p>
+      <p className={`mt-1 font-display text-figure tabular-nums ${valueClassName}`}>{value}</p>
+      {detail != null && <p className="text-meta text-ink-2">{detail}</p>}
     </div>
   );
 }
@@ -334,6 +397,49 @@ export function CardTile({ code, qty, cards, highlight = false, caption }) {
       </CardZoom>
       {caption && <figcaption className="mt-1 truncate text-center text-meta text-ink-2">{caption}</figcaption>}
     </figure>
+  );
+}
+
+export function CardArt({ code, name, cards, className = '' }) {
+  const [error, setError] = useState(false);
+  const base = `block aspect-[600/838] w-full rounded-md ${className}`;
+  if (error) return <span className={`${base} flex items-center justify-center border border-line bg-sheet-2 p-1 text-center text-micro leading-tight text-ink-2 [overflow-wrap:anywhere]`}>{name}</span>;
+  const src = cardImage(code, cards);
+  return <CardZoom src={src} name={name} code={code} className="block w-full cursor-zoom-in">
+    <img src={src} alt={name} loading="lazy" decoding="async" draggable={false}
+      onError={() => setError(true)} className={`${base} select-none bg-sheet-2 object-cover`} />
+  </CardZoom>;
+}
+
+const cardStatsNumber = new Intl.NumberFormat('pt-BR');
+
+export function CardStatsTile({ code, name, cards, usage, usageLabel, distribution, average }) {
+  const copies = [1, 2, 3, 4].map((n) => distribution?.find(([count]) => count === n)?.[1] ?? 0);
+  const max = Math.max(...copies);
+  return (
+    <li title={`${name} (${code}) · em ${usage} ${usageLabel}`} className="overflow-hidden rounded-box border border-line bg-sheet transition-colors hover:border-accent">
+      <div className="relative">
+        <CardArt code={code} name={name} cards={cards} />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-baseline justify-between gap-1 rounded-b-md bg-black/65 px-1.5 py-1 backdrop-blur-[2px]">
+          <span className="text-ui font-medium leading-none tabular-nums text-white">{usage}</span>
+          <span className="text-meta font-medium leading-none text-white/80">{usageLabel}</span>
+        </div>
+      </div>
+      <div className="px-1.5 pb-1.5 pt-1">
+        <p className="truncate text-meta leading-tight text-ink">{name}</p>
+        <p className="text-meta font-medium leading-tight text-ink-3">{code}</p>
+        {average != null && <p className="text-meta leading-tight text-ink-2">{average} cópias em média</p>}
+        {distribution ? <div role="img" aria-label={`Cópias por deck: ${distribution.map(([count, decks]) => `${count}× em ${cardStatsNumber.format(decks)}`).join(', ')}`}>
+          <div className="mt-1.5 flex h-8 items-end gap-[2px]">
+            {copies.map((count, i) => <span key={i} className={`flex-1 rounded-t-[2px] ${count === max && max > 0 ? 'bg-accent' : count ? 'bg-accent/32' : 'bg-line'}`}
+              style={{ height: count ? `${Math.max(count / max * 100, 6)}%` : '2px' }} />)}
+          </div>
+          <div aria-hidden="true" className="mt-0.5 flex gap-[2px] text-meta font-medium leading-none text-ink-3">
+            {[1, 2, 3, 4].map((n) => <span key={n} className="flex-1 text-center tabular-nums">{n}</span>)}
+          </div>
+        </div> : <p className="mt-1 text-meta text-ink-3">Distribuição de cópias indisponível</p>}
+      </div>
+    </li>
   );
 }
 

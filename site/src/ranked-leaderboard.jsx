@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { leaderName } from './data.js';
-import { DeckGrid, DeckStats, Section, ds } from './ui.jsx';
+import { DeckGrid, DeckListRow, DeckStats, Panel, Section, ds } from './ui.jsx';
 import { LeaderIdentity, Table, cellClass, rateText } from './leader-table.jsx';
 
 const number = new Intl.NumberFormat('pt-BR');
@@ -10,6 +10,24 @@ const percent = (value) => `${decimal.format(value)}%`;
 const date = (value) => new Date(value).toLocaleString('pt-BR', {
   timeZone: 'America/Sao_Paulo', dateStyle: 'short', timeStyle: 'short',
 });
+const flagImages = import.meta.glob('/node_modules/country-flag-icons/3x2/*.svg', {
+  eager: true, query: '?url&no-inline', import: 'default',
+});
+const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
+const countryCodes = new Map([['taiwan, republic of china', 'TW']]);
+for (let first = 65; first <= 90; first++) {
+  for (let second = 65; second <= 90; second++) {
+    const code = String.fromCharCode(first, second);
+    const name = regionNames.of(code);
+    if (name && name !== code && flagImages[`/node_modules/country-flag-icons/3x2/${code}.svg`]) {
+      countryCodes.set(name.toLowerCase(), code);
+    }
+  }
+}
+const countryFlag = (country) => {
+  const code = countryCodes.get(country.toLowerCase());
+  return flagImages[`/node_modules/country-flag-icons/3x2/${code}.svg`];
+};
 
 export function RankedDeck({ deck, cards }) {
   const entries = deck.cards.map((card) => ({ code: card.card, qty: card.qty }));
@@ -27,21 +45,29 @@ export function RankedDeck({ deck, cards }) {
   );
 }
 
-function DeckDisclosure({ deck, cards }) {
-  const [open, setOpen] = useState(false);
+function DeckDisclosure({ deck, cards, open, onToggle }) {
   const name = cards[deck.leader]?.name ?? deck.leader_name ?? deck.leader;
   return (
-    <details onToggle={(event) => setOpen(event.currentTarget.open)} className="rounded-box border border-line bg-sheet">
-      <summary className="cursor-pointer px-3 py-3 text-data">
-        <span className="font-semibold">{name}</span> <span className="text-ink-3">{deck.leader}</span>
-        <span className="mt-1 block text-meta text-ink-2">{number.format(deck.games)} partidas · {number.format(deck.deck_size)} cartas · Última partida: {date(deck.last_played)} (Brasília)</span>
-      </summary>
-      {open && <div className="border-t border-line p-3"><RankedDeck deck={deck} cards={cards} /></div>}
-    </details>
+    <DeckListRow open={open} onToggle={onToggle}
+      actionLabel={`${open ? 'Fechar' : 'Ver lista'} de ${name} ${deck.leader}`}
+      identity={<div className="min-w-0 flex-1">
+        <LeaderIdentity code={deck.leader} cards={cards} nameOf={() => name}
+          detail={`${deck.leader} · ${number.format(deck.games)} partidas · ${number.format(deck.deck_size)} cartas · Última partida: ${date(deck.last_played)} (Brasília)`} compact />
+      </div>}>
+      <RankedDeck deck={deck} cards={cards} />
+    </DeckListRow>
   );
 }
 
 function PlayerDetails({ player, cards, headingRef }) {
+  const [openDecks, setOpenDecks] = useState(() => new Set());
+  const allOpen = player.decklists.length > 0 && player.decklists.every((_, index) => openDecks.has(index));
+  const toggleDeck = (index) => setOpenDecks((current) => {
+    const next = new Set(current);
+    if (next.has(index)) next.delete(index);
+    else next.add(index);
+    return next;
+  });
   const nameOf = (code) => cards[code]?.name ?? player.top_leaders.find((leader) => leader.leader === code)?.name ?? leaderName(code, cards);
   return (
     <section className="mt-8">
@@ -55,10 +81,15 @@ function PlayerDetails({ player, cards, headingRef }) {
           <td className={cellClass}>{number.format(leader.matches)}</td>
         </tr>)}
       </Table> : <p className="text-data text-ink-2">Nenhum líder informado.</p>}
-      <h3 className="mb-2 mt-5 text-label font-semibold text-ink-2">Decklists ({player.decklists.length})</h3>
-      {player.decklists.length ? <div className="space-y-2">
-        {player.decklists.map((deck, index) => <DeckDisclosure key={`${deck.leader}-${index}`} deck={deck} cards={cards} />)}
-      </div> : <p className="text-data text-ink-2">Nenhuma decklist disponível para este jogador.</p>}
+      <div className="mb-2 mt-5 flex items-center justify-between gap-2">
+        <h3 className="text-label font-semibold text-ink-2">Decklists ({player.decklists.length})</h3>
+        {player.decklists.length > 0 && <button type="button" onClick={() => setOpenDecks(allOpen ? new Set() : new Set(player.decklists.map((_, index) => index)))}
+          className="min-h-11 font-bold text-accent hover:underline">{allOpen ? 'Fechar todas' : 'Abrir todas as listas'}</button>}
+      </div>
+      {player.decklists.length ? <Panel>
+        {player.decklists.map((deck, index) => <DeckDisclosure key={`${deck.leader}-${index}`} deck={deck} cards={cards}
+          open={openDecks.has(index)} onToggle={() => toggleDeck(index)} />)}
+      </Panel> : <p className="text-data text-ink-2">Nenhuma decklist disponível para este jogador.</p>}
     </section>
   );
 }
@@ -82,22 +113,27 @@ export function RankedLeaderboard({ leaderboard, scope, cards }) {
       <Section title={scope === 'global' ? 'Top 20 global' : 'Top 20 Brasil'} aside="Jogadores do simulador">
         {players.length ? <>
           <Table label={scope === 'global' ? 'Ranking global de jogadores' : 'Ranking brasileiro de jogadores'}
-            headings={['Pos.', 'Jogador', 'Líder mais jogado', 'Rating', 'WR', 'V-D', 'Partidas', 'País']}
+            headings={['Pos.', 'Jogador', 'Líder mais jogado', 'Rating', 'WR', 'V-D', 'Partidas', 'País', 'Detalhes']}
             className="min-w-[800px]" fixedPosition>
             {players.map((item) => <tr key={item.player_id}>
               <td className={cellClass}>{item.rank}</td>
               <th scope="row" className={`${cellClass} font-normal`}>
                 <span className="block font-semibold">{item.display_name}</span>
                 <span className="block text-meta text-ink-3">@{item.username}</span>
-                <button type="button" onClick={() => selectPlayer(item.player_id)}
-                  aria-label={`Ver detalhes de ${item.display_name}`} className={`mt-1 ${ds.buttonOutline}`}>Ver detalhes</button>
               </th>
               <td className={cellClass}><LeaderIdentity code={item.leader_most_played} cards={cards} nameOf={nameOf} compact /></td>
               <td className={`${cellClass} whitespace-nowrap`}>{rating.format(item.rating)}</td>
               <td className={`${cellClass} ${rateText(item.win_rate)}`}>{percent(item.win_rate)}</td>
               <td className={`${cellClass} whitespace-nowrap`}>{number.format(item.wins)}-{number.format(item.losses)}</td>
               <td className={cellClass}>{number.format(item.matches)}</td>
-              <td className={`${cellClass} whitespace-nowrap`}>{item.country === 'Brazil' ? 'Brasil' : item.country ?? '—'}</td>
+              <td className={`${cellClass} whitespace-nowrap`}>{item.country
+                ? (countryFlag(item.country)
+                  ? <img src={countryFlag(item.country)} alt={item.country === 'Brazil' ? 'Brasil' : item.country}
+                    title={item.country === 'Brazil' ? 'Brasil' : item.country} className="inline-block h-4 w-6 rounded-sm object-cover" />
+                  : item.country)
+                : '—'}</td>
+              <td className={cellClass}><button type="button" onClick={() => selectPlayer(item.player_id)}
+                aria-label={`Ver detalhes de ${item.display_name}`} className={ds.buttonOutline}>Ver detalhes</button></td>
             </tr>)}
           </Table>
           <p className="mt-2 text-meta text-ink-3">Deslize a tabela para ver todas as colunas.</p>

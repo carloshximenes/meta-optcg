@@ -1,8 +1,7 @@
-import { useRef, useState } from 'react';
-import { cardImage, leaderName, normalizeSearch } from './data.js';
-import { Block, EmptyState, Icon, Section, ds } from './ui.jsx';
+import { useState } from 'react';
+import { leaderName, normalizeSearch } from './data.js';
+import { Block, CardArt, CardStatsTile, EmptyState, Figure, Icon, Section, Tabs, ds } from './ui.jsx';
 import { MatchupMatrix } from './matchup-matrix.jsx';
-import { CardZoom } from './card-zoom.jsx';
 import { LeaderIdentity, LeaderSelector, LeaderTable, Table, cellClass, rateText, rateTone } from './leader-table.jsx';
 
 export { rateTone };
@@ -138,49 +137,13 @@ function LeaderMatchups({ leader, snapshot, leaderCards, nameOf }) {
 
 const signed = (value) => `${value < 0 ? '−' : '+'}${Math.abs(value)}`;
 
-function CardArt({ code, name, cards, className = '' }) {
-  const [error, setError] = useState(false);
-  const base = `block aspect-[600/838] w-full rounded-md ${className}`;
-  if (error) return <span className={`${base} flex items-center justify-center border border-line bg-sheet-2 p-1 text-center text-micro leading-tight text-ink-2 [overflow-wrap:anywhere]`}>{name}</span>;
-  const src = cardImage(code, cards);
-  return <CardZoom src={src} name={name} code={code} className="block w-full cursor-zoom-in">
-    <img src={src} alt={name} loading="lazy" decoding="async" draggable={false}
-      onError={() => setError(true)} className={`${base} select-none bg-sheet-2 object-cover`} />
-  </CardZoom>;
-}
-
 function DeckCards({ deck, leader, cards, nameOf }) {
   return (
     <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-7">
       {deck.c.map((item) => {
         const name = nameOf(item.c);
-        const copies = [1, 2, 3, 4].map((n) => item.q.find(([count]) => count === n)?.[1] ?? 0);
-        const max = Math.max(...copies);
         const usage = percent(item.g, leader.g);
-        return (
-          <li key={item.c} title={`${name} (${item.c}) · em ${usage} dos decks`} className="overflow-hidden rounded-box border border-line bg-sheet transition-colors hover:border-accent">
-            <div className="relative">
-              <CardArt code={item.c} name={name} cards={cards} />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-baseline justify-between gap-1 rounded-b-md bg-black/65 px-1.5 py-1 backdrop-blur-[2px]">
-                <span className="text-ui font-medium leading-none tabular-nums text-white">{usage}</span>
-                <span className="text-meta font-medium leading-none text-white/80">dos decks</span>
-              </div>
-            </div>
-            <div className="px-1.5 pb-1.5 pt-1">
-              <p className="truncate text-meta leading-tight text-ink">{name}</p>
-              <p className="text-meta font-medium leading-tight text-ink-3">{item.c}</p>
-              <div role="img" aria-label={`Cópias por deck: ${item.q.map(([count, decks]) => `${count}× em ${number.format(decks)}`).join(', ')}`}>
-                <div className="mt-1.5 flex h-8 items-end gap-[2px]">
-                  {copies.map((count, i) => <span key={i} className={`flex-1 rounded-t-[2px] ${count === max && max > 0 ? 'bg-accent' : count ? 'bg-accent/32' : 'bg-line'}`}
-                    style={{ height: count ? `${Math.max(count / max * 100, 6)}%` : '2px' }} />)}
-                </div>
-                <div aria-hidden="true" className="mt-0.5 flex gap-[2px] text-meta font-medium leading-none text-ink-3">
-                  {[1, 2, 3, 4].map((n) => <span key={n} className="flex-1 text-center tabular-nums">{n}</span>)}
-                </div>
-              </div>
-            </div>
-          </li>
-        );
+        return <CardStatsTile key={item.c} code={item.c} name={name} cards={cards} usage={usage} usageLabel="dos decks" distribution={item.q} />;
       })}
     </ul>
   );
@@ -303,11 +266,7 @@ export function OplayLeaderPanel({ snapshot, cards, leader, setSelected }) {
           ['Listas', number.format(leader.dl), null, 'registradas'],
           ...(Number.isFinite(leader.tn) ? [['Duração', `${number.format(leader.tn)} turnos`, null, 'em média']] : []),
         ].map(([label, value, rate, detail]) => (
-          <div key={label} className={`${ds.card} px-3 py-2`}>
-            <p className="text-meta text-ink-3">{label}</p>
-            <p className={`mt-1 font-display text-figure tabular-nums ${rate == null ? 'text-ink' : rateText(rate)}`}>{value}</p>
-            <p className="text-meta text-ink-2">{detail}</p>
-          </div>
+          <Figure key={label} label={label} value={value} detail={detail} valueClassName={rate == null ? 'text-ink' : rateText(rate)} />
         ))}
       </div>
       <p className="mt-2 text-meta text-ink-3">Verde: acima de 52% · vermelho: abaixo de 48% · demais: neutro.</p>
@@ -388,24 +347,12 @@ const tabs = [
 
 export function Oplay({ snapshot, cards, edition }) {
   const [selected, setSelected] = useState(() => snapshot?.slice.leaders[0]?.l ?? '');
-  const [tab, setTab] = useState('tier');
-  const tabRefs = useRef([]);
   if (!snapshot) return <EmptyState>Nenhum retrato OPlay disponível ainda.</EmptyState>;
 
   const leader = snapshot.slice.leaders.find((item) => item.l === selected) ?? snapshot.slice.leaders[0];
   const updated = new Date(snapshot.generatedAt).toLocaleString('pt-BR', {
     timeZone: 'America/Sao_Paulo', dateStyle: 'short', timeStyle: 'short',
   });
-  const onTabKeyDown = (event, index) => {
-    const next = event.key === 'ArrowRight' ? (index + 1) % tabs.length
-      : event.key === 'ArrowLeft' ? (index + tabs.length - 1) % tabs.length
-        : event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : null;
-    if (next === null) return;
-    event.preventDefault();
-    setTab(tabs[next].id);
-    tabRefs.current[next]?.focus();
-  };
-
   return (
     <div>
       <h1 className="font-display text-display sm:text-hero">OPlayTCG</h1>
@@ -418,23 +365,10 @@ export function Oplay({ snapshot, cards, edition }) {
         <a href={snapshot.url} className="font-semibold text-accent underline">Ver fonte</a>
       </p>
       {edition && edition !== snapshot.format && <p className="mt-2 text-data text-ink-2">{`A edição selecionada é ${edition}; o retrato é de ${snapshot.format}.`}</p>}
-      <div role="tablist" aria-label="Seções OPlay" className={`mt-5 pt-2 ${ds.tabList}`}>
-        {tabs.map((item, index) => (
-          <button key={item.id} id={`oplay-tab-${item.id}`} type="button" role="tab" aria-selected={tab === item.id}
-            aria-controls={`oplay-panel-${item.id}`} tabIndex={tab === item.id ? 0 : -1}
-            ref={(element) => { tabRefs.current[index] = element; }} onClick={() => setTab(item.id)}
-            onKeyDown={(event) => onTabKeyDown(event, index)}
-            className={ds.tab(tab === item.id)}>{item.label}</button>
-        ))}
-      </div>
-      {tabs.map((item) => (
-        <div key={item.id} id={`oplay-panel-${item.id}`} role="tabpanel" aria-labelledby={`oplay-tab-${item.id}`}
-          hidden={tab !== item.id} tabIndex={tab === item.id ? 0 : undefined}>
-          {tab === item.id && (item.id === 'tier' ? <TierPanel snapshot={snapshot} cards={cards} />
-            : item.id === 'lider' ? <OplayLeaderPanel snapshot={snapshot} cards={cards} leader={leader} setSelected={setSelected} />
-              : <OplayMatchupsPanel snapshot={snapshot} cards={cards} />)}
-        </div>
-      ))}
+      <Tabs tabs={tabs} label="Seções OPlay" idPrefix="oplay" focusPanel renderPanel={(id) =>
+        id === 'tier' ? <TierPanel snapshot={snapshot} cards={cards} />
+          : id === 'lider' ? <OplayLeaderPanel snapshot={snapshot} cards={cards} leader={leader} setSelected={setSelected} />
+            : <OplayMatchupsPanel snapshot={snapshot} cards={cards} />} />
     </div>
   );
 }
