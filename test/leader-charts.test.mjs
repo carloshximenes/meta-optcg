@@ -472,13 +472,53 @@ test('painel por líder usa seções abertas com rótulo e botão de contorno do
   const html = render(oplay.OplayLeaderPanel, {
     snapshot, cards: {}, leader: snapshot.slice.leaders[0], selected: 'OP09-042', setSelected: () => {},
   });
-  assert.equal(html.match(/<details/g)?.length, 1, 'somente o seletor de líder é recolhível');
+  assert.equal(html.match(/<details/g)?.length, 1, 'somente o seletor de líder usa details');
   for (const title of ['Confrontos', 'Cartas nos decks', 'Mão inicial', 'Decks populares', 'Curva mais comum']) {
-    assert.match(html, new RegExp(`<h3 class="[^"]*uppercase[^"]*">${title}`), title);
+    assert.match(html, new RegExp(`<h3 class="[^"]*"><button type="button" aria-expanded="true" aria-controls="[^"]+" class="[^"]*uppercase[^"]*"><span[^>]*bg-accent[^>]*></span>${title}`), title);
   }
   const button = html.match(/<button[^>]*>Exibir todos \(23\)<\/button>/)?.[0];
   assert.ok(button);
   assert.match(button, /rounded-full border border-accent/);
+});
+
+test('seções do líder mostram as cartas com imagem no layout do OPlay', () => {
+  const snapshot = JSON.parse(readFileSync('test/fixtures/oplay.json', 'utf8'));
+  const key = 'fmt|top20|OP09-042';
+  snapshot.decks[key] = {
+    c: [{ c: 'OP09-056', g: 8, q: [[4, 7], [3, 1]] }],
+    d: [{ w: 3, g: 5, u: 2, k: ['OP09-056', 'OP09-056', 'OP09-057'] }],
+  };
+  snapshot.ap[key] = {
+    mi: { n: 10, k: 6, c: [['OP09-056', 3, 0, 5], ['OP09-057', 4, 0, 2]] },
+    cv: [{ t: 1, f: 1, n: 10, o: [['', 4], ['OP09-056', 6]] }, { t: 1, f: 0, n: 10, o: [['OP09-057', 10]] }],
+  };
+  const cards = { 'OP09-056': { name: 'Mr. 2', image: 'OP09-056.webp' }, 'OP09-057': { name: 'Mr. 3' } };
+  const html = render(oplay.OplayLeaderPanel, {
+    snapshot, cards, leader: snapshot.slice.leaders[0], selected: 'OP09-042', setSelected: () => {},
+  });
+  const section = (title) => html.slice(html.indexOf(`</span>${title}`), html.indexOf('</section>', html.indexOf(`</span>${title}`)));
+
+  const deckCards = section('Cartas nos decks');
+  assert.match(deckCards, /<img[^>]*src="https:\/\/img\.egmanevents\.com\/optcg\/OP09-056\.webp"[^>]*alt="Mr\. 2"/);
+  assert.match(deckCards, /bg-black\/65[^>]*>[\s\S]*?80%[\s\S]*?dos decks/);
+  assert.match(deckCards, /aria-label="Cópias por deck: 4× em 7, 3× em 1"/);
+  assert.doesNotMatch(deckCards, /<table/);
+
+  const hand = section('Mão inicial');
+  assert.match(hand, /Mantidas ou buscadas[\s\S]*?alt="Mr\. 2"[\s\S]*?50%[\s\S]*?\+20/);
+  assert.match(hand, /Devolvidas no mulligan[\s\S]*?alt="Mr\. 3"[\s\S]*?20%[\s\S]*?−20/);
+  assert.doesNotMatch(hand, /<table/);
+
+  const decks = section('Decks populares');
+  assert.match(decks, /alt="Mr\. 2"[\s\S]*?>2<\/span>/);
+  assert.match(decks, /alt="Mr\. 3"[\s\S]*?>1<\/span>/);
+  assert.match(decks, /60%/);
+
+  const curve = section('Curva mais comum');
+  assert.match(curve, /T1/);
+  assert.match(curve, /1º[\s\S]*?Sem jogada[\s\S]*?40%[\s\S]*?alt="Mr\. 2"[\s\S]*?60%/);
+  assert.match(curve, /2º[\s\S]*?alt="Mr\. 3"[\s\S]*?100%/);
+  assert.doesNotMatch(curve, /<table/);
 });
 
 test('abas e ordenação OPlay usam abas acopladas e controle segmentado', () => {

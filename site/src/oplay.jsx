@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { leaderName, normalizeSearch } from './data.js';
+import { cardImage, leaderName, normalizeSearch } from './data.js';
 import { Block, ColorDots, EmptyState, Icon, LeaderThumb, Section, ds } from './ui.jsx';
 
 const number = new Intl.NumberFormat('pt-BR');
@@ -183,16 +183,155 @@ function LeaderMatchups({ leader, snapshot, leaderCards, nameOf }) {
   );
 }
 
+const signed = (value) => `${value < 0 ? '−' : '+'}${Math.abs(value)}`;
+
+function CardArt({ code, name, cards, className = '' }) {
+  const [error, setError] = useState(false);
+  const base = `block aspect-[600/838] w-full rounded-md ${className}`;
+  if (error) return <span className={`${base} flex items-center justify-center border border-line bg-sheet-2 p-1 text-center text-micro leading-tight text-ink-2 [overflow-wrap:anywhere]`}>{name}</span>;
+  return <img src={cardImage(code, cards)} alt={name} loading="lazy" decoding="async" draggable={false}
+    onError={() => setError(true)} className={`${base} select-none bg-sheet-2 object-cover`} />;
+}
+
+function DeckCards({ deck, leader, cards, nameOf }) {
+  return (
+    <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-7">
+      {deck.c.map((item) => {
+        const name = nameOf(item.c);
+        const copies = [1, 2, 3, 4].map((n) => item.q.find(([count]) => count === n)?.[1] ?? 0);
+        const max = Math.max(...copies);
+        const usage = percent(item.g, leader.g);
+        return (
+          <li key={item.c} title={`${name} (${item.c}) · em ${usage} dos decks`} className="overflow-hidden rounded-box border border-line bg-sheet transition-colors hover:border-accent">
+            <div className="relative">
+              <CardArt code={item.c} name={name} cards={cards} />
+              <div className="absolute inset-x-0 bottom-0 flex items-baseline justify-between gap-1 rounded-b-md bg-black/65 px-1.5 py-1 backdrop-blur-[2px]">
+                <span className="text-ui font-medium leading-none tabular-nums text-white">{usage}</span>
+                <span className="text-meta font-medium leading-none text-white/80">dos decks</span>
+              </div>
+            </div>
+            <div className="px-1.5 pb-1.5 pt-1">
+              <p className="truncate text-meta leading-tight text-ink">{name}</p>
+              <p className="text-meta font-medium leading-tight text-ink-3">{item.c}</p>
+              <div role="img" aria-label={`Cópias por deck: ${item.q.map(([count, decks]) => `${count}× em ${number.format(decks)}`).join(', ')}`}>
+                <div className="mt-1.5 flex h-8 items-end gap-[2px]">
+                  {copies.map((count, i) => <span key={i} className={`flex-1 rounded-t-[2px] ${count === max && max > 0 ? 'bg-accent' : count ? 'bg-accent/32' : 'bg-line'}`}
+                    style={{ height: count ? `${Math.max(count / max * 100, 6)}%` : '2px' }} />)}
+                </div>
+                <div aria-hidden="true" className="mt-0.5 flex gap-[2px] text-meta font-medium leading-none text-ink-3">
+                  {[1, 2, 3, 4].map((n) => <span key={n} className="flex-1 text-center tabular-nums">{n}</span>)}
+                </div>
+              </div>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function OpeningHand({ hand, cards, nameOf }) {
+  const rows = hand.c.map(([code, initial, , final]) => ({ code, final, delta: hand.n ? Math.round((final - initial) / hand.n * 100) : 0 }));
+  const groups = [
+    ['Mantidas ou buscadas', 'Aparecem mais na mão depois do mulligan e das buscas.', rows.filter((row) => row.delta >= 0).sort((a, b) => b.delta - a.delta), 'border-emerald-400/55 bg-emerald-400/7', 'text-emerald-300'],
+    ['Devolvidas no mulligan', 'Saem da mão com mais frequência ao trocar as cartas.', rows.filter((row) => row.delta < 0).sort((a, b) => a.delta - b.delta), 'border-rose-400/55 bg-rose-400/7', 'text-rose-300'],
+  ].filter(([, , items]) => items.length);
+  return (
+    <>
+      <p className="mb-3 text-meta leading-relaxed text-ink-2">{number.format(hand.n)} mãos registradas · {percent(hand.k, hand.n)} mantidas. Percentual: presença na mão após o mulligan; variação em pontos.</p>
+      <div className="grid gap-3 lg:grid-cols-2">
+        {groups.map(([title, description, items, box, tone]) => (
+          <div key={title} className={`rounded-box border-[1.5px] p-3 ${box}`}>
+            <h4 className={`text-ui font-semibold ${tone}`}>{title}</h4>
+            <p className="text-meta text-ink-3">{description}</p>
+            <ul className="mt-2.5 grid grid-cols-3 gap-2 sm:grid-cols-6">
+              {items.map((item) => (
+                <li key={item.code} title={`${nameOf(item.code)} (${item.code})`} className="min-w-0 text-center">
+                  <CardArt code={item.code} name={nameOf(item.code)} cards={cards} />
+                  <p className="mt-1 text-ui font-medium leading-none tabular-nums text-ink">{percent(item.final, hand.n)}</p>
+                  <p className={`mt-0.5 text-label font-semibold leading-none tabular-nums ${tone}`}>{signed(item.delta)}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
+
+function PopularDecks({ decks, cards, nameOf }) {
+  return (
+    <ul className="space-y-2">
+      {decks.map((item, index) => {
+        const counts = new Map();
+        for (const code of item.k) counts.set(code, (counts.get(code) ?? 0) + 1);
+        return (
+          <li key={index} className="rounded-box border border-line bg-sheet p-2">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-meta">
+              <h4 className="font-medium text-ink">Deck {index + 1}</h4>
+              <span className={`font-semibold ${rateText(ratio(item.w, item.g))}`}>{percent(item.w, item.g)} de vitórias</span>
+              <span className="text-ink-3">{number.format(item.g)} partidas · {number.format(item.u)} jogadores</span>
+              <span className="ml-auto whitespace-nowrap text-ink-3">{item.k.length} cartas</span>
+            </div>
+            <ul className="mt-2 flex flex-wrap gap-1">
+              {[...counts].map(([code, count]) => (
+                <li key={code} title={`${count}× ${nameOf(code)} (${code})`} className="relative w-12">
+                  <CardArt code={code} name={nameOf(code)} cards={cards} />
+                  <span className="absolute -bottom-0.5 -right-0.5 rounded-[4px] bg-sheet-2 px-1 text-meta font-medium tabular-nums text-ink ring-1 ring-line">{count}</span>
+                </li>
+              ))}
+            </ul>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function CurveGrid({ curve, cards, nameOf }) {
+  const turns = [...new Set(curve.map((turn) => turn.t))].sort((a, b) => a - b);
+  const columns = { gridTemplateColumns: `var(--rotulo) repeat(${turns.length}, minmax(0, 1fr))` };
+  return (
+    <div className="overflow-hidden rounded-box border border-line bg-sheet [--rotulo:2.5rem] sm:[--rotulo:5rem]">
+      <div className="grid bg-sheet-2" style={columns} aria-hidden="true">
+        <span />
+        {turns.map((t) => <span key={t} className="border-l border-line py-1.5 text-center text-label font-medium text-ink-2">T{t}</span>)}
+      </div>
+      {[[1, '1º', 'Em primeiro'], [0, '2º', 'Em segundo']].map(([first, short, long]) => (
+        <div key={first} role="group" aria-label={`Curva jogando ${long.toLowerCase()}`} className="grid border-t border-line" style={columns}>
+          <span className="flex min-w-0 flex-col items-center justify-center gap-0.5 px-1 py-2 text-center">
+            <span className="font-display text-rank leading-none text-ink sm:text-title">{short}</span>
+            <span className="hidden text-meta font-medium leading-tight text-ink-3 sm:block">{long}</span>
+          </span>
+          {turns.map((t) => {
+            const turn = curve.find((item) => item.t === t && item.f === first);
+            return (
+              <ul key={t} aria-label={`Turno ${t}`} className="flex min-w-0 flex-wrap content-start justify-center gap-1.5 border-l border-line px-1 py-2">
+                {turn?.o.map(([code, count]) => {
+                  const name = code ? nameOf(code) : 'Sem jogada';
+                  return (
+                    <li key={code || 'none'} title={`T${t}: ${name} · ${percent(count, turn.n)}`} className="relative w-full max-w-[2.75rem] overflow-hidden rounded-md sm:w-[calc(50%-0.1875rem)] sm:max-w-[4.25rem]">
+                      {code ? <CardArt code={code} name={name} cards={cards} />
+                        : <span className="flex aspect-[600/838] w-full items-start justify-center rounded-md border border-dashed border-line px-0.5 pt-1 text-center text-micro font-medium leading-tight text-ink-3 sm:pt-2 sm:text-tiny">Sem jogada</span>}
+                      <span className="absolute inset-x-0 bottom-0 bg-black/65 py-0.5 text-center text-meta font-medium leading-tight tabular-nums text-white backdrop-blur-[2px]">{percent(count, turn.n)}</span>
+                    </li>
+                  );
+                }) ?? <li className="text-meta text-ink-3">—</li>}
+              </ul>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function OplayLeaderPanel({ snapshot, cards, leader, selected, setSelected }) {
   const { leaderCards, nameOf } = leaderInfo(snapshot, cards);
   const key = `fmt|top20|${leader.l}`;
   const deck = snapshot.decks[key];
   const analysis = snapshot.ap[key];
-  const cardsInDeck = (codes) => {
-    const counts = new Map();
-    for (const code of codes) counts.set(code, (counts.get(code) ?? 0) + 1);
-    return [...counts].map(([code, count]) => `${count}× ${nameOf(code)} (${code})`).join(', ');
-  };
   const leaderDetail = (item) => `${item.l} · ${number.format(item.g)} ${item.g === 1 ? 'partida' : 'partidas'} · ${number.format(item.u)} ${item.u === 1 ? 'jogador' : 'jogadores'}`;
   const chooseLeader = (event, code) => {
     const details = event.currentTarget.closest('details');
@@ -240,41 +379,17 @@ export function OplayLeaderPanel({ snapshot, cards, leader, selected, setSelecte
 
       <LeaderMatchups key={leader.l} leader={leader} snapshot={snapshot} leaderCards={leaderCards} nameOf={nameOf} />
       <Block title={`Cartas nos decks (${deck.c.length})`}>
-        <Table label={`Cartas de ${nameOf(leader.l)}`} headings={['Carta', 'Frequência', 'Cópias registradas']} className="min-w-[500px]">
-          {deck.c.map((item) => <tr key={item.c}>
-            <th scope="row" className={`${cellClass} font-normal`}>{nameOf(item.c)} <span className="text-meta text-ink-3">{item.c}</span></th>
-            <td className={cellClass}>{percent(item.g, leader.g)}</td>
-            <td className={cellClass}>{item.q.map(([copies, count]) => `${copies}×: ${number.format(count)}`).join(' · ')}</td>
-          </tr>)}
-        </Table>
+        <DeckCards deck={deck} leader={leader} cards={cards} nameOf={nameOf} />
       </Block>
       <Block title="Mão inicial">
-        <p className="mb-3 text-meta leading-relaxed text-ink-2">{number.format(analysis.mi.n)} mãos registradas · {percent(analysis.mi.k, analysis.mi.n)} mantidas.</p>
-        <Table label={`Mão inicial de ${nameOf(leader.l)}`} headings={['Carta', 'Após mulligan', 'Variação']} className="min-w-[420px]">
-          {analysis.mi.c.map(([code, initial, , final]) => <tr key={code}>
-            <th scope="row" className={`${cellClass} font-normal`}>{nameOf(code)} <span className="text-meta text-ink-3">{code}</span></th>
-            <td className={cellClass}>{percent(final, analysis.mi.n)}</td>
-            <td className={cellClass}>{analysis.mi.n ? `${decimal.format((final - initial) / analysis.mi.n * 100)} p.p.` : '—'}</td>
-          </tr>)}
-        </Table>
+        <OpeningHand hand={analysis.mi} cards={cards} nameOf={nameOf} />
       </Block>
       <Block title={`Decks populares (${deck.d.length})`}>
-        <div className="grid gap-2">{deck.d.map((item, index) => <div key={index} className={`${ds.card} px-3 py-2.5`}>
-          <h4 className="text-ui font-semibold">Deck {index + 1} · <span className={rateText(ratio(item.w, item.g))}>{percent(item.w, item.g)}</span> de vitórias</h4>
-          <p className="mt-1 text-meta text-ink-3">{number.format(item.g)} partidas · {number.format(item.u)} jogadores</p>
-          <p className="mt-2 text-data text-ink-2">{cardsInDeck(item.k)}</p>
-        </div>)}</div>
+        <PopularDecks decks={deck.d} cards={cards} nameOf={nameOf} />
       </Block>
       <Block title="Curva mais comum">
-        <p className="mb-3 text-meta leading-relaxed text-ink-2">Jogadas registradas por turno; as contagens e amostras vêm da fonte.</p>
-        <Table label={`Curva de ${nameOf(leader.l)}`} headings={['Turno', 'Posição', 'Amostra', 'Jogadas']} className="min-w-[600px]">
-          {analysis.cv.map((turn) => <tr key={`${turn.t}-${turn.f}`}>
-            <th scope="row" className={cellClass}>{turn.t}</th>
-            <td className={cellClass}>{turn.f ? 'Primeiro' : 'Segundo'}</td>
-            <td className={cellClass}>{number.format(turn.n)}</td>
-            <td className={cellClass}>{turn.o.map(([code, count]) => `${code ? nameOf(code) : 'Sem jogada'}: ${percent(count, turn.n)}`).join(' · ')}</td>
-          </tr>)}
-        </Table>
+        <p className="mb-3 text-meta leading-relaxed text-ink-2">Cartas mais jogadas em cada turno, indo primeiro e segundo. Percentual sobre os jogos registrados naquele turno.</p>
+        <CurveGrid curve={analysis.cv} cards={cards} nameOf={nameOf} />
       </Block>
     </section>
   );

@@ -1,5 +1,5 @@
 // Componentes visuais reaproveitados pelas páginas.
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 
 /** Estado guardado na URL (#/rota?chave=valor), sem criar entrada nova no histórico. */
 export function useQueryState(key, def) {
@@ -117,14 +117,23 @@ export const ds = {
   sectionTitle: 'text-label font-semibold uppercase tracking-[0.08em] text-ink',
 };
 
-export function Block({ title, aside, children, className = '' }) {
+/** Seção recolhível: o rótulo é um botão com aria-expanded; aberta por padrão. */
+export function Block({ title, aside, children, className = '', defaultOpen = true }) {
+  const [open, setOpen] = useState(defaultOpen);
+  const id = useId();
   return (
     <section className={`mt-8 ${className}`}>
       <div className={ds.sectionHead}>
-        <h3 className={ds.sectionTitle}>{title}</h3>
+        <h3 className="min-w-0">
+          <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}
+            className={`group flex min-h-9 items-center gap-2 text-left ${ds.sectionTitle} hover:text-accent`}>
+            <span aria-hidden="true" className="h-3.5 w-1 shrink-0 rounded-full bg-accent" />{title}
+            <Icon name="down" className={`h-3.5 w-3.5 shrink-0 text-ink-3 transition-transform group-hover:text-accent ${open ? 'rotate-180' : ''}`} />
+          </button>
+        </h3>
         {aside && <span className="ml-auto text-meta text-ink-3">{aside}</span>}
       </div>
-      {children}
+      <div id={id} hidden={!open}>{children}</div>
     </section>
   );
 }

@@ -265,7 +265,7 @@ Every component replicates OPlayTCG's meta-stats page; only the colours are ours
 - **Chips (`ds.chip`):** 26px pills, 11px; active has an orange border and 12% orange tint. Clicking the active chip clears the filter; there is no "All" chip.
 
 ### Sections
-- **Labels (`Block`):** 12px semibold uppercase with 0.08em tracking, a line below and 32px between sections. Content stays open; only optional help ("Como ler os números") and pickers use `<details>`.
+- **Labels (`Block`):** 12px semibold uppercase with 0.08em tracking, a line below and 32px between sections. Sections are accordions (open by default): the label is a button with `aria-expanded`, an accent bar and a rotating chevron. Optional help ("Como ler os números") and pickers use `<details>`. Any card mentioned is shown as its image (OPlay layout), not only its name.
 
 ### Cards / Containers
 - **Corner Style:** 10px (`rounded-box`).

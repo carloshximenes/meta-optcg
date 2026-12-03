@@ -21,7 +21,8 @@ As classes ficam no objeto `ds`, em [`site/src/ui.jsx`](../site/src/ui.jsx). O c
 
 - `rounded-box` (10 px, token `--radius-box`): cartões, painéis, tabelas, campos, seletores e a parte de cima das abas.
 - `rounded-full`: botões, chips e controles segmentados.
-- `rounded-lg` (8 px): miniaturas e imagens de carta.
+- `rounded-lg` (8 px): miniaturas de líder.
+- `rounded-md` (6 px): imagens de carta, como no OPlay.
 - Não use `rounded-xl`.
 
 ## Componentes
@@ -35,19 +36,29 @@ As classes ficam no objeto `ds`, em [`site/src/ui.jsx`](../site/src/ui.jsx). O c
 | Chip de filtro | `ds.chip(on)` | 26 px, `rounded-full`, 11 px; o ativo tem borda no tom de destaque e fundo a 12%; clicar de novo remove o filtro | Favoráveis / Equilibrados / Desfavoráveis |
 | Cartão | `ds.card` | `rounded-box`, borda `line`, fundo `sheet` | Resumos, decks e definições |
 | Controle | `ds.control` | Cartão com borda no tom de destaque ao passar o mouse | Seletor de líder, de edição e do Ranked |
-| Seção | `Block` / `ds.sectionHead` + `ds.sectionTitle` | Título de 12 px/600 em maiúsculas, espaçamento de 0.08em, linha inferior e `pb-1.5`; 32 px entre seções | Confrontos, Cartas nos decks, Mão inicial, Decks populares, Curva mais comum, Como ler os números |
+| Seção | `Block` / `ds.sectionHead` + `ds.sectionTitle` | Barra de destaque de 4×14 px, título de 12 px/600 em maiúsculas, espaçamento de 0.08em, seta, linha inferior e `pb-1.5`; 32 px entre seções; recolhível | Confrontos, Cartas nos decks, Mão inicial, Decks populares, Curva mais comum, Como ler os números |
 
 ### Seções
 
-O OPlay não esconde o conteúdo do líder em blocos recolhíveis: cada seção fica aberta, com um rótulo pequeno em maiúsculas e uma linha embaixo. O texto auxiliar vai à direita do rótulo, em `text-meta text-ink-3`.
+Cada seção é um acordeão, aberto por padrão. O rótulo fica dentro de um `h3` e é um botão com `aria-expanded` e `aria-controls`: barra de destaque, título em maiúsculas e uma seta que gira quando aberta. Ao recolher, o conteúdo recebe `hidden`. O texto auxiliar vai à direita do rótulo, em `text-meta text-ink-3`; omita-o quando o título já for longo, para não apertar o celular.
 
 ```jsx
 <Block title="Confrontos" aside="Resultados contra cada oponente">
   …
 </Block>
+<Block title="Notas" defaultOpen={false}>…</Block>
 ```
 
-Use `<details>` apenas quando o conteúdo for opcional, como “Como ler os números” ou o seletor de líder. Nesse caso, o `summary` usa `ds.sectionTitle`, não um cartão cinza.
+Use `<details>` apenas para conteúdo opcional fora dessas seções, como “Como ler os números” ou o seletor de líder. Nesse caso, o `summary` usa `ds.sectionTitle`, não um cartão cinza.
+
+### Cartas
+
+Quando o texto citar uma carta, mostre a imagem dela (`CardArt` em `oplay.jsx`, com `cardImage` e `alt` igual ao nome). Se a imagem falhar, o nome aparece no lugar. Layouts seguidos do OPlay:
+
+- **Cartas nos decks:** grade de 3 / 4 / 7 colunas; cartão `rounded-box` com a arte em largura total, faixa `bg-black/65` sobre a arte com o percentual (14 px, branco) e “dos decks”; abaixo, nome e código em 11 px e quatro barras de cópias (1–4), com a mais comum em `bg-accent`.
+- **Mão inicial:** duas caixas `rounded-box border-[1.5px]`, verde (“Mantidas ou buscadas”) e vermelha (“Devolvidas no mulligan”), com a borda a 55% e o fundo a 7%; cada carta mostra o percentual após o mulligan e a variação em pontos, colorida.
+- **Decks populares:** miniaturas `w-12` em `flex-wrap`, com o selo de quantidade `bg-sheet-2 ring-1 ring-line` no canto inferior direito.
+- **Curva mais comum:** grade com turnos nas colunas e linhas 1º / 2º; cada célula lista as cartas jogadas, com o percentual sobre a arte; “Sem jogada” é um contorno tracejado.
 
 ### Botões
 
