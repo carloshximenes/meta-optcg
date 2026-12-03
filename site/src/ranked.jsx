@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { dateBR } from './data.js';
 import { EmptyState, Section, ds } from './ui.jsx';
-import { LeaderIdentity, LeaderTable, Table, cellClass, rateText } from './leader-table.jsx';
+import { LeaderIdentity, LeaderSelector, LeaderTable, Table, cellClass, rateText } from './leader-table.jsx';
 import { MatchupMatrix } from './matchup-matrix.jsx';
 import { RankedLeaderboard } from './ranked-leaderboard.jsx';
 
@@ -61,13 +61,9 @@ function SimulatorRanked({ snapshot, cards }) {
       </Section>
 
       <Section title="Confrontos por líder" aside="Todos os líderes disponíveis">
-        <label className="flex max-w-md flex-col gap-1 text-label font-medium text-ink-2">
-          Escolha um líder
-          <select value={leader.leader} onChange={(event) => { setSelected(event.target.value); setShowAll(false); }}
-            className={`min-h-11 px-3 text-label ${ds.control}`}>
-            {ordered.map((item) => <option key={item.leader} value={item.leader}>{nameOf(item.leader)} · {item.leader} · {number.format(item.total_games)} partidas</option>)}
-          </select>
-        </label>
+        <LeaderSelector options={ordered.map((item) => ({
+          code: item.leader, detail: `${item.leader} · ${number.format(item.total_games)} ${item.total_games === 1 ? 'partida' : 'partidas'}`,
+        }))} selected={leader.leader} onSelect={(code) => { setSelected(code); setShowAll(false); }} cards={cards} nameOf={nameOf} />
         <div aria-label={`Resumo de ${nameOf(leader.leader)}`} className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
           {[
             ['Vitórias', leader.overall_wr, leader.total_games],

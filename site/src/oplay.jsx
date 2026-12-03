@@ -3,7 +3,7 @@ import { cardImage, leaderName, normalizeSearch } from './data.js';
 import { Block, EmptyState, Icon, Section, ds } from './ui.jsx';
 import { MatchupMatrix } from './matchup-matrix.jsx';
 import { CardZoom } from './card-zoom.jsx';
-import { LeaderIdentity, LeaderTable, Table, cellClass, rateText, rateTone } from './leader-table.jsx';
+import { LeaderIdentity, LeaderSelector, LeaderTable, Table, cellClass, rateText, rateTone } from './leader-table.jsx';
 
 export { rateTone };
 
@@ -283,38 +283,17 @@ function CurveGrid({ curve, cards, nameOf }) {
   );
 }
 
-export function OplayLeaderPanel({ snapshot, cards, leader, selected, setSelected }) {
+export function OplayLeaderPanel({ snapshot, cards, leader, setSelected }) {
   const { leaderCards, nameOf } = leaderInfo(snapshot, cards);
   const key = `fmt|top20|${leader.l}`;
   const deck = snapshot.decks[key];
   const analysis = snapshot.ap[key];
   const leaderDetail = (item) => `${item.l} · ${number.format(item.g)} ${item.g === 1 ? 'partida' : 'partidas'} · ${number.format(item.u)} ${item.u === 1 ? 'jogador' : 'jogadores'}`;
-  const chooseLeader = (event, code) => {
-    const details = event.currentTarget.closest('details');
-    setSelected(code);
-    if (details) {
-      details.open = false;
-      details.querySelector('summary')?.focus();
-    }
-  };
-
   return (
     <section aria-label="Por líder" className="mt-4">
-      <p className="mb-1 text-label font-medium text-ink-2">Escolha um líder</p>
-      <details className={`relative max-w-md ${ds.control}`}>
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2" aria-label={`Escolher líder: ${nameOf(leader.l)} · ${leaderDetail(leader)}`}>
-          <LeaderIdentity code={leader.l} cards={leaderCards} image={snapshot.cards[leader.l]?.image} nameOf={nameOf} detail={leaderDetail(leader)} compact />
-          <Icon name="down" className="h-4 w-4 shrink-0 text-ink-3" />
-        </summary>
-        <div role="group" aria-label="Líderes disponíveis" className="max-h-80 overflow-y-auto border-t border-line p-1">
-          {snapshot.slice.leaders.map((item) => (
-            <button key={item.l} type="button" aria-pressed={selected === item.l} onClick={(event) => chooseLeader(event, item.l)}
-              className={`flex w-full min-h-11 items-center rounded-lg px-2 py-1 text-left hover:bg-sheet-2 ${selected === item.l ? 'bg-sheet-2' : ''}`}>
-              <LeaderIdentity code={item.l} cards={leaderCards} image={snapshot.cards[item.l]?.image} nameOf={nameOf} detail={leaderDetail(item)} compact />
-            </button>
-          ))}
-        </div>
-      </details>
+      <LeaderSelector options={snapshot.slice.leaders.map((item) => ({
+        code: item.l, detail: leaderDetail(item), image: snapshot.cards[item.l]?.image,
+      }))} selected={leader.l} onSelect={setSelected} cards={leaderCards} nameOf={nameOf} />
       <div aria-label={`Resumo de ${nameOf(leader.l)}`} className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
         {[
           ['Vitórias', percent(leader.w, leader.g), ratio(leader.w, leader.g), `${number.format(leader.g)} partidas`],
@@ -452,7 +431,7 @@ export function Oplay({ snapshot, cards, edition }) {
         <div key={item.id} id={`oplay-panel-${item.id}`} role="tabpanel" aria-labelledby={`oplay-tab-${item.id}`}
           hidden={tab !== item.id} tabIndex={tab === item.id ? 0 : undefined}>
           {tab === item.id && (item.id === 'tier' ? <TierPanel snapshot={snapshot} cards={cards} />
-            : item.id === 'lider' ? <OplayLeaderPanel snapshot={snapshot} cards={cards} leader={leader} selected={selected} setSelected={setSelected} />
+            : item.id === 'lider' ? <OplayLeaderPanel snapshot={snapshot} cards={cards} leader={leader} setSelected={setSelected} />
               : <OplayMatchupsPanel snapshot={snapshot} cards={cards} />)}
         </div>
       ))}

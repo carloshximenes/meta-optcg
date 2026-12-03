@@ -1,4 +1,4 @@
-import { ColorDots, Icon, LeaderThumb, Link } from './ui.jsx';
+import { ColorDots, Icon, LeaderThumb, Link, ds } from './ui.jsx';
 
 const tableClass = 'w-full text-left text-data tabular-nums';
 const headClass = 'whitespace-nowrap border-b border-line bg-sheet-2 px-3 py-2 text-label font-medium text-ink-2';
@@ -33,6 +33,38 @@ export function LeaderIdentity({ code, cards, nameOf, image, compact = false, de
       {to ? <Link to={to} className="min-w-0 hover:underline">{identity}</Link> : identity}
       {favorite && <span aria-label="Favorito"><Icon name="star" filled className="h-4 w-4 shrink-0 text-accent" /></span>}
     </span>
+  );
+}
+
+export function LeaderSelector({ options, selected, onSelect, cards, nameOf }) {
+  const current = options.find((item) => item.code === selected);
+  const chooseLeader = (event, code) => {
+    const details = event.currentTarget.closest('details');
+    onSelect(code);
+    if (details) {
+      details.open = false;
+      details.querySelector('summary')?.focus();
+    }
+  };
+
+  return (
+    <>
+      <p className="mb-1 text-label font-medium text-ink-2">Escolha um líder</p>
+      <details className={`relative max-w-md ${ds.control}`}>
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2" aria-label={`Escolher líder: ${nameOf(current.code)} · ${current.detail}`}>
+          <LeaderIdentity code={current.code} cards={cards} image={current.image} nameOf={nameOf} detail={current.detail} compact />
+          <Icon name="down" className="h-4 w-4 shrink-0 text-ink-3" />
+        </summary>
+        <div role="group" aria-label="Líderes disponíveis" className="max-h-80 overflow-y-auto border-t border-line p-1">
+          {options.map((item) => (
+            <button key={item.code} type="button" aria-pressed={selected === item.code} onClick={(event) => chooseLeader(event, item.code)}
+              className={`flex w-full min-h-11 items-center rounded-lg px-2 py-1 text-left hover:bg-sheet-2 ${selected === item.code ? 'bg-sheet-2' : ''}`}>
+              <LeaderIdentity code={item.code} cards={cards} image={item.image} nameOf={nameOf} detail={item.detail} compact />
+            </button>
+          ))}
+        </div>
+      </details>
+    </>
   );
 }
 

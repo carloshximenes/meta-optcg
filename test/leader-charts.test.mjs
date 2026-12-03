@@ -60,10 +60,17 @@ test('ranking de jogadores separa Global e Brasil e exibe decklist com líder e 
   const brazil = render(rankedLeaderboard.RankedLeaderboard, { leaderboard: snapshot, scope: 'brazil', cards });
   assert.match(brazil, /Jogador Brasil/);
   assert.doesNotMatch(brazil, /Jogador Global/);
-  const details = render(rankedLeaderboard.RankedDeck, { deck: player.decklists[0], cards });
+  const deckCards = { ...cards, 'EB06-001': { ...cards['EB06-001'], category: 'Character', cost: 2, counter: 1000 } };
+  const details = render(rankedLeaderboard.RankedDeck, { deck: player.decklists[0], cards: deckCards });
   assert.match(details, /OP01-001/);
   assert.match(details, /EB06-001/);
   assert.match(details, /4xEB06-001/);
+  assert.match(details, /Curva de custo/);
+  assert.match(details, /Cores/);
+  assert.match(details, /Tipos/);
+  assert.match(details, /Counter/);
+  assert.match(details, />4<\/span>[\s\S]*?>\+1000<\/span>/);
+  assert.doesNotMatch(details, />Verm\.<\/span>/);
   assert.match(page, /8 partidas/);
 });
 
@@ -85,6 +92,14 @@ test('Ranked exibe top 20 e consulta individual sem inventar rating ou amostras'
   assert.match(html, /Top 20/);
   assert.match(html, /Escolha um líder/);
   assert.match(html, /Líder 21/);
+  const selector = html.match(/<details[^>]*>[\s\S]*?<\/details>/)?.[0];
+  assert.ok(selector);
+  assert.match(selector, /<summary[^>]*aria-label="Escolher líder: Líder 1 · OP01-001 · 100 partidas"/);
+  assert.match(selector, /<img[^>]*OP01-001/);
+  assert.match(selector, /aria-label="Líderes disponíveis"/);
+  assert.match(selector, /<button[^>]*aria-pressed="true"[^>]*>[\s\S]*?Líder 1/);
+  assert.match(selector, /<button[^>]*aria-pressed="false"[^>]*>[\s\S]*?Líder 21/);
+  assert.doesNotMatch(html, /<select/);
   assert.match(html, /Mobile/);
   assert.match(html, /7 partidas/);
   assert.match(html, /Data de extração/);

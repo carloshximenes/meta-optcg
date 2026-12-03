@@ -37,6 +37,8 @@ A data de extração do ranking é independente da data dos confrontos. O rating
 as posições e as partidas exibidas pertencem ao ranking de jogadores; não são
 estatísticas do ranking de líderes. Cada deck informa suas próprias partidas e
 data da última utilização. A lista estruturada de cartas não inclui o líder,
-que é apresentado separadamente a partir do código informado pela fonte.
+que é apresentado separadamente a partir do código informado pela fonte. As
+decklists mostram a mesma curva de custo, cores, tipos e counters das listas de
+torneios, sem contar o líder nessas estatísticas.
 Para atualizar, substitua o JSON fornecido e execute os testes e o build;
 não há coleta automática.

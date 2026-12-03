@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { leaderName } from './data.js';
-import { DeckGrid, Section, ds } from './ui.jsx';
+import { DeckGrid, DeckStats, Section, ds } from './ui.jsx';
 import { LeaderIdentity, Table, cellClass, rateText } from './leader-table.jsx';
 
 const number = new Intl.NumberFormat('pt-BR');
@@ -18,6 +18,7 @@ export function RankedDeck({ deck, cards }) {
   return (
     <div className="space-y-4">
       <DeckGrid deck={list} leader={deck.leader} cards={cards} />
+      <DeckStats deck={list} leader={deck.leader} cards={cards} />
       <details>
         <summary className="cursor-pointer text-label font-medium text-accent">Código da decklist</summary>
         <pre className="mt-2 overflow-x-auto rounded-box border border-line bg-paper p-3 text-meta text-ink-2">{deck.deck_code}</pre>
