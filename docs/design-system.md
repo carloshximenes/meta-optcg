@@ -17,6 +17,10 @@ As classes ficam no objeto `ds`, em [`site/src/ui.jsx`](../site/src/ui.jsx). O c
 | `--text-faint` | `ink-3` |
 | `--accent` | `accent` |
 
+## Largura
+
+Cabeçalho, conteúdo e rodapé usam `mx-auto max-w-[1452px]`, a mesma largura máxima do OPlay, para caber a matriz e as tabelas largas.
+
 ## Raios
 
 - `rounded-box` (10 px, token `--radius-box`): cartões, painéis, tabelas, campos, seletores e a parte de cima das abas.
@@ -59,6 +63,17 @@ Quando o texto citar uma carta, mostre a imagem dela (`CardArt` em `oplay.jsx`, 
 - **Mão inicial:** duas caixas `rounded-box border-[1.5px]`, verde (“Mantidas ou buscadas”) e vermelha (“Devolvidas no mulligan”), com a borda a 55% e o fundo a 7%; cada carta mostra o percentual após o mulligan e a variação em pontos, colorida.
 - **Decks populares:** miniaturas `w-12` em `flex-wrap`, com o selo de quantidade `bg-sheet-2 ring-1 ring-line` no canto inferior direito.
 - **Curva mais comum:** grade com turnos nas colunas e linhas 1º / 2º; cada célula lista as cartas jogadas, com o percentual sobre a arte; “Sem jogada” é um contorno tracejado.
+
+### Matriz de confrontos
+
+`OplayMatchupsPanel` em `oplay.jsx` segue a matriz do OPlay:
+
+- **Tabela:** `border-separate border-spacing-[2px]`; células `min-w-[90px] rounded-md py-[9px]` com a taxa (22 px, negrito), o bloco 1º / 2º (rótulo 10 px, valor 12 px, entre bordas a 8%) e as partidas (11 px).
+- **Líderes:** só a miniatura (`LeaderThumb h-12 w-12`) com o código embaixo, como no Ranked; o nome fica em `sr-only` e `title`. A primeira coluna é fixa ao rolar.
+- **Cores:** fundo `color-mix` do verde `#34d399` ou vermelho `#fb7185` com `sheet-2`, em 13 / 24 / 34% nas faixas 35, 42, 47, 53, 58 e 65%; de 47% a 53% é neutro (`ink` a 10%); menos de 20 partidas fica sem cor e com o número apagado.
+- **Mesmo líder:** mostra **50%**, fundo hachurado e a divisão de 1º / 2º; nunca “Mirror” ou “Espelho”.
+- **Contra o top N:** última coluna com `border-l-2`, taxa colorida, barra de desvio a partir de 50% e partidas; usa o valor da fonte (“vs top 12”) e, sem ele, soma os confrontos sem o espelho.
+- **Legenda:** cartão no topo com “Como ler uma célula”, “Escala de cores” e “Células especiais”; no celular vira o botão “Como ler a matriz”.
 
 ### Botões
 

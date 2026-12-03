@@ -17,7 +17,6 @@ export function rateTone(value, matrix = false) {
 }
 
 const rateText = (value) => ({ positive: 'text-emerald-300', negative: 'text-rose-300', neutral: 'text-ink' })[rateTone(value)];
-const rateBackground = (value, matrix = true) => ({ positive: 'bg-green-900/35', negative: 'bg-red-900/35', neutral: 'bg-sheet-2' })[rateTone(value, matrix)];
 const ratio = (numerator, denominator) => denominator > 0 ? numerator / denominator * 100 : null;
 
 export function filterMatchups(matchups, filter) {
@@ -395,6 +394,102 @@ export function OplayLeaderPanel({ snapshot, cards, leader, selected, setSelecte
   );
 }
 
+const WIN = '#34d399';
+const LOSS = '#fb7185';
+const mix = (color, amount) => `color-mix(in srgb, ${color} ${amount}%, var(--color-sheet-2))`;
+const scale = [
+  [35, mix(LOSS, 34)], [42, mix(LOSS, 24)], [47, mix(LOSS, 13)], [53, mix('var(--color-ink)', 10)],
+  [58, mix(WIN, 13)], [65, mix(WIN, 24)], [Infinity, mix(WIN, 34)],
+];
+const tint = (rate) => scale.find(([limit]) => rate < limit)[1];
+const divider = 'color-mix(in srgb, var(--color-ink) 8%, transparent)';
+const mirrorPattern = 'repeating-linear-gradient(-45deg, color-mix(in srgb, var(--color-ink) 7%, transparent) 0 1px, transparent 1px 7px)';
+const toNumber = (value) => Number(String(value).replace(/[^\d]/g, ''));
+
+export function parseMatrixCell(value) {
+  const lines = value.split('\n');
+  const mirror = lines[0] === 'Mirror';
+  const rate = mirror ? 50 : /^\d+(?:[.,]\d+)?%$/.test(lines[0]) ? Number(lines[0].slice(0, -1).replace(',', '.')) : null;
+  const first = lines[lines.indexOf('1st') + 1];
+  const second = lines[lines.indexOf('2nd') + 1];
+  const games = lines.length > 5 ? toNumber(lines.at(-1)) : null;
+  return { mirror, rate, label: mirror ? '50%' : lines[0], first: lines.includes('1st') ? first : null, second: lines.includes('2nd') ? second : null, games };
+}
+
+function MatrixCell({ cell, small = false }) {
+  return (
+    <>
+      <span className={`flex items-center justify-center font-semibold leading-none tabular-nums ${small ? 'h-[26px] text-title' : 'h-7 text-figure'} ${cell.games != null && cell.games < 20 ? 'text-ink-3' : 'text-ink'}`}>{cell.label}</span>
+      {cell.first != null && <span className="block px-2">
+        <span className="grid grid-cols-[repeat(2,minmax(min-content,1fr))] border-y text-center" style={{ borderColor: divider }}>
+          {[['1º', cell.first], ['2º', cell.second]].map(([label, value], index) => (
+            <span key={label} className={`flex flex-col items-center justify-center ${small ? 'h-7 gap-[3px]' : 'h-8 gap-1'}`} style={index ? undefined : { borderRight: `1px solid ${divider}` }}>
+              <span className={`block font-semibold leading-none text-ink-3 ${small ? 'text-micro' : 'text-tiny'}`}>{label}</span>
+              <span className={`block whitespace-nowrap leading-none tabular-nums text-ink ${small ? 'text-meta' : 'text-label'}`}>{value}</span>
+            </span>
+          ))}
+        </span>
+      </span>}
+      {cell.games != null && <span className={`flex items-center justify-center leading-none tabular-nums text-ink ${small ? 'h-[18px] text-tiny' : 'h-5 text-meta'}`}>{number.format(cell.games)}</span>}
+    </>
+  );
+}
+
+function MatrixLegend() {
+  const [open, setOpen] = useState(false);
+  const step = (index) => <span className="inline-flex h-[13px] w-[13px] shrink-0 items-center justify-center rounded-full border border-accent/60 text-micro font-bold leading-none text-accent">{index}</span>;
+  return (
+    <aside aria-label="Legenda da matriz" className="mb-3 overflow-hidden rounded-box border border-line bg-sheet px-3 py-2">
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex w-full items-center justify-between gap-2 py-0.5 text-label font-medium text-ink-2 sm:hidden">
+        Como ler a matriz<Icon name="down" className={`h-3.5 w-3.5 transition-transform ${open ? 'rotate-180' : ''}`} />
+      </button>
+      <div className={`${open ? 'flex' : 'hidden'} mt-2 flex-wrap items-start gap-x-5 gap-y-3 sm:mt-0 sm:flex`}>
+        <div className="flex items-center gap-3">
+          <span aria-hidden="true" className="block w-24 shrink-0 overflow-hidden rounded-md py-[9px]" style={{ backgroundColor: tint(64) }}>
+            <MatrixCell cell={{ label: '64%', first: '71%', second: '58%', games: 42 }} small />
+          </span>
+          <span>
+            <span className="mb-1.5 block text-meta font-semibold leading-none text-ink-2">Como ler uma célula</span>
+            <ul className="space-y-[5px] text-meta leading-[14px] text-ink-2">
+              <li className="flex items-center gap-1.5">{step(1)}Taxa de vitória da linha contra a coluna</li>
+              <li className="flex items-center gap-1.5">{step(2)}Indo primeiro e indo segundo</li>
+              <li className="flex items-center gap-1.5">{step(3)}Partidas por trás desses números</li>
+            </ul>
+          </span>
+        </div>
+        <div className="border-line sm:border-l sm:pl-5">
+          <span className="mb-1.5 block text-meta font-semibold leading-none text-ink-2">Escala de cores</span>
+          <span className="flex">{scale.map(([limit, color]) => <span key={limit} className="block h-[15px] w-[30px] first:rounded-l-[3px] last:rounded-r-[3px]" style={{ backgroundColor: color }} />)}</span>
+          <span aria-hidden="true" className="ml-[30px] mt-1 flex text-micro leading-none tabular-nums text-ink-3">
+            {scale.slice(0, -1).map(([limit]) => <span key={limit} className="block w-[30px] -translate-x-1/2 text-center">{limit}%</span>)}
+          </span>
+          <span className="sr-only">Vermelho abaixo de 47%, neutro de 47% a 53%, verde acima de 53%; quanto mais forte, maior a diferença.</span>
+        </div>
+        <div className="border-line sm:border-l sm:pl-5">
+          <span className="mb-1.5 block text-meta font-semibold leading-none text-ink-2">Células especiais</span>
+          <ul className="space-y-[5px] text-meta leading-[14px] text-ink-2">
+            <li className="flex items-center gap-2"><span className="block h-[15px] w-[26px] shrink-0 rounded-[3px]" style={{ backgroundColor: tint(50) }} />Equilibrado (47% a 53%): é um resultado, não uma célula vazia</li>
+            <li className="flex items-center gap-2"><span className="block h-[15px] w-[26px] shrink-0 rounded-[3px] bg-sheet-2" />Menos de 20 partidas: sem cor e número apagado</li>
+            <li className="flex items-center gap-2"><span className="block h-[15px] w-[26px] shrink-0 rounded-[3px] border border-line" style={{ backgroundImage: mirrorPattern }} />Mesmo líder: 50%, com a divisão de primeiro e segundo</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+  );
+}
+
+function MatrixLeader({ code, cards, nameOf, scope }) {
+  return (
+    <th scope={scope} title={`${nameOf(code)} ${code}`} className={`rounded-md bg-sheet px-1 py-1.5 text-center font-medium ${scope === 'row' ? 'sticky left-0 z-10' : ''}`}>
+      <span className="flex flex-col items-center gap-1">
+        <LeaderThumb code={code} cards={cards} size="h-12 w-12" />
+        <span aria-hidden="true" className="whitespace-nowrap text-tiny leading-none text-ink-3">{code}</span>
+        <span className="sr-only">{nameOf(code)} {code}</span>
+      </span>
+    </th>
+  );
+}
+
 export function OplayMatchupsPanel({ snapshot, cards }) {
   const { matrix } = snapshot;
   const { leaderCards, nameOf } = leaderInfo(snapshot, cards);
@@ -405,41 +500,65 @@ export function OplayMatchupsPanel({ snapshot, cards }) {
   const sortedCodes = sort === 'rate'
     ? [...leaderCodes].sort((a, b) => (rates.get(b) ?? -1) - (rates.get(a) ?? -1))
     : leaderCodes;
-  const columns = [...sortedCodes.filter((code) => matrix[0].includes(code)), ...matrix[0].slice(1).filter((code) => !leaderCodes.includes(code))];
+  const totalIndex = matrix[0].findIndex((code) => /^vs top/i.test(code));
+  const columns = [...sortedCodes.filter((code) => matrix[0].includes(code)), ...matrix[0].slice(1).filter((code, index) => index + 1 !== totalIndex && !leaderCodes.includes(code))];
   const sortedRows = sortedCodes.map((code) => rows.find((row) => row[0] === code));
+  const versusTop = (code) => {
+    const [sourceRate, sourceGames] = (totalIndex > 0 ? rows.find((row) => row[0] === code)?.[totalIndex] ?? '' : '').split('\n');
+    if (/%$/.test(sourceRate ?? '') && sourceGames) return { g: toNumber(sourceGames), rate: Number(sourceRate.slice(0, -1)) };
+    const leader = snapshot.slice.leaders.find((item) => item.l === code);
+    const games = leader?.m.filter((item) => item.o !== code && columns.includes(item.o)) ?? [];
+    const g = games.reduce((sum, item) => sum + item.g, 0);
+    return { g, rate: ratio(games.reduce((sum, item) => sum + item.w, 0), g) };
+  };
   return (
-    <Section title="Confrontos" aside="Os 12 líderes mais jogados">
-      <p className="mb-3 text-meta leading-relaxed text-ink-2">Taxa de vitória do líder da linha contra o líder da coluna. A ordenação considera apenas os 12 líderes desta matriz. Verde acima de 53%, vermelho abaixo de 47%; demais valores neutros.</p>
+    <Section title="Confrontos" aside={`Os ${leaderCodes.length} líderes mais jogados`}>
+      <MatrixLegend />
       <div role="group" aria-label="Ordenar matriz" className={`mb-3 ${ds.segmented}`}>
         {[['played', 'Mais jogados'], ['rate', 'Melhor taxa de vitória']].map(([value, label]) => (
           <button key={value} type="button" aria-pressed={sort === value} onClick={() => setSort(value)}
             className={ds.segment(sort === value)}>{label}</button>
         ))}
       </div>
-      <div role="region" aria-label="Matriz de confrontos OPlay" tabIndex={0} className="relative overflow-x-auto rounded-box border border-line bg-sheet">
-        <table className={`${tableClass} min-w-[1250px] border-collapse`}>
-          <caption className="sr-only">Matriz de confrontos OPlay</caption>
-          <thead><tr>{[matrix[0][0], ...columns].map((value, index) => (
-            <th key={value} scope="col" className={`${headClass} ${index === 0 ? 'sticky left-0 z-10' : ''}`}>
-              {index === 0 ? 'Líder / contra' : leaderCards[value]
-                ? <LeaderIdentity code={value} snapshot={snapshot} leaderCards={leaderCards} nameOf={nameOf} compact />
-                : value}
+      <div role="region" aria-label="Matriz de confrontos OPlay" tabIndex={0} className="relative overflow-x-auto rounded-box border border-line bg-sheet p-1">
+        <table className="w-full border-separate border-spacing-[2px] text-meta">
+          <caption className="sr-only">Taxa de vitória dos líderes das linhas contra os líderes das colunas</caption>
+          <thead><tr>
+            <th scope="col" className="sticky left-0 z-20 bg-sheet p-0 align-bottom">
+              <span className="relative m-0.5 block h-[92px] min-w-[86px] overflow-hidden rounded-lg border border-line">
+                <span aria-hidden="true" className="absolute inset-0" style={{ background: 'linear-gradient(to top right, color-mix(in srgb, var(--color-accent) 16%, var(--color-sheet)) 49.5%, var(--color-line) 49.5% 50.5%, var(--color-sheet-2) 50.5%)' }} />
+                <span className="absolute right-1.5 top-2 whitespace-nowrap text-meta font-bold text-ink-2">Oponente →</span>
+                <span className="absolute bottom-2 left-1.5 whitespace-nowrap text-meta font-bold text-accent">↓ Líder</span>
+              </span>
             </th>
-          ))}</tr></thead>
-          <tbody>{sortedRows.map((row) => <tr key={row[0]}>
-            <th scope="row" className={`${cellClass} sticky left-0 z-10 bg-sheet font-normal`}>
-              <LeaderIdentity code={row[0]} snapshot={snapshot} leaderCards={leaderCards} nameOf={nameOf} compact />
-            </th>
-            {columns.map((column) => {
-              const value = row[matrix[0].indexOf(column)];
-              const lines = value.split('\n');
-              const rate = /^\d+(?:[.,]\d+)?%$/.test(lines[0]) ? Number(lines[0].slice(0, -1).replace(',', '.')) : null;
-              return <td key={column} className={`${cellClass} min-w-24 text-center ${rateBackground(rate)}`}>
-                <span className="font-semibold">{lines[0] === 'Mirror' ? 'Espelho' : lines[0]}</span>
-                {lines.length > 1 && <span className="block whitespace-nowrap text-meta text-ink-3">{lines.slice(1).map((line) => line === '1st' ? '1º' : line === '2nd' ? '2º' : line).join(' ')}</span>}
-              </td>;
-            })}
-          </tr>)}</tbody>
+            {columns.map((code) => <MatrixLeader key={code} code={code} cards={leaderCards} nameOf={nameOf} scope="col" />)}
+            <th scope="col" className="whitespace-nowrap px-2 align-bottom text-tiny font-semibold text-ink-2">Contra o top {leaderCodes.length}</th>
+          </tr></thead>
+          <tbody>{sortedRows.map((row) => {
+            const total = versusTop(row[0]);
+            const tone = rateTone(total.rate);
+            const color = tone === 'positive' ? WIN : tone === 'negative' ? LOSS : 'var(--color-ink-2)';
+            return <tr key={row[0]}>
+              <MatrixLeader code={row[0]} cards={leaderCards} nameOf={nameOf} scope="row" />
+              {columns.map((column) => {
+                const cell = parseMatrixCell(row[matrix[0].indexOf(column)] ?? '');
+                const few = cell.games != null && cell.games < 20;
+                const background = cell.mirror ? { backgroundImage: mirrorPattern } : { backgroundColor: cell.rate == null || few ? 'var(--color-sheet-2)' : tint(cell.rate) };
+                const label = `${nameOf(row[0])} contra ${nameOf(column)}: ${cell.label}${cell.first != null ? `, 1º ${cell.first}, 2º ${cell.second}` : ''}${cell.games != null ? `, ${number.format(cell.games)} partidas` : ''}`;
+                return <td key={column} aria-label={label} title={label} style={background} className="min-w-[90px] overflow-hidden rounded-md px-0 py-[9px] align-middle">
+                  <MatrixCell cell={cell} />
+                </td>;
+              })}
+              <td aria-label={`${nameOf(row[0])} contra o top ${leaderCodes.length}: ${total.rate == null ? '—' : percent(total.rate, 100)}, ${number.format(total.g)} partidas`} className="min-w-20 border-l-2 border-line px-2.5 text-center align-middle">
+                <span className="block text-title font-semibold leading-none tabular-nums" style={{ color }}>{total.rate == null ? '—' : `${Math.round(total.rate)}%`}</span>
+                <span aria-hidden="true" className="relative mx-auto mt-2 block h-1.5 w-full rounded-full bg-ink/12">
+                  <span className="absolute left-1/2 top-[-2px] h-2.5 w-px bg-ink-3" />
+                  {total.rate != null && <span className="absolute top-0 h-full rounded-full" style={{ backgroundColor: color, left: total.rate >= 50 ? '50%' : `${50 - Math.min((50 - total.rate) * 2, 50)}%`, width: `${Math.min(Math.abs(total.rate - 50) * 2, 50)}%` }} />}
+                </span>
+                <span className="mt-1.5 block text-meta leading-none tabular-nums text-ink-3">{number.format(total.g)}</span>
+              </td>
+            </tr>;
+          })}</tbody>
         </table>
       </div>
       <p className="mt-2 text-meta text-ink-3">Deslize para ver a matriz.</p>

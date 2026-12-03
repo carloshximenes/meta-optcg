@@ -155,21 +155,47 @@ test('OPlay usa verde e vermelho nas faixas de vitória e preserva valores neutr
   assert.equal(oplay.rateTone(46, true), 'negative');
 });
 
-test('matriz OPlay identifica líderes nas linhas e colunas e destaca os resultados', () => {
+test('matriz OPlay segue as células do OPlay com miniatura, código e 50% no espelho', () => {
   const snapshot = JSON.parse(readFileSync('test/fixtures/oplay.json', 'utf8'));
-  assert.equal(typeof oplay.OplayMatchupsPanel, 'function');
+  snapshot.matrix = [
+    ['Opponent\nPlayer', 'OP09-042', 'OP18-060', 'vs top 2'],
+    ['OP09-042', 'Mirror\n1st\n65%\n2nd\n35%\n5,568', '63%\n1st\n69%\n2nd\n56%\n10,417', '52%\n62,739'],
+    ['OP18-060', '37%\n1st\n44%\n2nd\n31%\n10,417', '51%\n1st\n50%\n2nd\n52%\n15', ''],
+  ];
+  snapshot.slice.leaders[0].m = [{ o: 'OP09-042', g: 20, w: 10 }, { o: 'OP18-060', g: 100, w: 63 }];
+  snapshot.slice.leaders[1].m = [{ o: 'OP09-042', g: 100, w: 37 }];
   const html = render(oplay.OplayMatchupsPanel, {
-    snapshot, cards: { 'OP09-042': { colors: ['Blue'] }, 'OP18-060': { colors: ['Purple'] } },
+    snapshot, cards: { 'OP09-042': { name: 'Buggy', colors: ['Blue'] }, 'OP18-060': { name: 'Gunko', colors: ['Purple'] } },
   });
-  assert.match(html, /scope="col"[^>]*>[\s\S]*?OP09-042/);
-  assert.match(html, /scope="row"[^>]*>[\s\S]*?OP18-060/);
-  assert.match(html, /images\/leaders\/squares\/OP09-042\.webp/);
-  assert.match(html, /background:#5aa6f2/);
-  assert.match(html, /background:#aa7bfe/);
-  assert.match(html, /bg-green-900\/35/);
-  assert.match(html, /bg-red-900\/35/);
+  const head = html.match(/<th scope="col"[^>]*>(?:(?!<\/th>)[\s\S])*OP09-042\.webp[\s\S]*?<\/th>/)?.[0];
+  assert.ok(head);
+  assert.match(head, /images\/leaders\/squares\/OP09-042\.webp/);
+  assert.match(head, /aria-hidden="true"[^>]*>OP09-042<\/span>/);
+  assert.match(head, /sr-only">Buggy OP09-042/);
+  assert.doesNotMatch(html, /background:#5aa6f2/, 'sem bolinhas de cor na matriz');
+  assert.doesNotMatch(html, /Mirror|Espelho/);
+  const mirror = html.match(/<td[^>]*repeating-linear-gradient[\s\S]*?<\/td>/)?.[0];
+  assert.ok(mirror);
+  assert.match(mirror, />50%</);
+  assert.match(mirror, /65%[\s\S]*35%[\s\S]*5\.568/);
+  assert.match(html, /aria-label="Buggy contra Saint Gunko: 63%, 1º 69%, 2º 56%, 10\.417 partidas"[^>]*color-mix\(in srgb, #34d399 24%/);
+  assert.match(html, /aria-label="Saint Gunko contra Buggy: 37%[^"]*"[^>]*color-mix\(in srgb, #fb7185 24%/);
+  assert.match(html, /aria-label="Saint Gunko contra Saint Gunko: 51%[^"]*15 partidas"[^>]*background-color:var\(--color-sheet-2\)/);
+  assert.match(html, /Contra o top 2/);
+  assert.match(html, /aria-label="Buggy contra o top 2: 52%, 62\.739 partidas"/);
+  assert.match(html, /aria-label="Saint Gunko contra o top 2: 37%, 100 partidas"/);
+  assert.doesNotMatch(html, /vs top 2\.webp/);
+  assert.match(html, /Como ler uma célula/);
+  assert.match(html, /Escala de cores/);
+  assert.match(html, /Células especiais/);
   assert.match(html, /Mais jogados/);
   assert.match(html, /Melhor taxa de vitória/);
+});
+
+test('layout usa a largura máxima do OPlay', () => {
+  const app = readFileSync(new URL('../site/src/App.jsx', import.meta.url), 'utf8');
+  assert.doesNotMatch(app, /max-w-6xl/);
+  assert.equal(app.match(/max-w-\[1452px\]/g)?.length, 3);
 });
 
 test('OPlay identifica quando o formato do retrato difere da edição selecionada', () => {

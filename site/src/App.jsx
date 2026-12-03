@@ -73,7 +73,7 @@ function Header({ edition, editions, page }) {
   };
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-paper">
-      <div className="mx-auto flex h-14 max-w-6xl items-center gap-6 px-4">
+      <div className="mx-auto flex h-14 max-w-[1452px] items-center gap-6 px-4">
         <Link to={`/${edition ?? ''}`} className="font-display text-display" aria-label="Meta OPTCG, início">
           Meta <span className="text-accent">OPTCG</span>
         </Link>
@@ -249,8 +249,8 @@ export default function App() {
   return (
     <>
       <Header edition={edition} editions={editions ?? []} page={route.page} />
-      <main className="mx-auto max-w-6xl px-4 pb-28 pt-5 md:pb-16 md:pt-7">{body}</main>
-      <footer className="mx-auto max-w-6xl border-t border-line px-4 pb-24 pt-4 text-data leading-relaxed text-ink-2 md:pb-6">
+      <main className="mx-auto max-w-[1452px] px-4 pb-28 pt-5 md:pb-16 md:pt-7">{body}</main>
+      <footer className="mx-auto max-w-[1452px] border-t border-line px-4 pb-24 pt-4 text-data leading-relaxed text-ink-2 md:pb-6">
         Dados de torneios: <a className="font-semibold underline" href="https://deckbuilder.egmanevents.com">Egman Deck Builder</a>, conferidos de hora em hora.
         Imagens das cartas © Bandai. Site de fãs, sem vínculo oficial.
       </footer>
