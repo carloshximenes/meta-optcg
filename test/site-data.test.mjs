@@ -53,6 +53,42 @@ test('buildSiteData sem dados gera lista vazia', () => {
   assert.deepEqual(buildSiteData(mkdtempSync(join(tmpdir(), 'vazio-')), out).editions, []);
 });
 
+test('publica retrato OPlay separadamente e preserva todos os seus dados', () => {
+  const data = dataDir();
+  const out = mkdtempSync(join(tmpdir(), 'site-'));
+  mkdirSync(join(data, 'oplay'), { recursive: true });
+  const snapshot = JSON.parse(readFileSync(join(ROOT, 'test/fixtures/oplay.json'), 'utf8'));
+  writeFileSync(join(data, 'oplay', 'latest.json'), JSON.stringify(snapshot));
+  buildSiteData(data, out);
+  assert.deepEqual(JSON.parse(readFileSync(join(out, 'oplay.json'), 'utf8')), snapshot);
+  assert.equal(JSON.parse(readFileSync(join(out, 'OP18.json'), 'utf8')).tournaments.length, 2);
+});
+
+test('recusa retrato OPlay incompleto', () => {
+  const data = mkdtempSync(join(tmpdir(), 'oplay-'));
+  mkdirSync(join(data, 'oplay'), { recursive: true });
+  writeFileSync(join(data, 'oplay', 'latest.json'), JSON.stringify({ format: 'OP18', slice: {} }));
+  assert.throws(() => buildSiteData(data, mkdtempSync(join(tmpdir(), 'site-'))), /oplay/i);
+});
+
+test('recusa retrato OPlay com detalhes de deck incompletos', () => {
+  const data = mkdtempSync(join(tmpdir(), 'oplay-'));
+  mkdirSync(join(data, 'oplay'), { recursive: true });
+  const snapshot = JSON.parse(readFileSync(join(ROOT, 'test/fixtures/oplay.json'), 'utf8'));
+  delete snapshot.decks['fmt|top20|OP09-042'].c;
+  writeFileSync(join(data, 'oplay', 'latest.json'), JSON.stringify(snapshot));
+  assert.throws(() => buildSiteData(data, mkdtempSync(join(tmpdir(), 'site-'))), /oplay/i);
+});
+
+test('recusa tier list OPlay que omite um líder do retrato', () => {
+  const data = mkdtempSync(join(tmpdir(), 'oplay-'));
+  mkdirSync(join(data, 'oplay'), { recursive: true });
+  const snapshot = JSON.parse(readFileSync(join(ROOT, 'test/fixtures/oplay.json'), 'utf8'));
+  snapshot.tier.pop();
+  writeFileSync(join(data, 'oplay', 'latest.json'), JSON.stringify(snapshot));
+  assert.throws(() => buildSiteData(data, mkdtempSync(join(tmpdir(), 'site-'))), /oplay/i);
+});
+
 test('publica levantamentos Ranked por data sem misturá-los aos torneios', () => {
   const data = dataDir();
   const out = mkdtempSync(join(tmpdir(), 'site-'));

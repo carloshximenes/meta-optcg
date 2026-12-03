@@ -18,6 +18,7 @@ De hora em hora (8h às 23h, horário de Brasília), o GitHub Actions:
 | `data/OP18/stats.json` | Por líder: participações, Top 32/16/8/4, títulos, conversão e lista consenso |
 | `data/OP18/meta.sqlite` | Tudo acima em tabelas (abra com [DB Browser for SQLite](https://sqlitebrowser.org) ou similar) |
 | `data/cards.json` | Código, nome, categoria, cor e imagem de cada carta (compartilhado entre edições) |
+| `data/oplay/latest.json` | Retrato mais recente do OPlayTCG: líderes, confrontos, decks e análises |
 
 ### Como ler as estatísticas
 
@@ -84,6 +85,16 @@ O site (React + Tailwind, pasta `site/`) é publicado no GitHub Pages depois de 
 - **Torneios:** lista com filtro por tipo e página de cada torneio (top cut, líderes jogados, Top 8/16/32 com as decklists).
 - **Líderes:** ranking ordenável (participações, Top 32/16/8/4, títulos, conversão) e página de cada líder com a lista consenso e todas as decklists dele no top, da melhor colocação para baixo.
 - **Ranked:** top 10 e confrontos do simulador, com histórico por formato e data. Esses dados não entram nas estatísticas de torneios; o padrão para adicionar levantamentos está em [docs/ranked.md](docs/ranked.md).
+- **OPlay:** tier list, resumo e confrontos ilustrados por líder e matriz ordenável dos 12 líderes da fonte, separados do Ranked e dos torneios. A página identifica o formato, os filtros e a data da fonte.
+
+O retrato OPlay é **manual** e não possui atualização agendada neste projeto. Ele
+usa o formato vigente da fonte, Ranked e Top 20%, e substitui o retrato anterior
+em `data/oplay/latest.json`. O arquivo preserva os dados carregados pela fonte,
+além da tier list e matriz exibidas no momento da coleta. O build valida o
+retrato e publica `oplay.json`; pushes de usuário com alterações em `data/oplay/`
+na branch principal também disparam a publicação do site. Os testes de acesso direto aos endpoints
+no GitHub Actions retornaram HTTP 403, portanto um futuro agendamento requer
+acesso automatizado autorizado pelo OPlay.
 
 Rodar localmente: `cd site && npm install && npm run dev` (lê os dados de `../data`).
 

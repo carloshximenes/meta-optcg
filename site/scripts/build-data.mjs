@@ -8,6 +8,57 @@ import { coverage } from '../../src/stats.mjs';
 
 const readJson = (f) => JSON.parse(readFileSync(f, 'utf8'));
 
+function loadOplay(dataDir, used) {
+  const path = join(dataDir, 'oplay', 'latest.json');
+  if (!existsSync(path)) return null;
+  const snapshot = readJson(path);
+  const { slice, decks, ap, tier, matrix } = snapshot;
+  const nonnegative = (n) => typeof n === 'number' && Number.isFinite(n) && n >= 0;
+  const validLeader = (leader) => {
+    if (!leader || typeof leader.l !== 'string' || !leader.l || !Array.isArray(leader.m)
+      || ![leader.g, leader.w, leader.u, leader.gf, leader.wf, leader.dl].every(nonnegative)
+      || leader.w > leader.g || leader.gf > leader.g || leader.wf > leader.gf
+      || leader.m.some((matchup) => !matchup || typeof matchup.o !== 'string'
+        || ![matchup.g, matchup.w, matchup.gf, matchup.wf].every(nonnegative))) return false;
+    const key = `fmt|top20|${leader.l}`;
+    const deck = decks?.[key];
+    const details = ap?.[key];
+    return Array.isArray(deck?.c) && Array.isArray(deck.d)
+      && deck.c.every((card) => card && typeof card.c === 'string' && nonnegative(card.g)
+        && Array.isArray(card.q) && card.q.every((pair) => Array.isArray(pair) && pair.length === 2 && pair.every(nonnegative)))
+      && deck.d.every((item) => item && Array.isArray(item.k) && item.k.every((code) => typeof code === 'string')
+        && [item.g, item.u, item.w].every(nonnegative))
+      && Array.isArray(details?.cv) && details.cv.every((turn) => turn && [turn.t, turn.f, turn.n].every(nonnegative)
+        && Array.isArray(turn.o) && turn.o.every((pair) => Array.isArray(pair) && typeof pair[0] === 'string' && nonnegative(pair[1])))
+      && [details.mi?.n, details.mi?.k].every(nonnegative) && Array.isArray(details.mi.c)
+      && details.mi.c.every((card) => Array.isArray(card) && typeof card[0] === 'string' && card.slice(1).length >= 3 && card.slice(1).every(nonnegative));
+  };
+  if (!snapshot.format || snapshot.source !== 'OPlayTCG' || snapshot.scope !== 'top20'
+    || !snapshot.url || !Number.isFinite(Date.parse(snapshot.generatedAt))
+    || !Number.isFinite(slice?.n) || slice.n <= 0 || !Array.isArray(slice.leaders) || !slice.leaders.length
+    || !decks || !ap || !snapshot.cards || !Array.isArray(tier) || tier.length < 2
+    || !Array.isArray(matrix) || matrix.length < 2 || !Array.isArray(matrix[0])
+    || matrix.some((row) => !Array.isArray(row) || row.length !== matrix[0].length)
+    || slice.leaders.some((leader) => !validLeader(leader))
+    || new Set(slice.leaders.map((leader) => leader.l)).size !== slice.leaders.length
+    || tier.some((row) => !row || !Array.isArray(row.cells) || !Array.isArray(row.images))) {
+    throw new Error(`Retrato OPlay inválido ou incompleto: ${path}`);
+  }
+  const tierCodes = tier.slice(1).filter((row) => row.cells.length > 1)
+    .map((row) => row.images[0]?.src?.match(/((?:OP|ST|EB|P)-?\d+-\d+)\.webp/i)?.[1]);
+  if (tierCodes.length !== slice.leaders.length || new Set(tierCodes).size !== tierCodes.length
+    || slice.leaders.some((leader) => !tierCodes.includes(leader.l))
+    || tier.slice(1).some((row) => row.cells.length !== 1 && row.cells.length !== 10)) {
+    throw new Error(`Tier list OPlay inválida ou incompleta: ${path}`);
+  }
+  for (const leader of slice.leaders) {
+    used.add(leader.l);
+    for (const matchup of leader.m) if (matchup.o) used.add(matchup.o);
+    for (const card of decks[`fmt|top20|${leader.l}`].c ?? []) if (card.c) used.add(card.c);
+  }
+  return snapshot;
+}
+
 function loadRanked(dataDir, used) {
   const root = join(dataDir, 'ranked');
   if (!existsSync(root)) return [];
@@ -80,6 +131,7 @@ export function buildSiteData(dataDir, outDir) {
   const used = new Set();
   const editions = [];
   const ranked = loadRanked(dataDir, used);
+  const oplay = loadOplay(dataDir, used);
 
   const dirs = existsSync(dataDir)
     ? readdirSync(dataDir, { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(join(dataDir, d.name, 'tournaments')))
@@ -124,6 +176,7 @@ export function buildSiteData(dataDir, outDir) {
   }
   writeFileSync(join(outDir, 'cards.json'), JSON.stringify(cards));
   writeFileSync(join(outDir, 'ranked.json'), JSON.stringify(ranked));
+  writeFileSync(join(outDir, 'oplay.json'), JSON.stringify(oplay));
 
   const ordered = editions.sort((a, b) => b.lastDate.localeCompare(a.lastDate) || b.format.localeCompare(a.format)).map((e) => e.format);
   writeFileSync(join(outDir, 'editions.json'), JSON.stringify(ordered));

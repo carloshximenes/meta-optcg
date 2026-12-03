@@ -59,6 +59,7 @@ export function useFavorites() {
 const ICONS = {
   meta: <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />,
   ranked: <><path d="M4 20h16M6 20v-6h4v6M10 20V8h4v12M14 20v-9h4v9" /><path d="m10 4 2-2 2 2" /></>,
+  oplay: <><circle cx="12" cy="12" r="9" /><path d="M9 8v8l6-4-6-4Z" /></>,
   torneios: (
     <>
       <path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" />

@@ -5,11 +5,12 @@ import React from '../site/node_modules/react/index.js';
 import { renderToStaticMarkup } from '../site/node_modules/react-dom/server.node.js';
 import { readFileSync } from 'node:fs';
 
-let server, pages, ui;
+let server, pages, ui, oplay;
 before(async () => {
   server = await createServer({ configFile: 'site/vite.config.js', root: 'site', server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' });
   pages = await server.ssrLoadModule('/src/pages.jsx');
   ui = await server.ssrLoadModule('/src/ui.jsx');
+  oplay = await server.ssrLoadModule('/src/oplay.jsx');
   globalThis.window = { location: { hash: '' } };
   globalThis.localStorage = { getItem: () => '["OP01-001"]' };
 });
@@ -32,6 +33,87 @@ const tournament = {
 const data = { stats: { leaders, format: 'OP18', consensus: {} }, tournaments: [tournament], lastDate: '2026-01-01' };
 const render = (component, props) => renderToStaticMarkup(React.createElement(component, props));
 
+test('OPlay começa na tier list com abas acessíveis e sem dados JSON na interface', () => {
+  assert.equal(typeof pages.Oplay, 'function');
+  const snapshot = JSON.parse(readFileSync('test/fixtures/oplay.json', 'utf8'));
+  const html = render(pages.Oplay, { snapshot, cards: { 'OP09-042': { colors: ['Blue'] } } });
+  assert.match(html, /OPlayTCG/);
+  assert.match(html, /Top 20%/i);
+  assert.match(html, /role="tablist"/);
+  assert.match(html, /role="tab"[^>]*aria-selected="true"[^>]*>Tier list/);
+  assert.match(html, /role="tab"[^>]*aria-selected="false"[^>]*>Por líder/);
+  assert.match(html, /role="tab"[^>]*aria-selected="false"[^>]*>Confrontos/);
+  assert.match(html, /role="tabpanel"/);
+  assert.match(html, /id="oplay-panel-lider"[^>]*hidden/);
+  assert.match(html, /id="oplay-panel-confrontos"[^>]*hidden/);
+  assert.match(html, /Buggy/);
+  assert.match(html, /OP09-042/);
+  assert.match(html, /images\/leaders\/squares\/OP09-042\.webp/);
+  assert.match(html, /background:#5aa6f2/);
+  assert.match(html, /60%/);
+  assert.doesNotMatch(html, /Baixar dados completos|Dados completos do líder|data\/oplay\.json/);
+});
+
+test('OPlay mostra imagens, cores e contagem correta dos confrontos por líder', () => {
+  const snapshot = JSON.parse(readFileSync('test/fixtures/oplay.json', 'utf8'));
+  assert.equal(typeof oplay.OplayLeaderPanel, 'function');
+  const html = render(oplay.OplayLeaderPanel, {
+    snapshot, cards: { 'OP09-042': { colors: ['Blue'] }, 'OP18-060': { colors: ['Purple'] } },
+    leader: snapshot.slice.leaders[0], selected: 'OP09-042', setSelected: () => {},
+  });
+  assert.match(html, /Confrontos do líder \(2\)/);
+  assert.match(html, /aria-label="Resumo de Buggy"/);
+  assert.match(html, /aria-label="Confrontos em destaque de Buggy"/);
+  assert.match(html, /<img[^>]+OP09-042[^>]+alt="Buggy"/);
+  assert.match(html, /<img[^>]+P-122\.webp[^>]+alt="Ace &amp; Sabo &amp; Luffy"/);
+  const matchups = html.match(/Confrontos do líder \(2\)[\s\S]*?<\/details>/)?.[0];
+  assert.ok(matchups);
+  assert.match(matchups, /Espelho<\/td><td[^>]*>2<\/td>/);
+  assert.match(matchups, /P-122\.webp/);
+  assert.match(matchups, /background:#ef5a55/);
+  assert.match(html, /Mão inicial/);
+  assert.match(html, /Decks populares/);
+  assert.match(html, /Curva mais comum/);
+  assert.doesNotMatch(html, /Dados completos do líder|JSON/);
+});
+
+test('OPlay usa verde e vermelho nas faixas de vitória e preserva valores neutros', () => {
+  assert.equal(typeof oplay.rateTone, 'function');
+  assert.equal(oplay.rateTone(52.1), 'positive');
+  assert.equal(oplay.rateTone(52), 'neutral');
+  assert.equal(oplay.rateTone(48), 'neutral');
+  assert.equal(oplay.rateTone(47.9), 'negative');
+  assert.equal(oplay.rateTone(null), 'neutral');
+  assert.equal(oplay.rateTone(54, true), 'positive');
+  assert.equal(oplay.rateTone(53, true), 'neutral');
+  assert.equal(oplay.rateTone(47, true), 'neutral');
+  assert.equal(oplay.rateTone(46, true), 'negative');
+});
+
+test('matriz OPlay identifica líderes nas linhas e colunas e destaca os resultados', () => {
+  const snapshot = JSON.parse(readFileSync('test/fixtures/oplay.json', 'utf8'));
+  assert.equal(typeof oplay.OplayMatchupsPanel, 'function');
+  const html = render(oplay.OplayMatchupsPanel, {
+    snapshot, cards: { 'OP09-042': { colors: ['Blue'] }, 'OP18-060': { colors: ['Purple'] } },
+  });
+  assert.match(html, /scope="col"[^>]*>[\s\S]*?OP09-042/);
+  assert.match(html, /scope="row"[^>]*>[\s\S]*?OP18-060/);
+  assert.match(html, /images\/leaders\/squares\/OP09-042\.webp/);
+  assert.match(html, /background:#5aa6f2/);
+  assert.match(html, /background:#aa7bfe/);
+  assert.match(html, /bg-green-900\/35/);
+  assert.match(html, /bg-red-900\/35/);
+  assert.match(html, /Mais jogados/);
+  assert.match(html, /Melhor taxa de vitória/);
+});
+
+test('OPlay identifica quando o formato do retrato difere da edição selecionada', () => {
+  const snapshot = JSON.parse(readFileSync('test/fixtures/oplay.json', 'utf8'));
+  const html = render(pages.Oplay, { snapshot, cards: {}, edition: 'OP17' });
+  assert.match(html, /edição selecionada é OP17/i);
+  assert.match(html, /retrato é de OP18/i);
+});
+
 test('Ranked mostra o levantamento mais recente e preserva a matriz por linha', () => {
   assert.equal(typeof pages.Ranked, 'function');
   const snapshot = JSON.parse(readFileSync('data/ranked/OP18/2026-11-26.json', 'utf8'));
@@ -47,6 +129,8 @@ test('Ranked mostra o levantamento mais recente e preserva a matriz por linha', 
   assert.ok(html.indexOf('>WR</th>') < html.indexOf('>Partidas</th>'));
   assert.match(html, /scope="row"/);
   assert.match(html, /scope="col"/);
+  assert.match(html, /aria-label="Matriz de confrontos Ranked"[^>]*class="relative /);
+  assert.match(html, /aria-label="Tabela do ranking Ranked"[^>]*class="relative /);
 });
 
 test('Ranked informa quando não há levantamentos', () => {

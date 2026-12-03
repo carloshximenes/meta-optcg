@@ -52,7 +52,7 @@ export function Ranked({ snapshots, cards }) {
       </div>
 
       <Section title="Top 10 do simulador" aside={`${current.format} · ${dateBR(current.date)}`}>
-        <div role="region" aria-label="Tabela do ranking Ranked" tabIndex={0} className="overflow-x-auto rounded-xl border border-line bg-sheet">
+        <div role="region" aria-label="Tabela do ranking Ranked" tabIndex={0} className="relative overflow-x-auto rounded-xl border border-line bg-sheet">
           <table className="w-full min-w-[690px] text-left text-sm tabular-nums">
             <caption className="sr-only">Ranking de líderes do simulador</caption>
             <thead className="border-b border-line bg-sheet-2 text-xs text-ink-2">
@@ -106,7 +106,7 @@ export function Ranked({ snapshots, cards }) {
           </ul>
           <p className="mt-2 text-xs text-ink-3">Deslize para ver os confrontos.</p>
         </aside>
-        <div role="region" aria-label="Matriz de confrontos Ranked" tabIndex={0} className="overflow-x-auto rounded-xl border border-line bg-sheet">
+        <div role="region" aria-label="Matriz de confrontos Ranked" tabIndex={0} className="relative overflow-x-auto rounded-xl border border-line bg-sheet">
           <table className="w-full border-collapse text-left text-xs tabular-nums">
             <caption className="sr-only">Taxa de vitória dos líderes das linhas contra os líderes das colunas</caption>
             <thead>

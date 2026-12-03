@@ -1,0 +1,45 @@
+{
+  "format": "OP18",
+  "source": "OPlayTCG",
+  "scope": "top20",
+  "url": "https://oplaytcg.com/en/meta-stats?scope=top20&dias=formato",
+  "generatedAt": "2026-12-02T11:00:18.742Z",
+  "slice": {
+    "n": 10,
+    "leaders": [
+      { "l": "OP09-042", "g": 10, "w": 6, "u": 2, "gf": 5, "wf": 3, "dl": 1,
+        "m": [
+          { "o": "OP09-042", "g": 4, "w": 2, "gf": 2, "wf": 1 },
+          { "o": "P-122", "g": 2, "w": 1, "gf": 1, "wf": 1 }
+        ] },
+      { "l": "OP18-060", "g": 5, "w": 2, "u": 1, "gf": 2, "wf": 1, "dl": 1, "m": [] }
+    ]
+  },
+  "decks": {
+    "fmt|top20|OP09-042": { "c": [], "d": [] },
+    "fmt|top20|OP18-060": { "c": [], "d": [] }
+  },
+  "ap": {
+    "fmt|top20|OP09-042": { "cv": [], "mi": { "n": 0, "k": 0, "c": [] } },
+    "fmt|top20|OP18-060": { "cv": [], "mi": { "n": 0, "k": 0, "c": [] } }
+  },
+  "cards": {
+    "P-122": {
+      "n": "Ace & Sabo & Luffy",
+      "c": ["Red"],
+      "image": "https://cards.oplaytcg.com/PROMO/en/small/P-122.webp?v=1786238976"
+    }
+  },
+  "tier": [
+    { "cells": ["#", "Leader", "Games", "W-L", "Players", "Win rate", "1st", "2nd", "Adjusted", "Play rate"], "images": [] },
+    { "cells": ["1", "BuggyOP09-042", "10", "6-4", "2", "60%", "60%", "60%", "60%", "50%"],
+      "images": [{ "src": "https://cards.oplaytcg.com/OP09/en/thumb/OP09-042.webp", "alt": "Buggy" }] },
+    { "cells": ["2", "Saint GunkoOP18-060", "5", "2-3", "1", "40%", "50%", "33%", "40%", "25%"],
+      "images": [{ "src": "https://cards.oplaytcg.com/OP18/en/thumb/OP18-060.webp", "alt": "Saint Gunko" }] }
+  ],
+  "matrix": [
+    ["Leader", "OP09-042", "OP18-060"],
+    ["OP09-042", "Mirror", "60%"],
+    ["OP18-060", "40%", "Mirror"]
+  ]
+}
