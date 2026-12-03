@@ -34,6 +34,9 @@ jobs:
       - name: Instalar dependências
         run: npm ci
 
+      - name: Instalar dependências do site
+        run: npm ci --prefix site
+
       - name: Cache do Chromium (Playwright)
         id: pw-cache
         uses: actions/cache@v5
