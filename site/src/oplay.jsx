@@ -1,23 +1,14 @@
 import { useRef, useState } from 'react';
 import { cardImage, leaderName, normalizeSearch } from './data.js';
-import { Block, ColorDots, EmptyState, Icon, LeaderThumb, Section, ds } from './ui.jsx';
+import { Block, EmptyState, Icon, Section, ds } from './ui.jsx';
 import { MatchupMatrix } from './matchup-matrix.jsx';
+import { LeaderIdentity, LeaderTable, Table, cellClass, rateText, rateTone } from './leader-table.jsx';
+
+export { rateTone };
 
 const number = new Intl.NumberFormat('pt-BR');
 const decimal = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
 const percent = (numerator, denominator) => denominator > 0 ? `${decimal.format(numerator / denominator * 100)}%` : '—';
-const tableClass = 'w-full text-left text-data tabular-nums';
-const headClass = 'whitespace-nowrap border-b border-line bg-sheet-2 px-3 py-2 text-label font-medium text-ink-2';
-const cellClass = 'border-b border-line px-3 py-2';
-const colorsPt = { Red: 'vermelho', Green: 'verde', Blue: 'azul', Purple: 'roxo', Black: 'preto', Yellow: 'amarelo' };
-
-export function rateTone(value, matrix = false) {
-  if (typeof value !== 'number' || !Number.isFinite(value)) return 'neutral';
-  const margin = matrix ? 3 : 2;
-  return value > 50 + margin ? 'positive' : value < 50 - margin ? 'negative' : 'neutral';
-}
-
-const rateText = (value) => ({ positive: 'text-emerald-300', negative: 'text-rose-300', neutral: 'text-ink' })[rateTone(value)];
 const ratio = (numerator, denominator) => denominator > 0 ? numerator / denominator * 100 : null;
 
 export function filterMatchups(matchups, filter) {
@@ -41,39 +32,6 @@ function leaderInfo(snapshot, cards) {
   const nameOf = (code) => leaderCards[code]?.name ?? snapshot.cards[code]?.n ?? leaderName(code, cards);
   return { leaderCards, nameOf };
 }
-
-function LeaderIdentity({ code, snapshot, leaderCards, nameOf, compact = false, detail = code }) {
-  const colors = leaderCards[code]?.colors ?? [];
-  const sourceImage = snapshot.cards[code]?.image;
-  return (
-    <span className="inline-flex items-center gap-2 text-left">
-      {sourceImage ? (
-        <img src={sourceImage} alt="" loading="lazy" className={`${compact ? 'h-10 w-10' : 'h-12 w-12'} shrink-0 rounded-lg border border-line bg-sheet-2 object-cover object-[50%_22%]`} />
-      ) : <LeaderThumb code={code} cards={leaderCards} size={compact ? 'h-10 w-10' : 'h-12 w-12'} />}
-      <span className="min-w-0">
-        <span className="flex items-center gap-1.5 font-semibold">
-          <ColorDots code={code} cards={leaderCards} />
-          {colors.length > 0 && <span className="sr-only">Cores: {colors.map((color) => colorsPt[color] ?? color).join(', ')}. </span>}
-          <span>{nameOf(code)}</span>
-        </span>
-        <span className="block text-meta font-normal text-ink-3">{detail}</span>
-      </span>
-    </span>
-  );
-}
-
-function Table({ label, headings, children, className = '' }) {
-  return (
-    <div role="region" aria-label={label} tabIndex={0} className="relative overflow-x-auto rounded-box border border-line bg-sheet">
-      <table className={`${tableClass} ${className}`}>
-        <caption className="sr-only">{label}</caption>
-        <thead><tr>{headings.map((heading) => <th key={heading} scope="col" className={headClass}>{heading}</th>)}</tr></thead>
-        <tbody>{children}</tbody>
-      </table>
-    </div>
-  );
-}
-
 
 const tierCode = (row) => row.images[0]?.src.match(/((?:OP|ST|EB|P)-?\d+-\d+)\.webp/i)?.[1];
 
@@ -114,27 +72,21 @@ function TierPanel({ snapshot, cards }) {
           </span>
         </label>
       </search>
-      {rows.length ? <Table label="Tier list OPlay" headings={['Pos.', 'Líder', 'Partidas', 'V-D', 'Jogadores', 'Vitórias', '1º', '2º', 'Ajustada', 'Uso']} className="min-w-[760px]">
-        {rows.map((row, index) => {
-          if (row.cells.length === 1) return <tr key={index}><th scope="rowgroup" colSpan={10} className="bg-sheet-2 px-3 py-2 text-left text-label font-semibold">{groupName(row.cells[0])}</th></tr>;
+      {rows.length ? <LeaderTable label="Tier list OPlay" headings={['Pos.', 'Líder', 'Partidas', 'V-D', 'Jogadores', 'Vitórias', '1º', '2º', 'Ajustada', 'Uso']} className="min-w-[760px]"
+        cards={leaderCards} nameOf={nameOf}
+        rows={rows.map((row) => {
+          if (row.cells.length === 1) return { group: groupName(row.cells[0]) };
           const code = tierCode(row);
-          return (
-            <tr key={code ?? index}>
-              <td className={`${cellClass} text-data`}>{row.cells[0]}</td>
-              <th scope="row" className={`${cellClass} text-data font-normal`}>
-                <LeaderIdentity code={code} snapshot={snapshot} leaderCards={leaderCards} nameOf={nameOf} compact />
-              </th>
-              {row.cells.slice(2).map((value, i) => {
-                const parts = i >= 3 && i <= 5 ? value.match(/^(\d+(?:[.,]\d+)?%)(.*)$/) : null;
-                return <td key={i} className={`${cellClass} whitespace-nowrap text-data`}>
-                  {parts ? <><span className={rateText(parseFloat(parts[1].replace(',', '.')))}>{parts[1]}</span>{parts[2] && <span className={`${i === 3 ? 'ml-1 text-meta' : 'block text-meta leading-tight'} font-normal text-ink`}>{parts[2]}</span>}</>
-                    : <span className={i >= 3 && i <= 6 ? rateText(parseFloat(value)) : ''}>{value}</span>}
-                </td>;
-              })}
-            </tr>
-          );
-        })}
-      </Table> : <p role="status" className="text-data text-ink-2">Nenhum líder encontrado para “{query}”.</p>}
+          return {
+            code, pos: row.cells[0], image: snapshot.cards[code]?.image,
+            cells: row.cells.slice(2).map((value, i) => {
+              const parts = i >= 3 && i <= 5 ? value.match(/^(\d+(?:[.,]\d+)?%)(.*)$/) : null;
+              return parts ? <><span className={rateText(parseFloat(parts[1].replace(',', '.')))}>{parts[1]}</span>{parts[2] && <span className={`${i === 3 ? 'ml-1 text-meta' : 'block text-meta leading-tight'} font-normal text-ink`}>{parts[2]}</span>}</>
+                : <span className={i >= 3 && i <= 6 ? rateText(parseFloat(value)) : ''}>{value}</span>;
+            }),
+          };
+        })} />
+      : <p role="status" className="text-data text-ink-2">Nenhum líder encontrado para “{query}”.</p>}
       {rows.length > 0 && <p className="mt-2 text-meta text-ink-3">Deslize para ver todas as colunas. As taxas e margens são as exibidas na fonte.</p>}
     </section>
   );
@@ -164,7 +116,7 @@ function LeaderMatchups({ leader, snapshot, leaderCards, nameOf }) {
             const first = ratio(item.wf, item.gf);
             const second = ratio(item.w - item.wf, item.g - item.gf);
             return <tr key={item.o}>
-              <th scope="row" className={`${cellClass} text-data font-normal`}><LeaderIdentity code={item.o} snapshot={snapshot} leaderCards={leaderCards} nameOf={nameOf} compact /></th>
+              <th scope="row" className={`${cellClass} text-data font-normal`}><LeaderIdentity code={item.o} cards={leaderCards} image={snapshot.cards[item.o]?.image} nameOf={nameOf} compact /></th>
               <td className={`${cellClass} text-data font-semibold ${rateText(ratio(item.w, item.g))}`}>{percent(item.w, item.g)}</td>
               <td className={`${cellClass} text-data ${rateText(first)}`}>{percent(item.wf, item.gf)}</td>
               <td className={`${cellClass} text-data ${rateText(second)}`}>{percent(item.w - item.wf, item.g - item.gf)}</td>
@@ -347,14 +299,14 @@ export function OplayLeaderPanel({ snapshot, cards, leader, selected, setSelecte
       <p className="mb-1 text-label font-medium text-ink-2">Escolha um líder</p>
       <details className={`relative max-w-md ${ds.control}`}>
         <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2" aria-label={`Escolher líder: ${nameOf(leader.l)} · ${leaderDetail(leader)}`}>
-          <LeaderIdentity code={leader.l} snapshot={snapshot} leaderCards={leaderCards} nameOf={nameOf} detail={leaderDetail(leader)} compact />
+          <LeaderIdentity code={leader.l} cards={leaderCards} image={snapshot.cards[leader.l]?.image} nameOf={nameOf} detail={leaderDetail(leader)} compact />
           <Icon name="down" className="h-4 w-4 shrink-0 text-ink-3" />
         </summary>
         <div role="group" aria-label="Líderes disponíveis" className="max-h-80 overflow-y-auto border-t border-line p-1">
           {snapshot.slice.leaders.map((item) => (
             <button key={item.l} type="button" aria-pressed={selected === item.l} onClick={(event) => chooseLeader(event, item.l)}
               className={`flex w-full min-h-11 items-center rounded-lg px-2 py-1 text-left hover:bg-sheet-2 ${selected === item.l ? 'bg-sheet-2' : ''}`}>
-              <LeaderIdentity code={item.l} snapshot={snapshot} leaderCards={leaderCards} nameOf={nameOf} detail={leaderDetail(item)} compact />
+              <LeaderIdentity code={item.l} cards={leaderCards} image={snapshot.cards[item.l]?.image} nameOf={nameOf} detail={leaderDetail(item)} compact />
             </button>
           ))}
         </div>

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { dateBR, leaderName } from './data.js';
-import { ColorDots, EmptyState, LeaderThumb, Section, ds } from './ui.jsx';
+import { EmptyState, Section, ds } from './ui.jsx';
+import { LeaderTable, rateText } from './leader-table.jsx';
 import { MatchupMatrix } from './matchup-matrix.jsx';
 
 const number = new Intl.NumberFormat('pt-BR');
@@ -53,46 +54,17 @@ export function Ranked({ snapshots, cards }) {
       </div>
 
       <Section title="Top 10 do simulador" aside={`${current.format} · ${dateBR(current.date)}`}>
-        <div role="region" aria-label="Tabela do ranking Ranked" tabIndex={0} className="relative overflow-x-auto rounded-box border border-line bg-sheet">
-          <table className="w-full min-w-[690px] text-left text-data tabular-nums">
-            <caption className="sr-only">Ranking de líderes do simulador</caption>
-            <thead className="border-b border-line bg-sheet-2 text-label font-medium text-ink-2">
-              <tr>
-                <th scope="col" className="px-3 py-3">Pos.</th>
-                <th scope="col" className="px-3 py-3">Líder</th>
-                <th scope="col" className="px-3 py-3 text-right">WR</th>
-                <th scope="col" className="px-3 py-3 text-right">Rating</th>
-                <th scope="col" className="px-3 py-3 text-right">Partidas</th>
-                <th scope="col" className="px-3 py-3 text-right">Vitórias</th>
-                <th scope="col" className="px-3 py-3 text-right">Derrotas</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-line">
-              {current.ranking.map((row) => (
-                <tr key={row.rank}>
-                  <td className={`px-3 py-2 font-display text-rank ${row.rank === 1 ? 'text-mark' : 'text-ink-2'}`}>{row.rank}</td>
-                  <th scope="row" className="px-3 py-2 font-normal">
-                    <span className="flex items-center gap-2">
-                      <LeaderThumb code={row.leader} cards={cards} />
-                      <span className="whitespace-nowrap">
-                        <span className="flex items-center gap-1.5 font-bold">
-                          <ColorDots code={row.leader} cards={cards} />
-                          {leaderName(row.leader, cards)}
-                        </span>
-                        <span className="block text-meta text-ink-3">{row.leader}</span>
-                      </span>
-                    </span>
-                  </th>
-                  <td className="px-3 py-2 text-right font-bold text-accent">{percent(row.winRate)}</td>
-                  <td className="px-3 py-2 text-right font-bold">{row.rating.toFixed(2).replace('.', ',')}</td>
-                  <td className="px-3 py-2 text-right">{number.format(row.matches)}</td>
-                  <td className="px-3 py-2 text-right">{number.format(row.wins)}</td>
-                  <td className="px-3 py-2 text-right">{number.format(row.losses)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <LeaderTable label="Tabela do ranking Ranked" caption="Ranking de líderes do simulador" className="min-w-[690px]"
+          headings={['Pos.', 'Líder', 'WR', 'Rating', 'Partidas', 'Vitórias', 'Derrotas']}
+          cards={cards} nameOf={(code) => leaderName(code, cards)}
+          rows={current.ranking.map((row) => ({
+            key: row.rank, pos: row.rank, code: row.leader,
+            cells: [
+              <span className={rateText(row.winRate)}>{percent(row.winRate)}</span>,
+              row.rating.toFixed(2).replace('.', ','),
+              number.format(row.matches), number.format(row.wins), number.format(row.losses),
+            ],
+          }))} />
         <p className="mt-2 text-meta text-ink-3">Deslize a tabela para ver todas as colunas.</p>
       </Section>
 

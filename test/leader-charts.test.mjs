@@ -230,6 +230,25 @@ test('Ranked mostra o levantamento mais recente e preserva a matriz por linha', 
   assert.match(html, /aria-label="Tabela do ranking Ranked"[^>]*class="relative /);
 });
 
+test('tier list do OPlay e ranking do Ranked usam a mesma tabela de líderes', () => {
+  for (const file of ['oplay.jsx', 'ranked.jsx']) {
+    const source = readFileSync(new URL(`../site/src/${file}`, import.meta.url), 'utf8');
+    assert.match(source, /import \{[^}]*\bLeaderTable\b[^}]*\} from '\.\/leader-table\.jsx'/, file);
+    assert.match(source, /<LeaderTable\b/, file);
+  }
+  const snapshot = JSON.parse(readFileSync('data/ranked/OP18/2026-11-26.json', 'utf8'));
+  const html = render(pages.Ranked, { snapshots: [snapshot], cards: { 'OP17-039': { name: 'Rocks.D.Xebec', colors: ['Blue'] } } });
+  const table = html.match(/<table[^>]*><caption[^>]*>Ranking de líderes do simulador[\s\S]*?<\/table>/)?.[0];
+  assert.ok(table);
+  const head = table.match(/<thead>[\s\S]*?<\/thead>/)[0];
+  assert.match(head, /class="whitespace-nowrap border-b border-line bg-sheet-2 px-3 py-2 text-label font-medium text-ink-2"/);
+  const row = table.match(/<tr>(?:(?!<\/tr>)[\s\S])*?Rocks\.D\.Xebec[\s\S]*?<\/tr>/)[0];
+  assert.match(row, /<td class="border-b border-line px-3 py-2[^"]*">1<\/td>/);
+  assert.match(row, /h-10 w-10/);
+  assert.match(row, /text-emerald-300[^>]*>53,4%/);
+  assert.doesNotMatch(table, /text-accent|font-display|text-right/);
+});
+
 test('Ranked informa quando não há levantamentos', () => {
   assert.equal(typeof pages.Ranked, 'function');
   assert.match(render(pages.Ranked, { snapshots: [], cards: {} }), /nenhum levantamento/i);

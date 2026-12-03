@@ -66,6 +66,8 @@ Quando o texto citar uma carta, mostre a imagem dela (`CardArt` em `oplay.jsx`, 
 
 ### Matriz de confrontos
 
+`LeaderTable`, em [`site/src/leader-table.jsx`](../site/src/leader-table.jsx), é a única tabela de ranking de líderes: a tier list do OPlay e o Top 10 do Ranked usam a mesma. Células alinhadas à esquerda, posição simples, líder com miniatura, cores e código, taxas em verde/vermelho (`rateText`, margem de 2 pontos sobre 50%) e linhas de grupo opcionais.
+
 `MatchupMatrix`, em [`site/src/matchup-matrix.jsx`](../site/src/matchup-matrix.jsx), é o único componente de matriz: o OPlay (`OplayMatchupsPanel`) e o Ranked usam o mesmo. Ele segue a matriz do OPlay:
 
 - **Tabela:** `border-separate border-spacing-[2px]`; células `min-w-[90px] rounded-md py-[9px]` com a taxa (22 px, negrito), o bloco 1º / 2º (rótulo 10 px, valor 12 px, entre bordas a 8%) e as partidas (11 px).
