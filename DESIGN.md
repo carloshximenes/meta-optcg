@@ -19,105 +19,136 @@ colors:
   game-yellow: "#f2c14e"
 typography:
   display:
-    fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "2.4rem"
+    fontFamily: "Display Digits, Hubot Sans Variable, Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "2.5625rem"
     fontWeight: 800
-    lineHeight: 1.05
-    letterSpacing: "-0.02em"
-    fontVariation: "\"wdth\" 112"
+    lineHeight: 1.1
+    fontVariation: "\"wdth\" 125"
   headline:
-    fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "2.2rem"
+    fontFamily: "Display Digits, Hubot Sans Variable, Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.625rem"
     fontWeight: 800
-    lineHeight: 1.05
-    letterSpacing: "-0.02em"
-    fontVariation: "\"wdth\" 112"
+    lineHeight: 1.1
+    fontVariation: "\"wdth\" 125"
   title:
-    fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Display Digits, Hubot Sans Variable, Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.25rem"
     fontWeight: 800
-    lineHeight: 1.05
-    letterSpacing: "-0.02em"
-    fontVariation: "\"wdth\" 112"
+    lineHeight: 1.4
+    fontVariation: "\"wdth\" 125"
   figure:
-    fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.7rem"
+    fontFamily: "Display Digits, Hubot Sans Variable, Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.375rem"
     fontWeight: 800
-    lineHeight: 1.05
-    letterSpacing: "-0.02em"
-    fontVariation: "\"wdth\" 112"
+    lineHeight: 1
+    fontVariation: "\"wdth\" 125"
     fontFeature: "\"tnum\""
+  rank:
+    fontFamily: "Display Digits, Hubot Sans Variable, Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 800
+    lineHeight: 1
+    fontVariation: "\"wdth\" 125"
+  lead:
+    fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 400
+    lineHeight: 1.5
   body:
     fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.5
-  body-sm:
+  ui:
     fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.875rem"
-    fontWeight: 400
+    fontWeight: 600
     lineHeight: 1.43
+  data:
+    fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 400
+    lineHeight: 1.5
   label:
     fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.75rem"
-    fontWeight: 700
+    fontWeight: 500
     lineHeight: 1.33
-    letterSpacing: "0.08em"
+  meta:
+    fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.6875rem"
+    fontWeight: 500
+    lineHeight: 1.5
+  tiny:
+    fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.625rem"
+    fontWeight: 600
+    lineHeight: 1.1
 rounded:
   md: "6px"
   lg: "8px"
-  xl: "12px"
+  box: "10px"
   full: "9999px"
 spacing:
   row: "10px"
   panel: "12px"
   gutter: "16px"
-  section: "36px"
+  section: "32px"
   container: "72rem"
 components:
-  button-primary:
+  button-outline:
+    textColor: "{colors.accent}"
+    rounded: "{rounded.full}"
+    padding: "4px 12px"
+    height: "26px"
+  button-outline-hover:
     backgroundColor: "{colors.accent}"
     textColor: "{colors.paper}"
-    rounded: "{rounded.xl}"
-    padding: "0 12px"
-    height: "44px"
-  button-secondary:
-    backgroundColor: "{colors.sheet}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.xl}"
-    padding: "0 12px"
-    height: "44px"
-  button-secondary-hover:
-    backgroundColor: "{colors.sheet-2}"
-  chip-selected:
+  button-ghost:
+    textColor: "{colors.ink-2}"
+    rounded: "{rounded.full}"
+    padding: "4px 12px"
+    height: "26px"
+  segment-active:
     backgroundColor: "{colors.accent}"
     textColor: "{colors.paper}"
-    rounded: "{rounded.xl}"
-    padding: "0 12px"
-    height: "44px"
-  chip-unselected:
+    rounded: "{rounded.full}"
+    padding: "6px 12px"
+    height: "28px"
+  segment:
+    textColor: "{colors.ink-2}"
+    rounded: "{rounded.full}"
+    padding: "6px 12px"
+    height: "28px"
+  tab-active:
     backgroundColor: "{colors.sheet}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.xl}"
-    padding: "0 12px"
-    height: "44px"
+    rounded: "10px 10px 0 0"
+    padding: "10px 16px"
+    height: "41px"
+  chip:
+    backgroundColor: "{colors.sheet}"
+    textColor: "{colors.ink-2}"
+    rounded: "{rounded.full}"
+    padding: "4px 10px"
+    height: "26px"
   input-search:
     backgroundColor: "{colors.sheet}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.xl}"
+    rounded: "{rounded.box}"
     padding: "0 44px 0 40px"
     height: "44px"
   panel:
     backgroundColor: "{colors.sheet}"
-    rounded: "{rounded.xl}"
+    rounded: "{rounded.box}"
   nav-tab-active:
     backgroundColor: "{colors.sheet-2}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.xl}"
+    rounded: "{rounded.box}"
     height: "52px"
   nav-tab:
     textColor: "{colors.ink-3}"
-    rounded: "{rounded.xl}"
+    rounded: "{rounded.box}"
     height: "52px"
   placement-first:
     backgroundColor: "{colors.mark}"
@@ -132,13 +163,13 @@ components:
 
 **Creative North Star: "Mesa de torneio"**
 
-A tournament score sheet translated into a phone-first interface. Warm charcoal grounds dark graphite surfaces, with orange for interactive emphasis and fine rules separating the data. Numbers lead: share of top cut, Top 8 and conversion use Mona Sans expanded at 800 weight with tabular figures. Reference sites inform the finish, not the identity.
+A tournament score sheet translated into a phone-first interface. Warm charcoal grounds dark graphite surfaces, with orange for interactive emphasis and fine rules separating the data. Numbers lead: share of top cut, Top 8 and conversion use the OPlayTCG display voice (Hubot Sans expanded at 800, Mona Sans figures) with tabular figures. Reference sites inform the finish, not the identity.
 
 The system is dense on purpose. A ranking row is about 80px tall and carries rank, leader art, name, colour dots, a proportional leader-colour bar, card code, T8, conversion and percentage. A shared column heading identifies vacancies so the row can give names more space. Game colours remain data; the first-place mark is distinct from the interface accent.
 
 **Key Characteristics:**
 - Warm charcoal ground, graphite sheets, 1px rules and 12px panel corners.
-- Mona Sans variable throughout: expanded 800 for headings and figures, regular 400 for body.
+- OPlayTCG typography: Hubot Sans expanded 800 for headings and figures, Mona Sans for everything else; see docs/typography.md.
 - Warm orange for active state and links, muted gold for first place, game colours only as data.
 - Rounded ranking bars use a continuous gradient between a leader's two colours, or a solid fill for one colour.
 - Card art as the imagery: local square leader thumbnails when available and full card tiles in deck grids.
@@ -176,24 +207,27 @@ A warm charcoal and graphite ramp carrying an orange interactive accent and a mu
 
 ## Typography
 
-**Display Font:** Mona Sans Variable, expanded (width 112%), self-hosted via Fontsource (with ui-sans-serif, system-ui)
-**Body Font:** Mona Sans Variable, normal width
-**Label Font:** Mona Sans Variable, bold, small caps-style uppercase
+The full scale, token table and font licences live in [docs/typography.md](docs/typography.md). It replicates the OPlayTCG typography, measured on its meta-stats pages.
 
-**Character:** One variable family doing two jobs: stretched and heavy for anything you scan for (titles, ranks, percentages, counts), plain and quiet for everything you read. The width axis is the display device, so the face stays the same while the voice changes.
+**Display Font:** Hubot Sans Variable at width 125%, weight 800, with Mona Sans figures through the `Display Digits` face (the same pairing OPlayTCG ships as "OPlay Display"), self-hosted via Fontsource
+**Body Font:** Mona Sans Variable, normal width, with `font-feature-settings: "palt"`
+
+**Character:** Two GitHub sibling families doing two jobs: wide and heavy for anything you scan for (titles, ranks, percentages, counts), compact and quiet for dense data. No letter spacing or uppercase, except section labels (12px, semibold, uppercase, 0.08em) as on OPlayTCG.
 
 ### Hierarchy
-- **Display** (800, 2.4rem, 1.05, expanded): the dashboard's "Meta agora OP18" heading. Other page titles step down slightly (2.1-2.2rem; 1.9rem for long tournament names).
-- **Title** (800, 1.25rem, expanded): section headings ("Mais jogados", "Torneios recentes"), with an optional slate aside on the baseline.
-- **Figure** (800, 1.5-1.7rem, expanded, tabular): the headline number at the right of a ranking row, stat figures, ranks (1.5rem), date-badge day, placement numerals and card quantities (smaller, same voice).
-- **Body** (400, 1rem, 1.5): default text; meta prose sets at 0.95rem, relaxed leading, `max-width: 65ch`, in Mist.
-- **Body small** (400, 0.875rem): data lines under titles, chip and button labels (bold), table cells.
-- **Label** (700, 0.75rem, 0.08em tracking, uppercase): column headers in the leaders table and group rules inside deck grids and consensus lists ("Personagens", "Eventos"). Captions and unit labels use the same 0.75rem size without uppercase, in Slate.
+- **Hero / Display** (800, 41px desktop / 26px phone, 1.1): every page H1 (`text-display sm:text-hero`) and the wordmark (26px).
+- **Title** (800, 20px): section headings, with an optional meta aside on the baseline.
+- **Figure** (800, 22px, tabular): headline numbers and summary stats. **Rank** (800, 17px) for rank numerals, placements and date-badge days.
+- **Lead** (400, 15px, 1.5): introductory paragraph under an H1 and long prose. **Input** (16px) for search fields.
+- **UI** (600, 14px): navigation, tabs, buttons and action links.
+- **Data** (400-600, 13px, tabular): table cells, data lines and footer.
+- **Label** (500-600, 12px): table headers, field labels, edition select, deck-group rules.
+- **Meta** (500, 11px, 1.5): codes, captions, chips, counts, help text and phone tab labels. **Tiny** (10px) only for event tags and month abbreviations.
 
 ### Named Rules
-**The Figure First Rule.** Every number a player scans for is set in the expanded display voice with tabular figures; its label sits beneath or beside it in 0.75rem Slate.
+**The Figure First Rule.** Every number a player scans for is set in the display voice with tabular figures; its label sits beneath or beside it in Meta or Label size.
 
-**The 12px Floor Rule.** No text below 0.75rem (12px), anywhere, including badges and chart axes.
+**The Token Only Rule.** Tailwind's default font sizes are disabled; use the named tokens. 11px (`text-meta`) is the floor for readable text; 10px and 9px are reserved for tags.
 
 ## Layout
 
@@ -212,33 +246,34 @@ Flat. No box shadows or background glows: depth is tonal, from warm charcoal gro
 
 ## Shapes
 
-Soft, consistent rounding: 12px on panels, tournament cards, buttons, chips, inputs and date badges; 8px on art and small squares; 6px on tags and count badges; fully round for meters and colour dots. Card tiles keep the real card aspect ratio (600:838). Navigation uses a 2px active rule; the leader card in a deck grid has a 3px gold outline.
+OPlayTCG rounding: 10px (`rounded-box`) on panels, tournament cards, inputs, selects and date badges; full pills on buttons, chips and segmented controls; 8px on art and small squares; 6px on tags and count badges; fully round for meters and colour dots. Card tiles keep the real card aspect ratio (600:838). The desktop navigation uses a 2px active rule and content tabs use 10px top corners; the leader card in a deck grid has a 3px gold outline.
 
 Icons are hand-drawn inline SVG on a 24x24 grid, 2px round-capped stroke, set at 16 or 20px.
 
 ## Components
 
-### Buttons
-Quiet graphite blocks that turn orange when selected.
-- **Shape:** gently rounded (12px), 44px minimum height, 12px horizontal padding, bold 0.875rem label.
-- **Secondary (default):** Deep Sheet fill, 1px line border, Frost text; hover moves to Raised Sheet.
-- **Primary / on state:** Burnt Orange fill with Warm Charcoal text. Used for the on state of toggles ("Ver lista" open, favourite on, active sort).
-- **Text links:** orange, semibold, underline on hover; "more" links carry a chevron and a 44px hit area.
-- **State changes are instant.** No transitions except the chevron rotation on disclosures.
+Every component replicates OPlayTCG's meta-stats page; only the colours are ours. Classes live in the `ds` object in `site/src/ui.jsx`; the full table is in [docs/design-system.md](docs/design-system.md).
 
-### Chips
-- **Style:** the button shape used as a segmented choice in a horizontally scrolling row ("Todos os torneios / Só oficiais", event-type filters), with `aria-pressed`.
-- **State:** selected is orange fill with charcoal text; unselected is Deep Sheet with Frost text and a Raised Sheet hover.
+### Buttons
+- **Outline (`ds.buttonOutline`):** 26px pill, 1px Burnt Orange border and text, 11px medium label; hover fills orange with charcoal text. "Exibir todos (93)", "Ver lista", retry.
+- **Ghost (`ds.buttonGhost`):** same pill with a line border and Ash text; hover turns the border orange. "Fechar lista", "Favoritar", "Lista consenso".
+- **Text links:** orange, semibold, underline on hover; "more" links carry a chevron.
+
+### Segmented controls, tabs and chips
+- **Segmented (`ds.segmented` + `ds.segment`):** a pill outline with 2px padding holding 28px pills (36px on phones); the active one is solid orange, the rest are borderless Ash text. Fixed choices: event type, matrix and table sort.
+- **Tabs (`ds.tabList` + `ds.tab`):** 41px with 10px top corners; the active tab gets a line border and Deep Sheet fill and merges into the line below. No underline.
+- **Chips (`ds.chip`):** 26px pills, 11px; active has an orange border and 12% orange tint. Clicking the active chip clears the filter; there is no "All" chip.
+
+### Sections
+- **Labels (`Block`):** 12px semibold uppercase with 0.08em tracking, a line below and 32px between sections. Content stays open; only optional help ("Como ler os números") and pickers use `<details>`.
 
 ### Cards / Containers
-- **Corner Style:** 12px.
+- **Corner Style:** 10px (`rounded-box`).
 - **Background:** Deep Sheet; rows inside hover to Raised Sheet.
 - **Shadow Strategy:** none (see Elevation & Depth).
-- **Border:** 1px Graphite Rule; rows inside a panel are separated by dividers.
-- **Internal Padding:** 10-12px for rows, 12px for tournament cards, 20px x 32px for empty states.
 
 ### Inputs / Fields
-- **Style:** 44px tall, Deep Sheet fill, 1px line border, 12px corners, 1rem text (prevents phone zoom), Slate placeholder, leading search icon in Mist and a 44px clear button.
+- **Style:** 44px tall, Deep Sheet fill, 1px line border, 12px corners, 16px `text-input` (prevents phone zoom), Slate placeholder, leading search icon in Mist and a 44px clear button.
 - **Focus:** the global focus ring: 2px Burnt Orange outline, 2px offset, on every focusable element.
 
 ### Navigation
@@ -267,8 +302,9 @@ A Deep Sheet panel with a 44px bold summary row and a rotating chevron; opens to
 - **Do** keep the warm charcoal and graphite ramp (paper, sheet, sheet-2) and 1px rules.
 - **Do** use orange for active, selected and tappable things, and Podium Gold for first place.
 - **Do** set every scanned number in the expanded 800 display voice with tabular figures.
+- **Do** use only the named type tokens from docs/typography.md.
 - **Do** blend two-colour leader meters continuously; keep the hard split for thumbnail fallbacks.
-- **Do** give every control a 44px minimum target and keep text at 12px or above.
+- **Do** give every control a 44px minimum target and keep readable text at 11px or above.
 - **Do** use local square art for leader thumbnails and full card art for card tiles, with the split-colour square as the thumbnail fallback.
 - **Do** keep icons as inline 24x24 SVG with a 2px round stroke.
 
@@ -277,4 +313,5 @@ A Deep Sheet panel with a 44px bold summary row and a rotating chevron; opens to
 - **Don't** use game colours for chrome.
 - **Don't** use the podium mark for ordinary navigation.
 - **Don't** load fonts or assets from a CDN; the site must work offline at the venue.
-- **Don't** put uppercase tracked labels above headings as kickers; the uppercase label belongs only to table headers and in-grid group rules.
+- **Don't** use uppercase outside section labels (`ds.sectionTitle`) and month abbreviations.
+- **Don't** use `rounded-xl` or tall grey block buttons; use the `ds` components.

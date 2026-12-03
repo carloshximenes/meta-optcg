@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { loadCards, loadEdition, loadEditions, loadOplay, loadRanked } from './data.js';
-import { Link, EmptyState, Icon } from './ui.jsx';
+import { Link, EmptyState, Icon, ds } from './ui.jsx';
 import { Dashboard, Tournaments, Tournament, Leaders, Leader, Oplay, Ranked } from './pages.jsx';
 
 /** Rota a partir do hash: #/OP18/torneio/abc?lider=OP09-042 */
@@ -74,7 +74,7 @@ function Header({ edition, editions, page }) {
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-paper">
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-6 px-4">
-        <Link to={`/${edition ?? ''}`} className="font-display text-[1.65rem] tracking-[-0.01em]" aria-label="Meta OPTCG, início">
+        <Link to={`/${edition ?? ''}`} className="font-display text-display" aria-label="Meta OPTCG, início">
           Meta <span className="text-accent">OPTCG</span>
         </Link>
         <nav className="hidden h-full items-center gap-1 md:flex" aria-label="Seções">
@@ -85,7 +85,7 @@ function Header({ edition, editions, page }) {
                 key={n.page}
                 to={`/${edition}${n.page ? `/${n.page}` : ''}`}
                 aria-current={active ? 'page' : undefined}
-                className={`my-auto flex h-11 items-center border-b-2 px-3 text-sm font-semibold ${active ? 'border-accent text-ink' : 'border-transparent text-ink-3 hover:text-ink'}`}
+                className={`my-auto flex h-11 items-center border-b-2 px-3 text-ui font-semibold ${active ? 'border-accent text-ink' : 'border-transparent text-ink-3 hover:text-ink'}`}
               >
                 {n.label}
               </Link>
@@ -98,7 +98,7 @@ function Header({ edition, editions, page }) {
             <select
               value={edition ?? ''}
               onChange={onEdition}
-              className="h-11 appearance-none rounded-xl border border-line bg-sheet py-0 pl-3 pr-8 text-sm font-semibold text-ink"
+              className={`h-9 appearance-none py-0 pl-3 pr-8 text-label font-medium ${ds.control}`}
             >
               {editions.map((e, i) => (
                 <option key={e} value={e}>
@@ -130,7 +130,7 @@ function BottomNav({ edition, page }) {
               key={n.page}
               to={`/${edition}${n.page ? `/${n.page}` : ''}`}
               aria-current={active ? 'page' : undefined}
-              className={`flex h-13 flex-col items-center justify-center gap-0.5 border-t-2 text-xs font-semibold ${active ? 'border-accent bg-sheet-2 text-ink' : 'border-transparent text-ink-3'}`}
+              className={`flex h-13 flex-col items-center justify-center gap-0.5 border-t-2 text-meta font-semibold ${active ? 'border-accent bg-sheet-2 text-ink' : 'border-transparent text-ink-3'}`}
             >
               <Icon name={n.icon} className="h-5 w-5" />
               {n.label}
@@ -145,11 +145,11 @@ function BottomNav({ edition, page }) {
 function Loading() {
   return (
     <div aria-busy="true" aria-label="Carregando dados">
-      <div className="h-7 w-40 rounded-xl bg-sheet-2" />
-      <div className="mt-2 h-4 w-64 rounded-xl bg-sheet-2" />
+      <div className="h-7 w-40 rounded-box bg-sheet-2" />
+      <div className="mt-2 h-4 w-64 rounded-box bg-sheet-2" />
       <div className="mt-5 space-y-2">
         {[0, 1, 2, 3, 4].map((i) => (
-          <div key={i} className="h-16 animate-pulse rounded-xl bg-sheet" />
+          <div key={i} className="h-16 animate-pulse rounded-box bg-sheet" />
         ))}
       </div>
     </div>
@@ -221,7 +221,7 @@ export default function App() {
   let body;
   if (error)
     body = (
-      <EmptyState action={<button type="button" onClick={() => window.location.reload()} className="min-h-11 rounded-xl border border-line bg-sheet px-4 font-bold">Tentar de novo</button>}>
+      <EmptyState action={<button type="button" onClick={() => window.location.reload()} className={ds.buttonOutline}>Tentar de novo</button>}>
         Não consegui carregar os dados. Confira a conexão e tente de novo. ({error})
       </EmptyState>
     );
@@ -235,10 +235,10 @@ export default function App() {
       lideres: <Leaders {...ctx} />,
       lider: <Leader key={route.id} {...ctx} code={route.id} />,
       ranked: rankedError
-        ? <EmptyState action={<button type="button" onClick={() => setRankedError(null)} className="min-h-11 rounded-xl border border-line bg-sheet px-4 font-bold">Tentar de novo</button>}>Não consegui carregar os dados Ranked. ({rankedError})</EmptyState>
+        ? <EmptyState action={<button type="button" onClick={() => setRankedError(null)} className={ds.buttonOutline}>Tentar de novo</button>}>Não consegui carregar os dados Ranked. ({rankedError})</EmptyState>
         : ranked === null ? <Loading /> : <Ranked snapshots={ranked} cards={cards} />,
       oplay: oplayError
-        ? <EmptyState action={<button type="button" onClick={() => setOplayError(null)} className="min-h-11 rounded-xl border border-line bg-sheet px-4 font-bold">Tentar de novo</button>}>Não consegui carregar os dados OPlay. ({oplayError})</EmptyState>
+        ? <EmptyState action={<button type="button" onClick={() => setOplayError(null)} className={ds.buttonOutline}>Tentar de novo</button>}>Não consegui carregar os dados OPlay. ({oplayError})</EmptyState>
         : oplay === undefined ? <Loading /> : <Oplay snapshot={oplay} cards={cards} edition={edition} />,
     };
     body = pages[route.page] ?? (
@@ -250,7 +250,7 @@ export default function App() {
     <>
       <Header edition={edition} editions={editions ?? []} page={route.page} />
       <main className="mx-auto max-w-6xl px-4 pb-28 pt-5 md:pb-16 md:pt-7">{body}</main>
-      <footer className="mx-auto max-w-6xl border-t border-line px-4 pb-24 pt-4 text-xs leading-relaxed text-ink-2 md:pb-6">
+      <footer className="mx-auto max-w-6xl border-t border-line px-4 pb-24 pt-4 text-data leading-relaxed text-ink-2 md:pb-6">
         Dados de torneios: <a className="font-semibold underline" href="https://deckbuilder.egmanevents.com">Egman Deck Builder</a>, conferidos de hora em hora.
         Imagens das cartas © Bandai. Site de fãs, sem vínculo oficial.
       </footer>

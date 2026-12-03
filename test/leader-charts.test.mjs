@@ -54,27 +54,92 @@ test('OPlay começa na tier list com abas acessíveis e sem dados JSON na interf
   assert.doesNotMatch(html, /Baixar dados completos|Dados completos do líder|data\/oplay\.json/);
 });
 
-test('OPlay mostra imagens, cores e contagem correta dos confrontos por líder', () => {
+test('tier list separa as taxas de suas margens e quantidades de partidas', () => {
+  const snapshot = JSON.parse(readFileSync('test/fixtures/oplay.json', 'utf8'));
+  snapshot.tier[1].cells.splice(5, 3, '53.4%±0.3', '59.5%50,604', '46.2%42,265');
+  const html = render(pages.Oplay, { snapshot, cards: {} });
+  assert.match(html, /53\.4%<\/span>\s*<span[^>]*text-ink[^>]*>±0\.3<\/span>/);
+  assert.match(html, /59\.5%<\/span>\s*<span[^>]*block[^>]*text-ink[^>]*>50,604<\/span>/);
+  assert.match(html, /46\.2%<\/span>\s*<span[^>]*block[^>]*text-ink[^>]*>42,265<\/span>/);
+  assert.match(html, /type="search"/);
+  assert.doesNotMatch(html, /Classificação e valores apresentados pelo OPlay/);
+});
+
+test('busca da tier list filtra nome e código sem deixar grupos vazios', () => {
+  const snapshot = JSON.parse(readFileSync('test/fixtures/oplay.json', 'utf8'));
+  const rows = [
+    snapshot.tier[0],
+    { cells: ['Favored'], images: [] }, snapshot.tier[1],
+    { cells: ['Even'], images: [] }, snapshot.tier[2],
+  ];
+  const names = { 'OP09-042': 'Búggy', 'OP18-060': 'Saint Gunko' };
+  const search = (value) => oplay.filterTierRows(rows, value, (code) => names[code]);
+  assert.deepEqual(search('buggy').map((row) => row.cells[0]), ['Favored', '1']);
+  assert.deepEqual(search('op18').map((row) => row.cells[0]), ['Even', '2']);
+  assert.deepEqual(search('nada'), []);
+  assert.equal(search(' ').length, 4);
+});
+
+test('OPlay mostra seletor detalhado e confrontos compactos por líder', () => {
   const snapshot = JSON.parse(readFileSync('test/fixtures/oplay.json', 'utf8'));
   assert.equal(typeof oplay.OplayLeaderPanel, 'function');
   const html = render(oplay.OplayLeaderPanel, {
     snapshot, cards: { 'OP09-042': { colors: ['Blue'] }, 'OP18-060': { colors: ['Purple'] } },
     leader: snapshot.slice.leaders[0], selected: 'OP09-042', setSelected: () => {},
   });
-  assert.match(html, /Confrontos do líder \(2\)/);
+  assert.match(html, /Escolha um líder/);
+  assert.match(html, /OP09-042 · 10 partidas · 2 jogadores/);
+  assert.match(html, /OP18-060 · 5 partidas · 1 jogador/);
   assert.match(html, /aria-label="Resumo de Buggy"/);
-  assert.match(html, /aria-label="Confrontos em destaque de Buggy"/);
-  assert.match(html, /<img[^>]+OP09-042[^>]+alt="Buggy"/);
-  assert.match(html, /<img[^>]+P-122\.webp[^>]+alt="Ace &amp; Sabo &amp; Luffy"/);
-  const matchups = html.match(/Confrontos do líder \(2\)[\s\S]*?<\/details>/)?.[0];
+  assert.match(html, /aria-label="Confrontos de Buggy"/);
+  assert.match(html, /Filtrar confrontos/);
+  const chips = html.match(/aria-label="Filtrar confrontos"[\s\S]*?<\/div>/)?.[0];
+  assert.ok(chips);
+  assert.doesNotMatch(chips, /Todos/);
+  assert.match(chips, /Favoráveis<\/span><span[^>]*>\d+<\/span>/);
+  assert.match(chips, /text-meta/);
+  assert.match(chips, /aria-pressed="false"/);
+  assert.match(html, /<summary[\s\S]*?squares\/OP09-042\.webp[\s\S]*?<\/summary>/);
+  assert.doesNotMatch(html, /aspect-\[5\/7\]/);
+  const beforeSummary = html.slice(html.indexOf('</details>'), html.indexOf('aria-label="Resumo de Buggy"'));
+  assert.doesNotMatch(beforeSummary, /OP09-042/);
+  const matchups = html.match(/<table[^>]*><caption[^>]*>Confrontos de Buggy[\s\S]*?<\/table>/)?.[0];
   assert.ok(matchups);
-  assert.match(matchups, /Espelho<\/td><td[^>]*>2<\/td>/);
+  assert.match(matchups, /Buggy/);
+  assert.doesNotMatch(matchups, /Espelho|Mirror/);
+  assert.match(matchups, /50%<\/td>/);
+  assert.match(matchups, />2<\/td>/);
   assert.match(matchups, /P-122\.webp/);
   assert.match(matchups, /background:#ef5a55/);
+  assert.match(matchups, /Turnos/);
   assert.match(html, /Mão inicial/);
   assert.match(html, /Decks populares/);
   assert.match(html, /Curva mais comum/);
   assert.doesNotMatch(html, /Dados completos do líder|JSON/);
+});
+
+test('filtros de confrontos usam a taxa geral e preservam partidas sem taxa apenas em todos', () => {
+  const rows = [
+    { o: 'fav', w: 53, g: 100 }, { o: 'even', w: 52, g: 100 },
+    { o: 'unfav', w: 47, g: 100 }, { o: 'unknown', w: 0, g: 0 },
+  ];
+  assert.deepEqual(oplay.filterMatchups(rows, 'all'), rows);
+  assert.deepEqual(oplay.filterMatchups(rows, 'positive').map((item) => item.o), ['fav']);
+  assert.deepEqual(oplay.filterMatchups(rows, 'neutral').map((item) => item.o), ['even']);
+  assert.deepEqual(oplay.filterMatchups(rows, 'negative').map((item) => item.o), ['unfav']);
+});
+
+test('confrontos mostram somente os 20 primeiros até expandir', () => {
+  const snapshot = JSON.parse(readFileSync('test/fixtures/oplay.json', 'utf8'));
+  snapshot.slice.leaders[0].m = Array.from({ length: 23 }, (_, i) => ({
+    o: `OP99-${String(i).padStart(3, '0')}`, g: 10, w: 6, gf: 5, wf: 3, tn: 12,
+  }));
+  const html = render(oplay.OplayLeaderPanel, {
+    snapshot, cards: {}, leader: snapshot.slice.leaders[0], selected: 'OP09-042', setSelected: () => {},
+  });
+  assert.match(html, /OP99-019/);
+  assert.doesNotMatch(html, /OP99-020/);
+  assert.match(html, /Exibir todos/);
 });
 
 test('OPlay usa verde e vermelho nas faixas de vitória e preserva valores neutros', () => {
@@ -355,4 +420,83 @@ test('curva de custo continua proporcional ao maior valor e mantém mínimo visu
   const html = render(ui.DeckStats, { deck: [{ code: 'A', qty: 100 }, { code: 'B', qty: 1 }], cards: deckCards });
   assert.match(html, /height:60px/);
   assert.match(html, /height:5px/);
+});
+
+test('tipografia usa as famílias abertas do OPlay e somente tokens nomeados de tamanho', () => {
+  const css = readFileSync(new URL('../site/src/index.css', import.meta.url), 'utf8');
+  assert.match(css, /--font-display:\s*"Display Digits",\s*"Hubot Sans Variable"/);
+  assert.match(css, /--text-\*:\s*initial/);
+  for (const token of ['micro', 'tiny', 'meta', 'label', 'data', 'ui', 'lead', 'input', 'rank', 'title', 'figure', 'display', 'hero']) {
+    assert.match(css, new RegExp(`--text-${token}:`), `token text-${token}`);
+  }
+  assert.match(css, /font-stretch:\s*125%/);
+  const main = readFileSync(new URL('../site/src/main.jsx', import.meta.url), 'utf8');
+  assert.match(main, /@fontsource-variable\/hubot-sans/);
+  for (const file of ['App.jsx', 'pages.jsx', 'oplay.jsx', 'ranked.jsx', 'ui.jsx']) {
+    const source = readFileSync(new URL(`../site/src/${file}`, import.meta.url), 'utf8');
+    const raw = source.match(/\btext-(?:xs|sm|base|lg|[2-9]?xl|\[[\d.]+(?:px|rem|em)\])(?![\w-])/g);
+    assert.equal(raw, null, `${file} usa tamanhos fora da escala: ${raw}`);
+  }
+});
+
+test('design system replica os componentes do OPlay com as cores do site', () => {
+  const { ds } = ui;
+  assert.match(ds.buttonOutline, /rounded-full/);
+  assert.match(ds.buttonOutline, /border-accent/);
+  assert.match(ds.buttonOutline, /text-meta/);
+  assert.match(ds.buttonOutline, /hover:bg-accent/);
+  assert.match(ds.segmented, /rounded-full border border-line p-0\.5/);
+  assert.match(ds.segment(true), /bg-accent/);
+  assert.match(ds.segment(false), /text-ink-2/);
+  assert.doesNotMatch(ds.segment(false), /border/);
+  assert.match(ds.tab(true), /rounded-t-box/);
+  assert.match(ds.tab(true), /border-b-0/);
+  assert.match(ds.tab(true), /bg-sheet/);
+  assert.match(ds.tab(false), /border-transparent/);
+  assert.match(ds.sectionTitle, /uppercase/);
+  assert.match(ds.sectionTitle, /tracking-\[0\.08em\]/);
+  assert.match(ds.sectionTitle, /text-label/);
+  const css = readFileSync(new URL('../site/src/index.css', import.meta.url), 'utf8');
+  assert.match(css, /--radius-box:\s*10px/);
+  for (const file of ['App.jsx', 'pages.jsx', 'oplay.jsx', 'ranked.jsx', 'ui.jsx']) {
+    const source = readFileSync(new URL(`../site/src/${file}`, import.meta.url), 'utf8');
+    assert.doesNotMatch(source, /rounded-xl/, `${file} usa raio fora do padrão`);
+  }
+});
+
+test('painel por líder usa seções abertas com rótulo e botão de contorno do OPlay', () => {
+  const snapshot = JSON.parse(readFileSync('test/fixtures/oplay.json', 'utf8'));
+  snapshot.slice.leaders[0].m = Array.from({ length: 23 }, (_, i) => ({
+    o: `OP99-${String(i).padStart(3, '0')}`, g: 10, w: 6, gf: 5, wf: 3, tn: 12,
+  }));
+  const html = render(oplay.OplayLeaderPanel, {
+    snapshot, cards: {}, leader: snapshot.slice.leaders[0], selected: 'OP09-042', setSelected: () => {},
+  });
+  assert.equal(html.match(/<details/g)?.length, 1, 'somente o seletor de líder é recolhível');
+  for (const title of ['Confrontos', 'Cartas nos decks', 'Mão inicial', 'Decks populares', 'Curva mais comum']) {
+    assert.match(html, new RegExp(`<h3 class="[^"]*uppercase[^"]*">${title}`), title);
+  }
+  const button = html.match(/<button[^>]*>Exibir todos \(23\)<\/button>/)?.[0];
+  assert.ok(button);
+  assert.match(button, /rounded-full border border-accent/);
+});
+
+test('abas e ordenação OPlay usam abas acopladas e controle segmentado', () => {
+  const snapshot = JSON.parse(readFileSync('test/fixtures/oplay.json', 'utf8'));
+  const tabs = render(oplay.Oplay, { snapshot, cards: {}, edition: snapshot.format });
+  const active = tabs.match(/<button[^>]*aria-selected="true"[^>]*>/)?.[0];
+  assert.match(active, /rounded-t-box/);
+  assert.doesNotMatch(tabs, /border-b-2/);
+  const matrix = render(oplay.OplayMatchupsPanel, { snapshot, cards: {} });
+  assert.match(matrix, /role="group" aria-label="Ordenar matriz" class="[^"]*rounded-full border border-line p-0\.5/);
+});
+
+test('demais páginas usam botões, filtros e seções do design system', () => {
+  const how = render(ui.HowToRead, {});
+  assert.match(how, /<summary class="[^"]*uppercase[^"]*tracking-\[0\.08em\]/);
+  assert.doesNotMatch(how, /<details class="[^"]*bg-sheet/);
+  for (const file of ['App.jsx', 'pages.jsx', 'ranked.jsx']) {
+    const source = readFileSync(new URL(`../site/src/${file}`, import.meta.url), 'utf8');
+    assert.doesNotMatch(source, /min-h-11 (?:whitespace-nowrap )?rounded-box border border-line|h-11 (?:shrink-0 )?rounded-box border border-line/, `${file} mantém botão antigo`);
+  }
 });

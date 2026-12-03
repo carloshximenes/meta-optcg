@@ -21,9 +21,10 @@ function rankFrom(tournaments, stats) {
   }
   return [...m.values()];
 }
-import { EVENT_PT, SMALL_SAMPLE, dateBR, leaderColors, leaderName, metaShare, pct, since } from './data.js';
+import { EVENT_PT, SMALL_SAMPLE, dateBR, leaderColors, leaderName, metaShare, normalizeSearch, pct, since } from './data.js';
 import {
   CardTile, ChartLeaderLabel, DateBadge, DeckGrid, DeckStats, EmptyState, Figure, HowToRead, Icon, LeaderLabel, LeaderMeter, LeaderThumb, Link, MoreLink, Panel, Placement, Section, ColorDots, useQueryState, useFavorites,
+  ds,
 } from './ui.jsx';
 
 const nf = new Intl.NumberFormat('pt-BR');
@@ -38,7 +39,7 @@ function EventTag({ type }) {
   if (!type || !EVENT_PT[type]) return null;
   const tone =
     type === 'Large Official Event' ? 'bg-white/[0.14] text-ink' : type === 'Small Official Event' ? 'bg-white/[0.08] text-ink-2' : 'border border-line text-ink-3';
-  return <span className={`rounded-md px-1.5 py-0.5 text-xs font-semibold ${tone}`}>{EVENT_PT[type]}</span>;
+  return <span className={`rounded-md px-1.5 py-0.5 text-tiny font-semibold ${tone}`}>{EVENT_PT[type]}</span>;
 }
 
 function Conversion({ l }) {
@@ -60,7 +61,7 @@ function LeaderRow({ l, rank, cards, edition, value, valueLabel, meter, meterMax
   const colors = leaderColors(l.leader, cards);
   return (
     <Link to={`/${edition}/lider/${l.leader}`} className="group flex items-center gap-2.5 px-3 py-2.5 hover:bg-sheet-2 max-[375px]:gap-1.5 max-[375px]:px-2">
-      <span className={`w-5 shrink-0 text-center font-display text-xl tabular-nums max-[375px]:w-4 ${rank === 1 ? 'text-mark' : 'text-ink-2'}`}>{rank}</span>
+      <span className={`w-5 shrink-0 text-center font-display text-rank tabular-nums max-[375px]:w-4 ${rank === 1 ? 'text-mark' : 'text-ink-2'}`}>{rank}</span>
       <LeaderThumb code={l.leader} cards={cards} size="h-11 w-11 max-[375px]:h-9 max-[375px]:w-9" />
       <div className="min-w-0 flex-1">
         <div className="flex items-center justify-between gap-2">
@@ -70,11 +71,11 @@ function LeaderRow({ l, rank, cards, edition, value, valueLabel, meter, meterMax
             {fav && <Icon name="star" filled className="h-4 w-4 shrink-0 text-accent" />}
           </div>
           <div className="flex shrink-0 items-baseline gap-1">
-            <span className="font-display text-[1.7rem] leading-none tabular-nums max-[375px]:text-xl">{value}</span>
-            <span className={labelInHeader ? 'sr-only' : 'whitespace-nowrap text-xs text-ink-3'}>{valueLabel}</span>
+            <span className="font-display text-figure tabular-nums">{value}</span>
+            <span className={labelInHeader ? 'sr-only' : 'whitespace-nowrap text-meta text-ink-3'}>{valueLabel}</span>
           </div>
         </div>
-        <div className="flex min-w-0 items-center justify-between gap-2 text-xs">
+        <div className="flex min-w-0 items-center justify-between gap-2 text-meta">
           <span className="shrink-0 text-ink-3">{l.leader}</span>
           <span className="truncate text-ink-2">T8 <b className="text-ink">{l.top8 ?? '—'}</b> · <Conversion l={l} /></span>
         </div>
@@ -130,10 +131,10 @@ export function Dashboard({ edition, cards, data }) {
   return (
     <div className="lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-x-10">
       <div>
-        <h1 className="font-display text-[2.4rem]">
+        <h1 className="font-display text-display sm:text-hero">
           Meta agora <span className="text-accent">{edition}</span>
         </h1>
-        <p className="mt-1.5 text-sm text-ink-2">
+        <p className="mt-1.5 text-lead text-ink-2">
           {nf.format(tournaments.length)} torneios até {dateBR(data.lastDate)} · {nf.format(topTotal)} vagas de top cut
           {checked && <> · conferido {checked}</>}
         </p>
@@ -155,7 +156,7 @@ export function Dashboard({ edition, cards, data }) {
           </EmptyState>
         ) : (
         <Panel className="mt-3 overflow-hidden">
-          <div className="flex items-center justify-between border-b border-line bg-sheet-2 px-3 py-2 text-xs font-bold text-ink-2">
+          <div className="flex items-center justify-between border-b border-line bg-sheet-2 px-3 py-2 text-label font-medium text-ink-2">
             <span>Ranking do top</span>
             <span>Vagas (%)</span>
           </div>
@@ -204,7 +205,7 @@ export function Dashboard({ edition, cards, data }) {
 
         {report.length > 0 && (
           <Section title="Leitura do meta">
-            <div className="max-w-prose space-y-3 text-[0.95rem] leading-relaxed text-pretty text-ink-2">
+            <div className="max-w-prose space-y-3 text-lead leading-relaxed text-pretty text-ink-2">
               {report.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
@@ -224,10 +225,10 @@ export function Dashboard({ edition, cards, data }) {
           <Panel className="divide-y divide-line">
             {share.rows.map((r, i) => (
               <div key={r.leader ?? 'outros'} className="flex items-center gap-2.5 px-3 py-2">
-                <span className="w-5 shrink-0 text-right font-display text-lg tabular-nums text-ink-2">{r.leader ? i + 1 : ''}</span>
+                <span className="w-5 shrink-0 text-right font-display text-rank tabular-nums text-ink-2">{r.leader ? i + 1 : ''}</span>
                 <LeaderThumb code={r.leader} cards={cards} size="h-11 w-11" />
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-2 text-sm">
+                  <div className="flex items-center justify-between gap-2 text-data">
                     <ChartLeaderLabel code={r.leader} cards={cards} edition={edition} />
                     <span className="shrink-0 tabular-nums text-ink-2">
                       {nf.format(r.count)} · <b className="text-ink">{pct(r.share, 1)}</b>
@@ -260,18 +261,18 @@ export function Dashboard({ edition, cards, data }) {
 function TournamentRow({ t, edition, cards }) {
   const w = winnerOf(t);
   return (
-    <Link to={`/${edition}/torneio/${t.id}`} className="group flex gap-3 rounded-xl border border-line bg-sheet p-3 hover:bg-sheet-2">
+    <Link to={`/${edition}/torneio/${t.id}`} className="group flex gap-3 rounded-box border border-line bg-sheet p-3 hover:bg-sheet-2">
       <DateBadge iso={t.date} />
       <div className="min-w-0 flex-1">
         <div className="line-clamp-2 font-bold leading-snug group-hover:underline">{t.name}</div>
-        <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-2">
+        <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-meta text-ink-2">
           <EventTag type={t.eventType} />
           <span>{t.players ? `${nf.format(t.players)} jogadores` : 'jogadores n/d'}</span>
           <span aria-hidden>·</span>
           <span>Top {t.results.length}</span>
         </div>
         {w && (
-          <div className="mt-2 flex min-w-0 items-center gap-2 text-sm">
+          <div className="mt-2 flex min-w-0 items-center gap-2 text-data">
             <LeaderThumb code={w.leader} cards={cards} size="h-7 w-7" />
             <Icon name="torneios" className="h-4 w-4 shrink-0 text-mark" />
             <span className="truncate">
@@ -293,8 +294,8 @@ const TYPE_FILTERS = [
 
 function Chips({ options, value, onChange, label }) {
   return (
-    <div className="-mx-4 overflow-x-auto px-4" role="group" aria-label={label}>
-      <div className="flex w-max gap-2">
+    <div className="-mx-4 overflow-x-auto px-4">
+      <div className={ds.segmented} role="group" aria-label={label}>
         {options.map((o) => {
           const on = value === o.key;
           return (
@@ -303,7 +304,7 @@ function Chips({ options, value, onChange, label }) {
               type="button"
               aria-pressed={on}
               onClick={() => onChange(o.key)}
-              className={`min-h-11 whitespace-nowrap rounded-xl border border-line px-3 text-sm font-bold ${on ? 'bg-accent text-paper' : 'bg-sheet text-ink hover:bg-sheet-2'}`}
+              className={ds.segment(on)}
             >
               {o.label}
             </button>
@@ -317,8 +318,8 @@ function Chips({ options, value, onChange, label }) {
 function PageTitle({ children, sub }) {
   return (
     <div>
-      <h1 className="font-display text-[2.2rem]">{children}</h1>
-      {sub && <p className="mt-1 text-sm text-pretty text-ink-2">{sub}</p>}
+      <h1 className="font-display text-display sm:text-hero">{children}</h1>
+      {sub && <p className="mt-1 text-lead text-pretty text-ink-2">{sub}</p>}
     </div>
   );
 }
@@ -349,7 +350,7 @@ function BreakdownBars({ rows, total, cards, edition }) {
   return (
     <div className="space-y-2.5">
       {rows.map((r) => (
-        <div key={r.leader ?? 'outros'} className="flex items-center gap-2.5 text-sm">
+        <div key={r.leader ?? 'outros'} className="flex items-center gap-2.5 text-data">
           <LeaderThumb code={r.leader} cards={cards} size="h-11 w-11" />
           <div className="min-w-0 flex-1">
             <div className="flex items-center justify-between gap-3">
@@ -381,14 +382,14 @@ function ResultRow({ r, cards, edition, open, onToggle, tournament }) {
         <div className="min-w-0 flex-1">
           <div className="truncate font-bold">{r.player}</div>
           {tournament ? (
-            <Link to={`/${edition}/torneio/${tournament.id}`} className="block truncate text-xs text-ink-2 hover:underline">
+            <Link to={`/${edition}/torneio/${tournament.id}`} className="block truncate text-meta text-ink-2 hover:underline">
               {dateBR(tournament.date)} · {tournament.name}
               <span className="block truncate text-ink-3">
                 {[EVENT_PT[tournament.eventType], tournament.players && `${nf.format(tournament.players)} jog.`].filter(Boolean).join(' · ')}
               </span>
             </Link>
           ) : (
-            <div className="text-xs text-ink-2">
+            <div className="text-meta text-ink-2">
               <LeaderLabel code={r.leader} cards={cards} edition={edition} small showCode={false} />
             </div>
           )}
@@ -398,12 +399,12 @@ function ResultRow({ r, cards, edition, open, onToggle, tournament }) {
             type="button"
             onClick={onToggle}
             aria-expanded={open}
-            className={`h-11 shrink-0 rounded-xl border border-line px-3 text-sm font-bold ${open ? 'bg-accent text-paper' : 'bg-sheet hover:bg-sheet-2'}`}
+            className={`shrink-0 ${open ? ds.buttonGhost : ds.buttonOutline}`}
           >
             {open ? 'Fechar' : 'Ver lista'}
           </button>
         ) : (
-          <span className="shrink-0 text-xs text-ink-3">sem lista</span>
+          <span className="shrink-0 text-meta text-ink-3">sem lista</span>
         )}
       </div>
       {open && (
@@ -412,13 +413,13 @@ function ResultRow({ r, cards, edition, open, onToggle, tournament }) {
           <DeckStats deck={r.deck} leader={r.leader} cards={cards} />
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
             {r.deckUrl ? (
-              <a href={r.deckUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-accent hover:underline">
+              <a href={r.deckUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1 text-ui font-semibold text-accent hover:underline">
                 Abrir no Egman Deck Builder <Icon name="out" className="h-4 w-4" />
               </a>
             ) : (
               <span />
             )}
-            <button type="button" onClick={onToggle} className="h-11 rounded-xl border border-line bg-sheet px-3 text-sm font-bold hover:bg-sheet-2">
+            <button type="button" onClick={onToggle} className={ds.buttonGhost}>
               Fechar lista
             </button>
           </div>
@@ -430,7 +431,7 @@ function ResultRow({ r, cards, edition, open, onToggle, tournament }) {
 
 function BackLink({ to, children }) {
   return (
-    <Link to={to} className="-ml-1 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-ink-2 hover:text-ink">
+    <Link to={to} className="-ml-1 inline-flex min-h-11 items-center gap-1 text-ui font-semibold text-ink-2 hover:text-ink">
       <Icon name="back" className="h-4 w-4" />
       {children}
     </Link>
@@ -460,8 +461,8 @@ export function Tournament({ edition, cards, data, id }) {
   return (
     <>
       <BackLink to={`/${edition}/torneios`}>Torneios</BackLink>
-      <h1 className="mt-1 font-display text-[1.9rem] leading-[1.05]">{t.name}</h1>
-      <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink-2">
+      <h1 className="mt-1 font-display text-display sm:text-hero">{t.name}</h1>
+      <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-data text-ink-2">
         <span>{dateBR(t.date)}</span>
         {t.players && <><span aria-hidden>·</span><span>{nf.format(t.players)} jogadores</span></>}
         {t.rounds && <><span aria-hidden>·</span><span>{t.rounds} rodadas</span></>}
@@ -500,7 +501,7 @@ export function Tournament({ edition, cards, data, id }) {
           {t.breakdown.length ? (
             <BreakdownBars rows={othersLast(t.breakdown).slice(0, 10)} total={registered} cards={cards} edition={edition} />
           ) : (
-            <p className="text-sm text-ink-2">O torneio não publicou os líderes dos participantes.</p>
+            <p className="text-data text-ink-2">O torneio não publicou os líderes dos participantes.</p>
           )}
         </Section>
       </div>
@@ -549,9 +550,8 @@ export function Leaders({ edition, cards, data }) {
   const [favs] = useFavorites();
   const ranked = [...(data.stats.leaders ?? [])].sort((a, b) => weak(a) - weak(b) || sign * ((b[sort] ?? -1) - (a[sort] ?? -1)) || b.topCut - a.topCut);
   const max = sort === 'conversion' ? 1 : ranked.reduce((sum, l) => sum + (l[sort] ?? 0), 0);
-  const norm = (x) => (x ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const needle = norm(q.trim());
-  const matches = (l) => !needle || norm(l.name ?? leaderName(l.leader, cards)).includes(needle) || norm(l.leader).includes(needle);
+  const needle = normalizeSearch(q.trim());
+  const matches = (l) => !needle || normalizeSearch(l.name ?? leaderName(l.leader, cards)).includes(needle) || normalizeSearch(l.leader).includes(needle);
   const rankOf = new Map(ranked.map((l, i) => [l.leader, i + 1]));
   const rows = ranked.filter(matches).sort((a, b) => favs.includes(b.leader) - favs.includes(a.leader));
   return (
@@ -565,7 +565,7 @@ export function Leaders({ edition, cards, data }) {
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Buscar por nome ou código (ex.: Luffy, OP09)"
-          className="h-11 w-full rounded-xl border border-line bg-sheet pl-10 pr-11 text-base placeholder:text-ink-3 [&::-webkit-search-cancel-button]:hidden"
+          className="h-11 w-full rounded-box border border-line bg-sheet pl-10 pr-11 text-input placeholder:text-ink-3 [&::-webkit-search-cancel-button]:hidden"
         />
         {q && (
           <button type="button" onClick={() => setQ('')} aria-label="Limpar busca" className="absolute right-0 flex h-11 w-11 items-center justify-center text-ink-2 hover:text-ink">
@@ -604,17 +604,17 @@ export function Leaders({ edition, cards, data }) {
 
       {/* telas largas: tabela ordenável */}
       <Panel className={`mt-5 hidden overflow-x-auto ${rows.length ? 'md:block' : ''}`}>
-        <table className="w-full text-sm">
+        <table className="w-full text-data">
           <thead>
             <tr className="border-b border-line text-left">
-              <th className="px-3 py-2.5 text-xs font-bold uppercase tracking-[0.08em] text-ink-3">#</th>
-              <th className="px-2 py-2.5 text-xs font-bold uppercase tracking-[0.08em] text-ink-3">Líder</th>
+              <th className="px-3 py-2.5 text-label font-semibold text-ink-3">#</th>
+              <th className="px-2 py-2.5 text-label font-semibold text-ink-3">Líder</th>
               {COLS.map((c) => (
                 <th key={c.key} className="px-1 py-1.5 text-right" title={c.title} aria-sort={sort === c.key ? (dir === 'asc' ? 'ascending' : 'descending') : undefined}>
                   <button
                     type="button"
                     onClick={() => setSort(c.key)}
-                    className={`min-h-11 rounded-lg px-2 text-xs font-bold uppercase tracking-[0.06em] ${sort === c.key ? 'bg-accent text-paper' : 'text-ink-3 hover:bg-sheet-2 hover:text-ink'}`}
+                    className={`${ds.segment(sort === c.key).replace('px-3', 'px-2')}`}
                   >
                     {sort === c.key ? <SortLabel label={c.label} dir={dir} /> : c.label}
                   </button>
@@ -625,7 +625,7 @@ export function Leaders({ edition, cards, data }) {
           <tbody>
             {rows.map((l, i) => (
               <tr key={l.leader} className="border-b border-line last:border-0 hover:bg-sheet-2">
-                <td className="px-3 py-2 font-display text-lg tabular-nums text-ink-2">{rankOf.get(l.leader)}</td>
+                <td className="px-3 py-2 font-display text-rank tabular-nums text-ink-2">{rankOf.get(l.leader)}</td>
                 <td className="px-2 py-2">
                   <div className="flex items-center gap-2.5">
                     <LeaderThumb code={l.leader} cards={cards} size="h-11 w-11" />
@@ -638,8 +638,8 @@ export function Leaders({ edition, cards, data }) {
                     {c.key === 'conversion' && l.conversion != null ? (
                       <span title={`${l.participationsBase} participações na base`}>
                         {pct(l.conversion, 1)}
-                        <span className="ml-1 text-xs text-ink-3">/{l.participationsBase}</span>
-                        {l.participationsBase < SMALL_SAMPLE && <span className="block text-xs font-normal text-ink-3">amostra pequena</span>}
+                        <span className="ml-1 text-meta text-ink-3">/{l.participationsBase}</span>
+                        {l.participationsBase < SMALL_SAMPLE && <span className="block text-meta font-normal text-ink-3">amostra pequena</span>}
                       </span>
                     ) : (
                       fmt(l, c.key)
@@ -661,8 +661,8 @@ function ConsensusGroup({ title, hint, cards: list, cardsMap }) {
   return (
     <div className="mt-5 first:mt-0">
       <div className="mb-2.5 flex items-center gap-2">
-        <span className="text-xs font-bold uppercase tracking-[0.08em] text-ink-2">{title}</span>
-        <span className="text-xs text-ink-2">{hint}</span>
+        <span className="text-label font-semibold text-ink-2">{title}</span>
+        <span className="text-meta text-ink-2">{hint}</span>
         <span className="h-px flex-1 bg-line" />
       </div>
       <div className="grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-8">
@@ -711,29 +711,31 @@ export function Leader({ edition, cards, data, code }) {
           <CardTile code={code} cards={cards} />
         </div>
         <div className="min-w-0 flex-1">
-          <h1 className="font-display text-[2.1rem] leading-none">{l.name ?? leaderName(code, cards)}</h1>
-          <div className="mt-1 flex items-center gap-1.5 text-sm text-ink-2">
+          <h1 className="font-display text-display sm:text-hero">{l.name ?? leaderName(code, cards)}</h1>
+          <div className="mt-1 flex items-center gap-1.5 text-data text-ink-2">
             <ColorDots code={code} cards={cards} />
             {code} · {edition}
           </div>
+          <div className="mt-2 flex flex-wrap items-center gap-2">
           <button
             type="button"
             aria-pressed={isFav}
             onClick={() => toggleFav(code)}
-            className={`mt-2 inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-line px-3 text-sm font-bold ${isFav ? 'bg-accent text-paper' : 'bg-sheet hover:bg-sheet-2'}`}
+            className={`${isFav ? ds.buttonOutline.replace('text-accent', 'bg-accent text-paper') : ds.buttonGhost}`}
           >
-            <Icon name="star" filled={isFav} className={`h-4 w-4 ${isFav ? 'text-mark' : ''}`} />
+            <Icon name="star" filled={isFav} className={`h-3.5 w-3.5 ${isFav ? 'text-mark' : ''}`} />
             {isFav ? 'Nos favoritos' : 'Favoritar'}
           </button>
           {consensus?.decks > 0 && (
             <button
               type="button"
               onClick={() => document.getElementById('consenso')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-              className="ml-2 mt-2 inline-flex min-h-11 items-center rounded-xl border border-line bg-sheet px-3 text-sm font-bold hover:bg-sheet-2"
+              className={ds.buttonGhost}
             >
               Lista consenso
             </button>
           )}
+          </div>
           <div className="mt-3 grid grid-cols-3 gap-x-3 gap-y-2 sm:grid-cols-5">
             <Figure value={l.topCut} label="no top" />
             <Figure value={l.top8 ?? '—'} label="top 8" />
@@ -779,7 +781,7 @@ export function Leader({ edition, cards, data, code }) {
       <Section id="consenso" title="Lista consenso" aside={consensus?.decks ? `${consensus.decks} listas do top` : null}>
         {consensus?.decks ? (
           <>
-            <p className="mb-4 max-w-prose text-sm text-pretty text-ink-2">
+            <p className="mb-4 max-w-prose text-data text-pretty text-ink-2">
               O número no canto é a média de cópias; embaixo, em quantas listas do top a carta aparece. Comece pelo núcleo e ajuste com as opções.
             </p>
             <ConsensusGroup title="Núcleo" hint="90% ou mais das listas" cards={core} cardsMap={cards} />

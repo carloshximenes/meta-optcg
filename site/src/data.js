@@ -39,6 +39,8 @@ export function leaderName(code, cards) {
   return cards?.[code]?.name ?? code;
 }
 
+export const normalizeSearch = (value) => (value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
 export function leaderColors(code, cards) {
   return (cards?.[code]?.colors ?? []).map((c) => COLOR_HEX[c] ?? '#71717a');
 }

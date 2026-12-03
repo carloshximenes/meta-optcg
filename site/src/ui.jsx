@@ -93,8 +93,8 @@ export function Section({ id, title, aside, action, children, className = '' }) 
   return (
     <section id={id} className={`mt-9 scroll-mt-20 ${className}`}>
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-line pb-2">
-        <h2 className="shrink-0 font-display text-xl text-ink">{title}</h2>
-        {aside && <span className="text-xs text-ink-3">{aside}</span>}
+        <h2 className="shrink-0 font-display text-title text-ink">{title}</h2>
+        {aside && <span className="text-meta text-ink-3">{aside}</span>}
       </div>
       {children}
       {action && <div className="mt-2 flex justify-end">{action}</div>}
@@ -102,11 +102,38 @@ export function Section({ id, title, aside, action, children, className = '' }) 
   );
 }
 
-export const Panel = ({ className = '', children }) => <div className={`rounded-xl border border-line bg-sheet ${className}`}>{children}</div>;
+/** Componentes do design system OPlay, com as cores do Meta OPTCG. Ver docs/design-system.md. */
+export const ds = {
+  buttonOutline: 'inline-flex items-center justify-center gap-1.5 rounded-full border border-accent px-3 py-1 text-meta font-medium text-accent transition-colors hover:bg-accent hover:text-paper',
+  buttonGhost: 'inline-flex items-center justify-center gap-1.5 rounded-full border border-line px-3 py-1 text-meta font-medium text-ink-2 transition-colors hover:border-accent hover:text-ink',
+  segmented: 'inline-flex max-w-full overflow-x-auto rounded-full border border-line p-0.5 text-label',
+  segment: (on) => `shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 transition-colors max-sm:min-h-9 ${on ? 'bg-accent font-medium text-paper' : 'text-ink-2 hover:text-ink'}`,
+  tabList: 'flex min-w-0 gap-1 overflow-x-auto border-b border-line [scrollbar-width:none]',
+  tab: (on) => `relative -mb-px inline-flex shrink-0 rounded-t-box px-3 py-2.5 text-ui sm:px-4 ${on ? 'border border-b-0 border-line bg-sheet font-medium text-ink' : 'border border-transparent text-ink-2 hover:bg-sheet-2 hover:text-ink'}`,
+  chip: (on) => `inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-meta font-medium transition-colors ${on ? 'border-accent bg-accent/12 text-ink' : 'border-line bg-sheet text-ink-2 hover:border-ink-3'}`,
+  card: 'rounded-box border border-line bg-sheet',
+  control: 'rounded-box border border-line bg-sheet text-ink hover:border-accent',
+  sectionHead: 'mb-3 flex items-center gap-2 border-b border-line pb-1.5',
+  sectionTitle: 'text-label font-semibold uppercase tracking-[0.08em] text-ink',
+};
+
+export function Block({ title, aside, children, className = '' }) {
+  return (
+    <section className={`mt-8 ${className}`}>
+      <div className={ds.sectionHead}>
+        <h3 className={ds.sectionTitle}>{title}</h3>
+        {aside && <span className="ml-auto text-meta text-ink-3">{aside}</span>}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+export const Panel = ({ className = '', children }) => <div className={`rounded-box border border-line bg-sheet ${className}`}>{children}</div>;
 
 export function MoreLink({ to, children }) {
   return (
-    <Link to={to} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-accent hover:underline">
+    <Link to={to} className="inline-flex min-h-11 items-center gap-1 text-ui font-semibold text-accent hover:underline">
       {children}
       <Icon name="next" className="h-4 w-4" />
     </Link>
@@ -153,7 +180,7 @@ export function ChartLeaderLabel({ code, cards, edition }) {
         <ColorDots code={code} cards={cards} />
         <span className="truncate font-semibold">{leaderName(code, cards)}</span>
       </span>
-      {code && <span className="block truncate text-xs text-ink-3">{code}</span>}
+      {code && <span className="block truncate text-meta text-ink-3">{code}</span>}
     </span>
   );
   return code ? <Link to={`/${edition}/lider/${code}`} className="block min-w-0 hover:underline">{content}</Link> : content;
@@ -163,8 +190,8 @@ export function LeaderLabel({ code, cards, edition, small = false, showCode = tr
   const content = (
     <span className="inline-flex min-w-0 items-center gap-1.5">
       <ColorDots code={code} cards={cards} />
-      <span className={`truncate font-semibold ${small ? 'text-sm' : ''}`}>{leaderName(code, cards)}</span>
-      {code && showCode && <span className="shrink-0 text-xs text-ink-3">{code}</span>}
+      <span className={`truncate font-semibold ${small ? 'text-data' : ''}`}>{leaderName(code, cards)}</span>
+      {code && showCode && <span className="shrink-0 text-meta text-ink-3">{code}</span>}
     </span>
   );
   return code ? (
@@ -213,8 +240,8 @@ export function LeaderMeter({ value, max = 1, colors = [], className = 'h-2.5' }
 export function Figure({ value, label, strong = false, className = '' }) {
   return (
     <div className={`min-w-0 ${className}`}>
-      <div className={`font-display text-2xl tabular-nums ${strong ? 'text-accent' : 'text-ink'}`}>{value}</div>
-      <div className="mt-0.5 text-xs text-ink-3">{label}</div>
+      <div className={`font-display text-figure tabular-nums ${strong ? 'text-accent' : 'text-ink'}`}>{value}</div>
+      <div className="mt-0.5 text-meta text-ink-3">{label}</div>
     </div>
   );
 }
@@ -222,9 +249,9 @@ export function Figure({ value, label, strong = false, className = '' }) {
 export function DateBadge({ iso }) {
   const { day, month } = dateParts(iso);
   return (
-    <div className="flex h-12 w-11 shrink-0 flex-col items-center justify-center rounded-xl border border-line bg-sheet">
-      <span className="text-[0.75rem] font-bold uppercase leading-none text-ink-3">{month}</span>
-      <span className="font-display text-xl tabular-nums">{day}</span>
+    <div className="flex h-12 w-11 shrink-0 flex-col items-center justify-center rounded-box border border-line bg-sheet">
+      <span className="text-tiny font-semibold uppercase leading-none text-ink-3">{month}</span>
+      <span className="font-display text-rank tabular-nums">{day}</span>
     </div>
   );
 }
@@ -233,7 +260,7 @@ export function Placement({ n }) {
   const first = n === 1;
   return (
     <span
-      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg font-display text-lg tabular-nums ${first ? 'bg-mark text-paper' : n <= 4 ? 'text-ink' : 'text-ink-3'}`}
+      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg font-display text-rank tabular-nums ${first ? 'bg-mark text-paper' : n <= 4 ? 'text-ink' : 'text-ink-3'}`}
       aria-label={`${n}º lugar`}
     >
       {n}
@@ -253,8 +280,8 @@ export function DeckGrid({ deck, leader, cards }) {
     <div className="grid grid-cols-4 gap-x-2 gap-y-2.5 sm:grid-cols-6 lg:grid-cols-8">
       {groups.flatMap((g) => [
         <div key={`h-${g.key}`} className="col-span-full mt-1.5 flex items-center gap-2 first:mt-0">
-          <span className="text-xs font-bold uppercase tracking-[0.08em] text-ink-2">{GROUP_PT[g.key]}</span>
-          {g.key !== 'Leader' && <span className="rounded-md bg-white/[0.08] px-1.5 text-xs font-bold tabular-nums text-ink">{g.count}</span>}
+          <span className="text-label font-semibold text-ink-2">{GROUP_PT[g.key]}</span>
+          {g.key !== 'Leader' && <span className="rounded-md bg-white/[0.08] px-1.5 text-meta font-bold tabular-nums text-ink">{g.count}</span>}
           <span className="h-px flex-1 bg-line" />
         </div>,
         ...g.cards.map((c) => <CardTile key={c.code} code={c.code} qty={c.qty} cards={cards} highlight={c.code === leader} />),
@@ -276,7 +303,7 @@ export function CardTile({ code, qty, cards, highlight = false, caption }) {
         className={`relative aspect-[600/838] overflow-hidden rounded-lg border border-line ${ok ? 'bg-paper' : 'bg-sheet-2'} ${highlight ? 'outline-[3px] outline-offset-1 outline-mark' : ''}`}
       >
         {!ok && !erro && (
-          <span className="absolute inset-x-1 top-1/2 -translate-y-1/2 px-0.5 text-center text-xs font-semibold leading-tight text-ink-2 [overflow-wrap:anywhere]">
+          <span className="absolute inset-x-1 top-1/2 -translate-y-1/2 px-0.5 text-center text-meta font-semibold leading-tight text-ink-2 [overflow-wrap:anywhere]">
             {breakable(name)}
             <span className="mt-0.5 block font-normal text-ink-3">{code}</span>
           </span>
@@ -284,18 +311,18 @@ export function CardTile({ code, qty, cards, highlight = false, caption }) {
         {!erro ? (
           <img src={cardImage(code, cards)} alt={name} loading="lazy" onLoad={() => setOk(true)} onError={() => setErro(true)} className={`relative h-full w-full object-cover ${ok ? '' : 'opacity-0'}`} />
         ) : (
-          <div className="flex h-full flex-col items-center justify-center bg-sheet p-1 text-center text-xs leading-tight text-ink-2 [overflow-wrap:anywhere]">
+          <div className="flex h-full flex-col items-center justify-center bg-sheet p-1 text-center text-meta leading-tight text-ink-2 [overflow-wrap:anywhere]">
             {breakable(name)}
             <span className="mt-0.5 text-ink-3">{code}</span>
           </div>
         )}
         {qty != null && (
-          <span className="absolute bottom-0 right-0 flex h-6 min-w-6 items-center justify-center rounded-tl-lg bg-paper/90 px-1.5 font-display text-sm tabular-nums text-ink">
+          <span className="absolute bottom-0 right-0 flex h-6 min-w-6 items-center justify-center rounded-tl-lg bg-paper/90 px-1.5 font-display text-data tabular-nums text-ink">
             {qty}
           </span>
         )}
       </div>
-      {caption && <figcaption className="mt-1 truncate text-center text-xs text-ink-2">{caption}</figcaption>}
+      {caption && <figcaption className="mt-1 truncate text-center text-meta text-ink-2">{caption}</figcaption>}
     </figure>
   );
 }
@@ -305,18 +332,18 @@ const TYPE_PT = { Character: 'Personagens', Event: 'Eventos', Stage: 'Stages' };
 function StatTitle({ children, extra }) {
   return (
     <div className="mb-2.5 flex items-baseline gap-2">
-      <span className="text-xs font-bold uppercase tracking-[0.08em] text-ink-2">{children}</span>
-      {extra && <span className="text-xs text-ink-2">{extra}</span>}
+      <span className="text-label font-semibold text-ink-2">{children}</span>
+      {extra && <span className="text-meta text-ink-2">{extra}</span>}
     </div>
   );
 }
 
 function StatRows({ rows }) {
   return (
-    <div className="space-y-1 text-sm">
+    <div className="space-y-1 text-data">
       {rows.map(([label, value]) => (
         <div key={label} className="flex items-baseline gap-2.5">
-          <span className="w-6 text-right font-display text-lg tabular-nums">{value}</span>
+          <span className="w-6 text-right font-display text-rank tabular-nums">{value}</span>
           <span className="text-ink-2">{label}</span>
         </div>
       ))}
@@ -338,13 +365,13 @@ export function DeckStats({ deck, leader, cards }) {
         <div className="flex items-end gap-1">
           {s.curve.map((n, i) => (
             <div key={i} className="flex min-w-0 flex-1 flex-col items-center">
-              <span className="mb-0.5 h-4 text-xs font-bold tabular-nums">{n || ''}</span>
+              <span className="mb-0.5 h-4 text-meta font-bold tabular-nums">{n || ''}</span>
               {n ? (
                 <div className="w-full max-w-6 rounded-t-md bg-accent/80" style={{ height: `${Math.max(5, (n / maxCurve) * BAR)}px` }} />
               ) : (
                 <div className="h-px w-full max-w-6" />
               )}
-              <span className="w-full border-t border-line pt-0.5 text-center text-xs tabular-nums text-ink-2">{i === 10 ? '10+' : i}</span>
+              <span className="w-full border-t border-line pt-0.5 text-center text-meta tabular-nums text-ink-2">{i === 10 ? '10+' : i}</span>
             </div>
           ))}
         </div>
@@ -355,12 +382,12 @@ export function DeckStats({ deck, leader, cards }) {
           <div className="flex items-end gap-2">
             {s.colors.map((c) => (
               <div key={c.color} className="flex w-9 flex-col items-center">
-                <span className="mb-0.5 text-xs font-bold tabular-nums">{c.count}</span>
+                <span className="mb-0.5 text-meta font-bold tabular-nums">{c.count}</span>
                 <div
                   className={`w-7 rounded-t-md ${c.color === 'Black' ? 'ring-1 ring-inset ring-white/60' : ''}`}
                   style={{ height: `${Math.max(5, (c.count / maxColor) * BAR)}px`, background: COLOR_HEX[c.color] ?? '#71717a' }}
                 />
-                <span className="w-full border-t border-line pt-0.5 text-center text-xs text-ink-2">{COLOR_PT[c.color] ?? c.color}</span>
+                <span className="w-full border-t border-line pt-0.5 text-center text-meta text-ink-2">{COLOR_PT[c.color] ?? c.color}</span>
               </div>
             ))}
           </div>
@@ -374,7 +401,7 @@ export function DeckStats({ deck, leader, cards }) {
         <StatTitle>Counter</StatTitle>
         <StatRows rows={[['+1000', s.counter.plus1000], ['+2000', s.counter.plus2000], ['sem counter', s.counter.none]]} />
       </div>
-      {s.unknown > 0 && <p className="col-span-2 text-xs text-ink-3 lg:col-span-4">{s.unknown} carta(s) sem dados no catálogo ficaram fora das contas.</p>}
+      {s.unknown > 0 && <p className="col-span-2 text-meta text-ink-3 lg:col-span-4">{s.unknown} carta(s) sem dados no catálogo ficaram fora das contas.</p>}
     </div>
   );
 }
@@ -393,12 +420,12 @@ export function EmptyState({ children, action }) {
 /** "Como ler os números": definições sempre visíveis no toque (sem depender de title). */
 export function HowToRead({ cuts, small = 10, className = '' }) {
   return (
-    <details className={`group mt-3 rounded-xl border border-line bg-sheet ${className}`}>
-      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-3 font-bold [&::-webkit-details-marker]:hidden">
+    <details className={`group mt-6 ${className}`}>
+      <summary className={`flex min-h-9 cursor-pointer list-none items-center gap-2 border-b border-line pb-1.5 ${ds.sectionTitle} [&::-webkit-details-marker]:hidden`}>
         Como ler os números
-        <Icon name="down" className="h-4 w-4 transition-transform group-open:rotate-180" />
+        <Icon name="down" className="h-3.5 w-3.5 text-ink-3 transition-transform group-open:rotate-180" />
       </summary>
-      <dl className="grid gap-x-4 gap-y-2 border-t border-line px-3 py-3 text-sm sm:grid-cols-[auto_1fr]">
+      <dl className={`mt-3 grid gap-x-4 gap-y-2 px-3 py-3 text-data sm:grid-cols-[auto_1fr] ${ds.card}`}>
         <dt className="font-bold">No top</dt>
         <dd className="text-ink-2">Vezes que o líder entrou no top cut publicado de um torneio.</dd>
         <dt className="font-bold">T32, T16, T8, T4</dt>

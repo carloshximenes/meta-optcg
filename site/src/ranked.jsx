@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { dateBR, leaderName } from './data.js';
-import { ColorDots, EmptyState, LeaderThumb, Section } from './ui.jsx';
+import { ColorDots, EmptyState, LeaderThumb, Section, ds } from './ui.jsx';
 
 const number = new Intl.NumberFormat('pt-BR');
 const decimal = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -33,15 +33,15 @@ export function Ranked({ snapshots, cards }) {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-[2.4rem]">Ranked</h1>
-          <p className="mt-1.5 max-w-2xl text-sm text-ink-2">
+          <h1 className="font-display text-display sm:text-hero">Ranked</h1>
+          <p className="mt-1.5 max-w-2xl text-lead text-ink-2">
             Dados do simulador · {current.source}. Não fazem parte dos resultados de torneios.
           </p>
         </div>
-        <label className="flex flex-col gap-1 text-xs font-semibold text-ink-2">
+        <label className="flex flex-col gap-1 text-label font-medium text-ink-2">
           Formato e data
           <select value={snapshotId(current)} onChange={(event) => setSelected(event.target.value)}
-            className="min-h-11 rounded-xl border border-line bg-sheet px-3 text-sm font-semibold text-ink">
+            className={`min-h-9 px-3 text-label font-medium ${ds.control}`}>
             {ordered.map((snapshot) => (
               <option key={snapshotId(snapshot)} value={snapshotId(snapshot)}>
                 {snapshot.format} - {dateBR(snapshot.date)}
@@ -52,10 +52,10 @@ export function Ranked({ snapshots, cards }) {
       </div>
 
       <Section title="Top 10 do simulador" aside={`${current.format} · ${dateBR(current.date)}`}>
-        <div role="region" aria-label="Tabela do ranking Ranked" tabIndex={0} className="relative overflow-x-auto rounded-xl border border-line bg-sheet">
-          <table className="w-full min-w-[690px] text-left text-sm tabular-nums">
+        <div role="region" aria-label="Tabela do ranking Ranked" tabIndex={0} className="relative overflow-x-auto rounded-box border border-line bg-sheet">
+          <table className="w-full min-w-[690px] text-left text-data tabular-nums">
             <caption className="sr-only">Ranking de líderes do simulador</caption>
-            <thead className="border-b border-line bg-sheet-2 text-xs text-ink-2">
+            <thead className="border-b border-line bg-sheet-2 text-label font-medium text-ink-2">
               <tr>
                 <th scope="col" className="px-3 py-3">Pos.</th>
                 <th scope="col" className="px-3 py-3">Líder</th>
@@ -69,7 +69,7 @@ export function Ranked({ snapshots, cards }) {
             <tbody className="divide-y divide-line">
               {current.ranking.map((row) => (
                 <tr key={row.rank}>
-                  <td className={`px-3 py-2 font-display text-xl ${row.rank === 1 ? 'text-mark' : 'text-ink-2'}`}>{row.rank}</td>
+                  <td className={`px-3 py-2 font-display text-rank ${row.rank === 1 ? 'text-mark' : 'text-ink-2'}`}>{row.rank}</td>
                   <th scope="row" className="px-3 py-2 font-normal">
                     <span className="flex items-center gap-2">
                       <LeaderThumb code={row.leader} cards={cards} />
@@ -78,7 +78,7 @@ export function Ranked({ snapshots, cards }) {
                           <ColorDots code={row.leader} cards={cards} />
                           {leaderName(row.leader, cards)}
                         </span>
-                        <span className="block text-xs text-ink-3">{row.leader}</span>
+                        <span className="block text-meta text-ink-3">{row.leader}</span>
                       </span>
                     </span>
                   </th>
@@ -92,11 +92,11 @@ export function Ranked({ snapshots, cards }) {
             </tbody>
           </table>
         </div>
-        <p className="mt-2 text-xs text-ink-3">Deslize a tabela para ver todas as colunas.</p>
+        <p className="mt-2 text-meta text-ink-3">Deslize a tabela para ver todas as colunas.</p>
       </Section>
 
       <Section title="Confrontos" aside="Taxa de vitória no simulador">
-        <aside aria-label="Legenda dos confrontos" className="mb-3 rounded-xl border border-line bg-sheet px-4 py-3 text-sm text-ink-2">
+        <aside aria-label="Legenda dos confrontos" className="mb-3 rounded-box border border-line bg-sheet px-4 py-3 text-data text-ink-2">
           <p className="font-semibold text-ink">Legenda</p>
           <p className="mt-1">Cada valor é a taxa de vitória do líder da linha contra o líder da coluna.</p>
           <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
@@ -104,10 +104,10 @@ export function Ranked({ snapshots, cards }) {
             <li><span className="font-semibold text-ink">*</span> calculado a partir do confronto inverso</li>
             <li><span className="font-semibold text-ink">?</span> sem dados</li>
           </ul>
-          <p className="mt-2 text-xs text-ink-3">Deslize para ver os confrontos.</p>
+          <p className="mt-2 text-meta text-ink-3">Deslize para ver os confrontos.</p>
         </aside>
-        <div role="region" aria-label="Matriz de confrontos Ranked" tabIndex={0} className="relative overflow-x-auto rounded-xl border border-line bg-sheet">
-          <table className="w-full border-collapse text-left text-xs tabular-nums">
+        <div role="region" aria-label="Matriz de confrontos Ranked" tabIndex={0} className="relative overflow-x-auto rounded-box border border-line bg-sheet">
+          <table className="w-full border-collapse text-left text-meta tabular-nums">
             <caption className="sr-only">Taxa de vitória dos líderes das linhas contra os líderes das colunas</caption>
             <thead>
               <tr>
@@ -115,7 +115,7 @@ export function Ranked({ snapshots, cards }) {
                 {leaders.map((code) => (
                   <th key={code} scope="col" title={`${leaderName(code, cards)} ${code}`} className="min-w-20 border-b border-r border-line bg-sheet-2 px-2 py-2 text-center">
                     <span className="inline-flex"><LeaderThumb code={code} cards={cards} size="h-12 w-12" /></span>
-                    <span aria-hidden="true" className="block whitespace-nowrap text-xs font-normal text-ink-3">{code}</span>
+                    <span aria-hidden="true" className="block whitespace-nowrap text-meta font-normal text-ink-3">{code}</span>
                     <span className="sr-only">{leaderName(code, cards)} {code}</span>
                   </th>
                 ))}
@@ -126,7 +126,7 @@ export function Ranked({ snapshots, cards }) {
                 <tr key={leader}>
                   <th scope="row" title={`${leaderName(leader, cards)} ${leader}`} className="sticky left-0 z-10 border-b border-r border-line bg-sheet px-2 py-2 text-center">
                     <span className="inline-flex"><LeaderThumb code={leader} cards={cards} size="h-12 w-12" /></span>
-                    <span aria-hidden="true" className="block whitespace-nowrap text-xs font-normal text-ink-3">{leader}</span>
+                    <span aria-hidden="true" className="block whitespace-nowrap text-meta font-normal text-ink-3">{leader}</span>
                     <span className="sr-only">{leaderName(leader, cards)} {leader}</span>
                   </th>
                   {leaders.map((opponent) => {
