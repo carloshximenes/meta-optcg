@@ -1,0 +1,192 @@
+{
+  "id": "7027dc08-d0f2-417a-954f-37aa80448788",
+  "game_id": "optcg",
+  "tournament_name": "Flame-Flame Fruit Coliseum in Hong Kong S.A.R ",
+  "format": "OP18",
+  "set_group": "OP18",
+  "program_id": null,
+  "start_date": "2026-11-27",
+  "source": "https://d.bandai-tcg-plus.com/opja/tournament/single/01M8X7B14VAT8TXGYCCQ86WCFN",
+  "player_count": null,
+  "rounds": null,
+  "pie_chart_urls": [
+    "tournament-images/optcg/optcg_7027dc08-d0f2-417a-954f-37aa80448788_1796318681639.png"
+  ],
+  "video_url": null,
+  "video_label": null,
+  "leader_breakdown": [],
+  "top_cut_breakdown": [
+    {
+      "count": 3,
+      "deck_type": "OP13-001"
+    },
+    {
+      "count": 2,
+      "deck_type": "OP17-039"
+    },
+    {
+      "count": 1,
+      "deck_type": "OP18-060"
+    },
+    {
+      "count": 1,
+      "deck_type": "OP05-098"
+    },
+    {
+      "count": 1,
+      "deck_type": "OP09-042"
+    }
+  ],
+  "event_type": "Large Official Event",
+  "created_at": "2026-12-03T16:41:51.987773+00:00",
+  "tournament_results": [
+    {
+      "id": "4e71cf40-16c4-459f-8797-42ea18a4c6a7",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP13-001",
+      "placement": 1,
+      "social_url": null,
+      "deck_colors": [
+        "Red",
+        "Green"
+      ],
+      "player_name": "KFL",
+      "result_order": 1,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP13-001:1,OP01-016:4,EB02-017:4,EB04-002:2,ST21-003:4,OP14-031:4,OP18-031:4,OP13-027:4,OP15-032:1,OP18-034:4,EB04-007:4,OP18-118:4,OP04-016:1,OP12-037:2,OP05-038:4,ST31-005:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "6e249c09-1fa5-46f7-ac11-1d889eb94597",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP17-039",
+      "placement": 2,
+      "social_url": null,
+      "deck_colors": [
+        "Blue"
+      ],
+      "player_name": "江子興 Kong Wilson Tze Hing",
+      "result_order": 2,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP17-039:1,OP08-051:3,OP17-050:2,OP17-045:4,OP17-052:4,OP17-054:4,OP17-042:2,OP17-044:3,OP17-046:4,OP17-049:4,OP17-040:4,OP17-048:4,OP17-118:4,OP17-055:4,OP17-056:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "fff86f18-a89a-4fe2-9858-7f5c5bb87287",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP17-039",
+      "placement": 3,
+      "social_url": null,
+      "deck_colors": [
+        "Blue"
+      ],
+      "player_name": "陳昱霖",
+      "result_order": 3,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP17-039:1,OP08-051:4,OP17-045:4,OP17-052:4,OP17-054:4,OP17-042:3,OP17-044:1,OP17-046:4,EB05-028:1,OP17-049:4,OP17-040:4,OP17-048:4,OP14-049:1,OP17-118:4,OP17-055:4,OP17-056:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "f55b71be-617f-4975-9825-0291c652be09",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP18-060",
+      "placement": 4,
+      "social_url": null,
+      "deck_colors": [
+        "Purple",
+        "Black"
+      ],
+      "player_name": "BRM",
+      "result_order": 4,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP18-060:1,OP18-084:4,OP18-085:4,OP17-074:4,OP18-064:4,OP18-083:4,OP13-091:1,OP18-088:3,OP18-119:4,OP18-093:6,ST34-004:1,OP18-065:2,OP13-096:1,OP18-095:4,OP18-096:4,OP18-097:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "4818b35a-b668-48d2-931b-d8df14d75759",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP13-001",
+      "placement": 5,
+      "social_url": null,
+      "deck_colors": [
+        "Red",
+        "Green"
+      ],
+      "player_name": "花王",
+      "result_order": 5,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP13-001:1,OP01-016:4,EB02-017:4,EB04-002:4,OP18-026:4,OP14-022:2,OP14-031:4,OP18-031:4,OP13-027:4,OP15-032:1,EB04-007:4,OP18-118:4,OP12-037:2,OP13-040:1,OP05-038:4,ST31-005:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "be0ca771-63e0-4d7e-b5a7-289fb70b082c",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP05-098",
+      "placement": 6,
+      "social_url": null,
+      "deck_colors": [
+        "Yellow"
+      ],
+      "player_name": "Momochikchik",
+      "result_order": 6,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP05-098:1,OP17-113:4,OP11-106:4,OP15-103:4,OP17-107:4,OP17-109:4,OP17-102:4,OP17-106:4,EB04-058:4,OP17-114:4,OP17-110:4,OP16-119:2,OP17-112:4,OP06-115:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "367f05fb-3352-4442-b63a-7858861fc63d",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP13-001",
+      "placement": 7,
+      "social_url": null,
+      "deck_colors": [
+        "Red",
+        "Green"
+      ],
+      "player_name": "RedRabbit",
+      "result_order": 7,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP13-001:1,OP01-016:4,EB02-017:4,EB04-002:2,OP18-026:4,OP14-022:2,OP14-031:2,OP18-031:4,OP13-027:4,OP15-032:2,OP18-034:3,EB04-007:4,OP18-118:3,OP17-022:2,OP04-016:1,OP13-040:1,OP05-038:4,ST31-005:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "52b46fca-502f-4293-b90f-52bbac021905",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP09-042",
+      "placement": 8,
+      "social_url": null,
+      "deck_colors": [
+        "Blue"
+      ],
+      "player_name": "Sung Jin Kim",
+      "result_order": 8,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP09-042:1,OP09-056:4,OP18-047:4,OP18-051:2,ST25-001:3,ST25-002:4,ST25-005:4,OP16-056:4,EB05-028:1,OP09-048:4,P-084:1,ST25-003:4,OP18-046:1,EB05-021:4,OP09-051:4,OP18-059:1,OP09-057:4,OP16-058:1&type=optcg"
+      ],
+      "deck_type_secondary": null
+    }
+  ]
+}

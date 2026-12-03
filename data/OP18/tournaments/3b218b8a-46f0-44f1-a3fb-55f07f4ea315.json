@@ -1,0 +1,195 @@
+{
+  "id": "3b218b8a-46f0-44f1-a3fb-55f07f4ea315",
+  "game_id": "optcg",
+  "tournament_name": "BANDAI CARD GAMES Fest 26-27 in Hong Kong S.A.R Championship2026 -1on1 ",
+  "format": "OP18",
+  "set_group": "OP18",
+  "program_id": null,
+  "start_date": "2026-11-28",
+  "source": "https://d.bandai-tcg-plus.com/opja/tournament/single/01M8X7ARGBCNT1YJEV4CBN2QX8",
+  "player_count": null,
+  "rounds": null,
+  "pie_chart_urls": [
+    "tournament-images/optcg/optcg_3b218b8a-46f0-44f1-a3fb-55f07f4ea315_1796319313326.png"
+  ],
+  "video_url": null,
+  "video_label": null,
+  "leader_breakdown": [],
+  "top_cut_breakdown": [
+    {
+      "count": 2,
+      "deck_type": "OP09-042"
+    },
+    {
+      "count": 2,
+      "deck_type": "OP17-039"
+    },
+    {
+      "count": 1,
+      "deck_type": "OP15-058"
+    },
+    {
+      "count": 1,
+      "deck_type": "OP18-060"
+    },
+    {
+      "count": 1,
+      "deck_type": "ST10-002"
+    },
+    {
+      "count": 1,
+      "deck_type": "OP13-001"
+    }
+  ],
+  "event_type": "Large Official Event",
+  "created_at": "2026-12-03T16:41:51.987773+00:00",
+  "tournament_results": [
+    {
+      "id": "3d395e34-b1ff-4d5d-bd60-c12025be5041",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP15-058",
+      "placement": 1,
+      "social_url": null,
+      "deck_colors": [
+        "Purple"
+      ],
+      "player_name": "Heison@@@1",
+      "result_order": 1,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP15-058:1,OP12-071:4,OP15-061:4,OP15-066:4,OP15-067:4,OP12-063:4,OP10-067:1,OP15-060:2,OP15-118:4,OP13-076:1,OP15-074:3,OP15-075:4,OP15-076:4,OP15-077:4,OP15-078:4,OP05-077:3&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "cb6b20be-e5d6-4009-91bc-247b50f1f0c0",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP09-042",
+      "placement": 2,
+      "social_url": null,
+      "deck_colors": [
+        "Blue"
+      ],
+      "player_name": "海軍士兵",
+      "result_order": 2,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP09-042:1,OP09-056:4,OP18-047:2,OP18-051:4,ST25-001:4,ST25-002:4,ST25-005:4,OP16-056:4,EB05-028:2,OP09-048:4,P-084:1,ST25-003:4,OP18-046:1,EB05-021:4,OP09-051:4,OP09-057:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "3c497264-03dd-43f2-991b-80cb3e451c42",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP17-039",
+      "placement": 3,
+      "social_url": null,
+      "deck_colors": [
+        "Blue"
+      ],
+      "player_name": "Soloman",
+      "result_order": 3,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP17-039:1,OP08-051:4,OP17-045:4,OP17-052:4,OP17-054:4,OP17-042:3,OP17-044:3,OP17-046:4,OP17-049:4,OP17-040:4,OP17-048:4,OP17-118:4,OP17-055:4,OP17-056:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "7c0c3c16-7160-4df9-a836-55d9ac86b039",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP18-060",
+      "placement": 3,
+      "social_url": null,
+      "deck_colors": [
+        "Purple",
+        "Black"
+      ],
+      "player_name": "AChi_",
+      "result_order": 4,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP18-060:1,OP18-084:4,OP18-085:4,OP18-064:4,OP18-083:4,OP13-091:1,OP18-088:4,OP18-119:4,OP18-093:6,OP18-065:2,OP15-078:4,OP18-095:4,OP18-096:4,OP05-077:1,OP18-097:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "c7f18067-3fba-42a0-8d0d-18a05453de56",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "ST10-002",
+      "placement": 5,
+      "social_url": null,
+      "deck_colors": [
+        "Red",
+        "Purple"
+      ],
+      "player_name": "tuna",
+      "result_order": 5,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=ST10-002:1,OP01-016:4,EB04-002:3,EB05-033:4,ST21-003:2,ST18-001:3,OP13-061:2,OP17-074:4,EB01-061:4,EB04-007:4,P-107:3,OP05-119:4,OP15-078:4,OP09-078:4,OP09-077:1,ST31-005:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "af3ecfb1-000c-44c8-8161-77ab244e536e",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP17-039",
+      "placement": 5,
+      "social_url": null,
+      "deck_colors": [
+        "Blue"
+      ],
+      "player_name": "皮皮公仔",
+      "result_order": 6,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP17-039:1,OP08-051:4,OP17-045:4,OP17-052:4,OP17-054:4,OP17-042:3,OP17-044:3,OP17-046:4,OP17-049:4,OP17-040:4,OP17-048:4,OP17-118:4,OP17-055:4,OP17-056:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "22c4fd01-8820-42d6-bf4d-3208db0c4fab",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP09-042",
+      "placement": 5,
+      "social_url": null,
+      "deck_colors": [
+        "Blue"
+      ],
+      "player_name": "吳家樂 NG KA LOK",
+      "result_order": 7,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP09-042:1,OP09-056:4,OP17-050:4,OP18-047:3,OP18-051:3,ST25-002:4,ST25-005:4,OP16-056:4,OP09-048:4,ST25-003:4,EB05-021:4,OP09-051:4,OP09-057:4,OP09-060:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "4f130f3c-dffe-418b-8b30-08ac918d9427",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP13-001",
+      "placement": 5,
+      "social_url": null,
+      "deck_colors": [
+        "Red",
+        "Green"
+      ],
+      "player_name": "CHEF",
+      "result_order": 8,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP13-001:1,OP01-016:4,OP15-009:4,EB02-017:2,EB04-002:4,OP14-031:4,OP18-031:4,OP13-027:4,OP15-032:1,OP18-034:4,EB04-007:4,OP18-118:3,OP17-022:2,OP05-038:4,OP08-036:2,ST31-005:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    }
+  ]
+}
