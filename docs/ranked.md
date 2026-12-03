@@ -37,7 +37,9 @@ As datas dos rankings global e brasileiro são independentes entre si e da data
 dos confrontos. O rating,
 as posições e as partidas exibidas pertencem ao ranking de jogadores; não são
 estatísticas do ranking de líderes. Cada deck informa suas próprias partidas e
-data da última utilização. A lista estruturada de cartas não inclui o líder,
+data da última utilização. Os detalhes agrupam listas e estatísticas por líder,
+distinguindo as partidas do líder das partidas de cada lista; líderes sem lista e
+listas sem estatísticas permanecem visíveis. A lista estruturada de cartas não inclui o líder,
 que é apresentado separadamente a partir do código informado pela fonte. As
 decklists mostram a mesma curva de custo, cores, tipos e counters das listas de
 torneios, sem contar o líder nessas estatísticas, e usam os mesmos controles

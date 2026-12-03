@@ -81,7 +81,37 @@ test('ranking de jogadores separa Global e Brasil e exibe decklist com líder e 
   assert.match(details, /Counter/);
   assert.match(details, />4<\/span>[\s\S]*?>\+1000<\/span>/);
   assert.doesNotMatch(details, />Verm\.<\/span>/);
-  assert.match(page, /8 partidas/);
+  assert.match(page, /8 partidas com a lista/);
+});
+
+test('detalhes agrupam estatísticas e listas por líder sem omitir dados ausentes', async () => {
+  const { RankedLeaderboard } = await server.ssrLoadModule('/src/ranked-leaderboard.jsx');
+  const deck = (leader, games) => ({
+    leader, leader_name: leader, games, last_played: '2026-11-25T12:00:00Z',
+    deck_size: 4, deck_code: `1x${leader}\n4xEB06-001`, cards: [{ card: 'EB06-001', qty: 4 }],
+  });
+  const player = {
+    rank: 1, player_id: 1, username: 'jogador', display_name: 'Jogador', country: null,
+    rating: 1000, wins: 6, losses: 4, matches: 10, win_rate: 60, leader_most_played: 'OP01-001',
+    top_leaders: [
+      { leader: 'OP01-001', name: 'Luffy', matches: 10, win_rate: 60 },
+      { leader: 'OP02-001', name: 'Sem lista', matches: 3, win_rate: 50 },
+    ],
+    decklists: [deck('OP01-001', 8), deck('OP01-001', 2), deck('OP03-001', 5)],
+  };
+  const leaderboard = {
+    game_mode: 'Ranked', snapshot_at: '2026-12-03T17:35:46Z',
+    global: { snapshot_at: '2026-12-03T20:13:07Z', total_ranked_players: 1, top100: [player] },
+  };
+  const html = render(RankedLeaderboard, { leaderboard, scope: 'global', cards });
+  const details = html.slice(html.indexOf('Detalhes de Jogador'));
+  assert.match(details, /Líderes e decklists/);
+  assert.match(details, /60,0%[\s\S]*?10 partidas com o líder/);
+  assert.match(details, /2 listas/);
+  assert.match(details, /Sem lista[\s\S]*?50,0%[\s\S]*?3 partidas com o líder[\s\S]*?sem lista/);
+  assert.match(details, /OP03-001[\s\S]*?Estatísticas do líder indisponíveis[\s\S]*?5 partidas com a lista/);
+  assert.equal((details.match(/aria-label="Ver lista de Luffy OP01-001"/g) ?? []).length, 1);
+  assert.equal((details.match(/aria-expanded="false"/g) ?? []).length, 3);
 });
 
 test('ranking de jogadores exibe bandeiras com país acessível e preserva países não reconhecidos', async () => {

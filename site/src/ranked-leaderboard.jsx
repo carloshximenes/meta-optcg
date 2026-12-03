@@ -45,51 +45,58 @@ export function RankedDeck({ deck, cards }) {
   );
 }
 
-function DeckDisclosure({ deck, cards, open, onToggle }) {
-  const name = cards[deck.leader]?.name ?? deck.leader_name ?? deck.leader;
+function DeckDisclosure({ code, leader, decks, cards, open, onToggle }) {
+  const name = cards[code]?.name ?? leader?.name ?? decks[0]?.leader_name ?? code;
+  const deckDetail = (deck) => `${number.format(deck.games)} partidas com a lista · ${number.format(deck.deck_size)} cartas · Última partida: ${date(deck.last_played)} (Brasília)`;
   return (
-    <DeckListRow open={open} onToggle={onToggle}
-      actionLabel={`${open ? 'Fechar' : 'Ver lista'} de ${name} ${deck.leader}`}
+    <DeckListRow open={open} onToggle={onToggle} hasDeck={decks.length > 0}
+      actionLabel={`${open ? 'Fechar' : 'Ver lista'} de ${name} ${code}`}
       identity={<div className="min-w-0 flex-1">
-        <LeaderIdentity code={deck.leader} cards={cards} nameOf={() => name}
-          detail={`${deck.leader} · ${number.format(deck.games)} partidas · ${number.format(deck.deck_size)} cartas · Última partida: ${date(deck.last_played)} (Brasília)`} compact />
+        <LeaderIdentity code={code} cards={cards} nameOf={() => name} compact
+          detail={<>
+            <span className="block">{code} · {leader
+              ? <><span className={`font-semibold ${rateText(leader.win_rate)}`}>{percent(leader.win_rate)}</span> vitórias · {number.format(leader.matches)} partidas com o líder</>
+              : 'Estatísticas do líder indisponíveis'}</span>
+            {decks.length === 1 && <span className="block">{deckDetail(decks[0])}</span>}
+            {decks.length > 1 && <span className="block">{number.format(decks.length)} listas</span>}
+          </>} />
       </div>}>
-      <RankedDeck deck={deck} cards={cards} />
+      {decks.map((deck, index) => <div key={index} className={index ? 'mt-6 border-t border-line pt-4' : ''}>
+        {decks.length > 1 && <p className="mb-3 text-meta text-ink-3">Lista {index + 1} · {deckDetail(deck)}</p>}
+        <RankedDeck deck={deck} cards={cards} />
+      </div>)}
     </DeckListRow>
   );
 }
 
 function PlayerDetails({ player, cards, headingRef }) {
   const [openDecks, setOpenDecks] = useState(() => new Set());
-  const allOpen = player.decklists.length > 0 && player.decklists.every((_, index) => openDecks.has(index));
-  const toggleDeck = (index) => setOpenDecks((current) => {
+  const leaders = new Map(player.top_leaders.map((leader) => [leader.leader, { leader, decks: [] }]));
+  for (const deck of player.decklists) {
+    if (!leaders.has(deck.leader)) leaders.set(deck.leader, { leader: null, decks: [] });
+    leaders.get(deck.leader).decks.push(deck);
+  }
+  const withDecks = [...leaders].filter(([, group]) => group.decks.length > 0).map(([code]) => code);
+  const allOpen = withDecks.length > 0 && withDecks.every((code) => openDecks.has(code));
+  const toggleDeck = (code) => setOpenDecks((current) => {
     const next = new Set(current);
-    if (next.has(index)) next.delete(index);
-    else next.add(index);
+    if (next.has(code)) next.delete(code);
+    else next.add(code);
     return next;
   });
-  const nameOf = (code) => cards[code]?.name ?? player.top_leaders.find((leader) => leader.leader === code)?.name ?? leaderName(code, cards);
   return (
     <section className="mt-8">
       <h2 ref={headingRef} tabIndex={-1} className="font-display text-title">Detalhes de {player.display_name}</h2>
       <p className="mt-1 text-meta text-ink-3">@{player.username} · {number.format(player.matches)} partidas · {rating.format(player.rating)} rating</p>
-      <h3 className="mb-2 mt-5 text-label font-semibold text-ink-2">Líderes mais jogados</h3>
-      {player.top_leaders.length ? <Table label={`Líderes de ${player.display_name}`} headings={['Líder', 'Vitórias', 'Partidas']} className="min-w-[400px]">
-        {player.top_leaders.map((leader) => <tr key={leader.leader}>
-          <th scope="row" className={`${cellClass} font-normal`}><LeaderIdentity code={leader.leader} cards={cards} nameOf={nameOf} compact /></th>
-          <td className={`${cellClass} font-semibold ${rateText(leader.win_rate)}`}>{percent(leader.win_rate)}</td>
-          <td className={cellClass}>{number.format(leader.matches)}</td>
-        </tr>)}
-      </Table> : <p className="text-data text-ink-2">Nenhum líder informado.</p>}
       <div className="mb-2 mt-5 flex items-center justify-between gap-2">
-        <h3 className="text-label font-semibold text-ink-2">Decklists ({player.decklists.length})</h3>
-        {player.decklists.length > 0 && <button type="button" onClick={() => setOpenDecks(allOpen ? new Set() : new Set(player.decklists.map((_, index) => index)))}
+        <h3 className="text-label font-semibold text-ink-2">Líderes e decklists ({player.decklists.length})</h3>
+        {withDecks.length > 0 && <button type="button" aria-expanded={allOpen} onClick={() => setOpenDecks(allOpen ? new Set() : new Set(withDecks))}
           className="min-h-11 font-bold text-accent hover:underline">{allOpen ? 'Fechar todas' : 'Abrir todas as listas'}</button>}
       </div>
-      {player.decklists.length ? <Panel>
-        {player.decklists.map((deck, index) => <DeckDisclosure key={`${deck.leader}-${index}`} deck={deck} cards={cards}
-          open={openDecks.has(index)} onToggle={() => toggleDeck(index)} />)}
-      </Panel> : <p className="text-data text-ink-2">Nenhuma decklist disponível para este jogador.</p>}
+      {leaders.size ? <Panel>
+        {[...leaders].map(([code, group]) => <DeckDisclosure key={code} code={code} leader={group.leader} decks={group.decks} cards={cards}
+          open={openDecks.has(code)} onToggle={() => toggleDeck(code)} />)}
+      </Panel> : <p className="text-data text-ink-2">Nenhum líder ou decklist disponível para este jogador.</p>}
     </section>
   );
 }
