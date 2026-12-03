@@ -249,6 +249,22 @@ test('tier list do OPlay e ranking do Ranked usam a mesma tabela de líderes', (
   assert.doesNotMatch(table, /text-accent|font-display|text-right/);
 });
 
+test('rankings compartilham uma coluna de posição com largura fixa', () => {
+  const oplaySnapshot = JSON.parse(readFileSync('test/fixtures/oplay.json', 'utf8'));
+  const rankedSnapshot = JSON.parse(readFileSync('data/ranked/OP18/2026-11-26.json', 'utf8'));
+  const rankings = [
+    render(pages.Oplay, { snapshot: oplaySnapshot, cards }),
+    render(pages.Ranked, { snapshots: [rankedSnapshot], cards }),
+    render(pages.Leaders, { edition: 'OP18', cards, data }),
+  ];
+  for (const html of rankings) {
+    const table = html.match(/<table[^>]*>[\s\S]*?<\/table>/)?.[0];
+    assert.ok(table);
+    assert.match(table, /<colgroup><col class="w-\[76px\]"\/><\/colgroup>/);
+    assert.match(table, /<span class="block min-w-\[52px\]">Pos\.<\/span>/);
+  }
+});
+
 test('Ranked informa quando não há levantamentos', () => {
   assert.equal(typeof pages.Ranked, 'function');
   assert.match(render(pages.Ranked, { snapshots: [], cards: {} }), /nenhum levantamento/i);
@@ -401,6 +417,21 @@ test('tabela de líderes também usa a miniatura local e o código abaixo do nom
   assert.ok(table);
   assert.match(table, /\/images\/leaders\/squares\/OP01-001\.webp/);
   assert.match(table, />Luffy<\/span><\/span><span[^>]*>OP01-001<\/span>/);
+});
+
+test('tabela de líderes compartilha o layout dos rankings e preserva ordenação, links e favoritos', () => {
+  const source = readFileSync(new URL('../site/src/pages.jsx', import.meta.url), 'utf8');
+  assert.match(source, /import \{[^}]*\bLeaderTable\b[^}]*\} from '\.\/leader-table\.jsx'/);
+  assert.match(source, /<LeaderTable\b/);
+  const html = render(pages.Leaders, { edition: 'OP18', cards, data });
+  const region = html.match(/<div role="region" aria-label="Tabela de líderes"[\s\S]*?<\/table>/)?.[0];
+  assert.ok(region);
+  assert.match(region, /w-full text-left text-data tabular-nums/);
+  assert.match(region, /<th[^>]*aria-sort="descending"[^>]*><button[^>]*>[\s\S]*?Top cut/);
+  assert.match(region, /href="#\/OP18\/lider\/OP01-001"/);
+  assert.match(region, /aria-label="Favorito"/);
+  assert.match(region, /<td class="border-b border-line px-3 py-2 text-data">2<\/td>/);
+  assert.doesNotMatch(region, /font-display|text-right/);
 });
 
 test('filtro oficial e torneio usam suas próprias bases completas', () => {

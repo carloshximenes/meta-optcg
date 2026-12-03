@@ -1,4 +1,4 @@
-import { ColorDots, LeaderThumb } from './ui.jsx';
+import { ColorDots, Icon, LeaderThumb, Link } from './ui.jsx';
 
 const tableClass = 'w-full text-left text-data tabular-nums';
 const headClass = 'whitespace-nowrap border-b border-line bg-sheet-2 px-3 py-2 text-label font-medium text-ink-2';
@@ -13,31 +13,39 @@ export function rateTone(value, matrix = false) {
 
 export const rateText = (value) => ({ positive: 'text-emerald-300', negative: 'text-rose-300', neutral: 'text-ink' })[rateTone(value)];
 
-export function LeaderIdentity({ code, cards, nameOf, image, compact = false, detail = code }) {
+export function LeaderIdentity({ code, cards, nameOf, image, compact = false, detail = code, to, favorite = false }) {
   const colors = cards[code]?.colors ?? [];
+  const identity = (
+    <span className="min-w-0">
+      <span className="flex items-center gap-1.5 font-semibold">
+        <ColorDots code={code} cards={cards} />
+        {colors.length > 0 && <span className="sr-only">Cores: {colors.map((color) => colorsPt[color] ?? color).join(', ')}. </span>}
+        <span>{nameOf(code)}</span>
+      </span>
+      <span className="block text-meta font-normal text-ink-3">{detail}</span>
+    </span>
+  );
   return (
     <span className="inline-flex items-center gap-2 text-left">
       {image ? (
         <img src={image} alt="" loading="lazy" className={`${compact ? 'h-10 w-10' : 'h-12 w-12'} shrink-0 rounded-lg border border-line bg-sheet-2 object-cover object-[50%_22%]`} />
       ) : <LeaderThumb code={code} cards={cards} size={compact ? 'h-10 w-10' : 'h-12 w-12'} />}
-      <span className="min-w-0">
-        <span className="flex items-center gap-1.5 font-semibold">
-          <ColorDots code={code} cards={cards} />
-          {colors.length > 0 && <span className="sr-only">Cores: {colors.map((color) => colorsPt[color] ?? color).join(', ')}. </span>}
-          <span>{nameOf(code)}</span>
-        </span>
-        <span className="block text-meta font-normal text-ink-3">{detail}</span>
-      </span>
+      {to ? <Link to={to} className="min-w-0 hover:underline">{identity}</Link> : identity}
+      {favorite && <span aria-label="Favorito"><Icon name="star" filled className="h-4 w-4 shrink-0 text-accent" /></span>}
     </span>
   );
 }
 
-export function Table({ label, caption = label, headings, children, className = '' }) {
+export function Table({ label, caption = label, headings, children, className = '', fixedPosition = false }) {
   return (
     <div role="region" aria-label={label} tabIndex={0} className="relative overflow-x-auto rounded-box border border-line bg-sheet">
       <table className={`${tableClass} ${className}`}>
         <caption className="sr-only">{caption}</caption>
-        <thead><tr>{headings.map((heading) => <th key={heading} scope="col" className={headClass}>{heading}</th>)}</tr></thead>
+        {fixedPosition && <colgroup><col className="w-[76px]" /></colgroup>}
+        <thead><tr>{headings.map((heading, index) => typeof heading === 'string'
+          ? <th key={heading} scope="col" className={headClass}>{fixedPosition && index === 0 ? <span className="block min-w-[52px]">{heading}</span> : heading}</th>
+          : <th key={heading.key} scope="col" className={headClass} title={heading.title} aria-sort={heading.sort}>{heading.content}</th>
+        )}</tr></thead>
         <tbody>{children}</tbody>
       </table>
     </div>
@@ -50,14 +58,14 @@ export function Table({ label, caption = label, headings, children, className = 
  */
 export function LeaderTable({ label, caption, headings, rows, cards, nameOf, className = '' }) {
   return (
-    <Table label={label} caption={caption} headings={headings} className={className}>
+    <Table label={label} caption={caption} headings={headings} className={className} fixedPosition>
       {rows.map((row, index) => row.group != null
         ? <tr key={`group-${index}`}><th scope="rowgroup" colSpan={headings.length} className="bg-sheet-2 px-3 py-2 text-left text-label font-semibold">{row.group}</th></tr>
         : (
           <tr key={row.key ?? row.code ?? index}>
             <td className={`${cellClass} text-data`}>{row.pos}</td>
             <th scope="row" className={`${cellClass} text-data font-normal`}>
-              <LeaderIdentity code={row.code} cards={cards} nameOf={nameOf} image={row.image} compact />
+              <LeaderIdentity code={row.code} cards={cards} nameOf={nameOf} image={row.image} to={row.to} favorite={row.favorite} compact />
             </th>
             {row.cells.map((cell, i) => <td key={i} className={`${cellClass} whitespace-nowrap text-data`}>{cell}</td>)}
           </tr>

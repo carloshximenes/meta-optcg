@@ -22,6 +22,7 @@ function rankFrom(tournaments, stats) {
   return [...m.values()];
 }
 import { EVENT_PT, SMALL_SAMPLE, dateBR, leaderColors, leaderName, metaShare, normalizeSearch, pct, since } from './data.js';
+import { LeaderTable } from './leader-table.jsx';
 import {
   CardTile, ChartLeaderLabel, DateBadge, DeckGrid, DeckStats, EmptyState, Figure, HowToRead, Icon, LeaderLabel, LeaderMeter, LeaderThumb, Link, MoreLink, Panel, Placement, Section, ColorDots, useQueryState, useFavorites,
   ds,
@@ -602,55 +603,31 @@ export function Leaders({ edition, cards, data }) {
         ))}
       </Panel>
 
-      {/* telas largas: tabela ordenável */}
-      <Panel className={`mt-5 hidden overflow-x-auto ${rows.length ? 'md:block' : ''}`}>
-        <table className="w-full text-data">
-          <thead>
-            <tr className="border-b border-line text-left">
-              <th className="px-3 py-2.5 text-label font-semibold text-ink-3">#</th>
-              <th className="px-2 py-2.5 text-label font-semibold text-ink-3">Líder</th>
-              {COLS.map((c) => (
-                <th key={c.key} className="px-1 py-1.5 text-right" title={c.title} aria-sort={sort === c.key ? (dir === 'asc' ? 'ascending' : 'descending') : undefined}>
-                  <button
-                    type="button"
-                    onClick={() => setSort(c.key)}
-                    className={`${ds.segment(sort === c.key).replace('px-3', 'px-2')}`}
-                  >
-                    {sort === c.key ? <SortLabel label={c.label} dir={dir} /> : c.label}
-                  </button>
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((l, i) => (
-              <tr key={l.leader} className="border-b border-line last:border-0 hover:bg-sheet-2">
-                <td className="px-3 py-2 font-display text-rank tabular-nums text-ink-2">{rankOf.get(l.leader)}</td>
-                <td className="px-2 py-2">
-                  <div className="flex items-center gap-2.5">
-                    <LeaderThumb code={l.leader} cards={cards} size="h-11 w-11" />
-                    <ChartLeaderLabel code={l.leader} cards={cards} edition={edition} />
-                    {favs.includes(l.leader) && <Icon name="star" filled className="h-4 w-4 shrink-0 text-accent" />}
-                  </div>
-                </td>
-                {COLS.map((c) => (
-                  <td key={c.key} className={`px-3 py-2 text-right tabular-nums ${sort === c.key ? 'font-bold text-ink' : 'text-ink-2'}`}>
-                    {c.key === 'conversion' && l.conversion != null ? (
-                      <span title={`${l.participationsBase} participações na base`}>
-                        {pct(l.conversion, 1)}
-                        <span className="ml-1 text-meta text-ink-3">/{l.participationsBase}</span>
-                        {l.participationsBase < SMALL_SAMPLE && <span className="block text-meta font-normal text-ink-3">amostra pequena</span>}
-                      </span>
-                    ) : (
-                      fmt(l, c.key)
-                    )}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </Panel>
+      {rows.length > 0 && (
+        <div className="mt-5 hidden md:block">
+          <LeaderTable
+            label="Tabela de líderes" className="min-w-[760px]" cards={cards} nameOf={(code) => leaderName(code, cards)}
+            headings={['Pos.', 'Líder', ...COLS.map((c) => ({
+              key: c.key,
+              title: c.title,
+              sort: sort === c.key ? (dir === 'asc' ? 'ascending' : 'descending') : undefined,
+              content: <button type="button" aria-description="Ordenável" onClick={() => setSort(c.key)} className={ds.segment(sort === c.key).replace('px-3', 'px-2')}>
+                {sort === c.key ? <SortLabel label={c.label} dir={dir} /> : c.label}
+              </button>,
+            }))]}
+            rows={rows.map((l) => ({
+              code: l.leader, pos: rankOf.get(l.leader), to: `/${edition}/lider/${l.leader}`, favorite: favs.includes(l.leader),
+              cells: COLS.map((c) => c.key === 'conversion' && l.conversion != null ? (
+                <span title={`${l.participationsBase} participações na base`} className={sort === c.key ? 'font-bold text-ink' : 'text-ink-2'}>
+                  {pct(l.conversion, 1)}
+                  <span className="ml-1 text-meta text-ink-3">/{l.participationsBase}</span>
+                  {l.participationsBase < SMALL_SAMPLE && <span className="block text-meta font-normal text-ink-3">amostra pequena</span>}
+                </span>
+              ) : <span className={sort === c.key ? 'font-bold text-ink' : 'text-ink-2'}>{fmt(l, c.key)}</span>),
+            }))}
+          />
+        </div>
+      )}
       <HowToRead cuts={cutCounts(data.tournaments)} small={SMALL_SAMPLE} />
     </>
   );

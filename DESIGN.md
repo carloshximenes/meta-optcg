@@ -266,7 +266,7 @@ Every component replicates OPlayTCG's meta-stats page; only the colours are ours
 
 ### Sections
 - **Labels (`Block`):** 12px semibold uppercase with 0.08em tracking, a line below and 32px between sections. Sections are accordions (open by default): the label is a button with `aria-expanded`, an accent bar and a rotating chevron. Optional help ("Como ler os números") and pickers use `<details>`. Any card mentioned is shown as its image (OPlay layout), not only its name.
-- **Leader ranking table:** one shared `LeaderTable` for the OPlay tier list and the Ranked Top 10: left-aligned cells, plain position, thumbnail + colour dots + code, rates tinted green/red, optional group rows.
+- **Leader ranking table:** one shared `LeaderTable` for the OPlay tier list, Ranked Top 10 and the desktop Leaders table: left-aligned cells, plain position, thumbnail + colour dots + code, rates tinted green/red, optional group rows. Leaders retains sortable headers, detail links, favourites and its compact mobile list.
 - **Matchup matrix:** one shared `MatchupMatrix` component for OPlay and Ranked (Ranked cells show only the rate, centred). OPlay cells (rate, 1st/2nd split, games) tinted green or red in 13/24/34% steps; leaders show only the thumbnail and code, as on Ranked; the same leader shows 50% on a hatched cell; the page is capped at 1452px like OPlay.
 
 ### Cards / Containers
