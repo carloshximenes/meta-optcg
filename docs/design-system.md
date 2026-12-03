@@ -66,13 +66,15 @@ Quando o texto citar uma carta, mostre a imagem dela (`CardArt` em `oplay.jsx`, 
 
 ### Matriz de confrontos
 
-`OplayMatchupsPanel` em `oplay.jsx` segue a matriz do OPlay:
+`MatchupMatrix`, em [`site/src/matchup-matrix.jsx`](../site/src/matchup-matrix.jsx), é o único componente de matriz: o OPlay (`OplayMatchupsPanel`) e o Ranked usam o mesmo. Ele segue a matriz do OPlay:
 
 - **Tabela:** `border-separate border-spacing-[2px]`; células `min-w-[90px] rounded-md py-[9px]` com a taxa (22 px, negrito), o bloco 1º / 2º (rótulo 10 px, valor 12 px, entre bordas a 8%) e as partidas (11 px).
 - **Líderes:** só a miniatura (`LeaderThumb h-12 w-12`) com o código embaixo, como no Ranked; o nome fica em `sr-only` e `title`. A primeira coluna é fixa ao rolar.
 - **Cores:** fundo `color-mix` do verde `#34d399` ou vermelho `#fb7185` com `sheet-2`, em 13 / 24 / 34% nas faixas 35, 42, 47, 53, 58 e 65%; de 47% a 53% é neutro (`ink` a 10%); menos de 20 partidas fica sem cor e com o número apagado.
 - **Mesmo líder:** mostra **50%**, fundo hachurado e a divisão de 1º / 2º; nunca “Mirror” ou “Espelho”.
 - **Contra o top N:** última coluna com `border-l-2`, taxa colorida, barra de desvio a partir de 50% e partidas; usa o valor da fonte (“vs top 12”) e, sem ele, soma os confrontos sem o espelho.
+- **Sem divisão 1º / 2º (Ranked):** a célula mostra só a taxa, centralizada; `*` marca o valor calculado do confronto inverso e `?` a falta de dados, ambos explicados na legenda.
+- **Canto:** “Opp →” e “↓ Líder”.
 - **Legenda:** cartão no topo com “Como ler uma célula”, “Escala de cores” e “Células especiais”; no celular vira o botão “Como ler a matriz”.
 
 ### Botões

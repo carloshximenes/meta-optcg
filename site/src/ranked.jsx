@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { dateBR, leaderName } from './data.js';
 import { ColorDots, EmptyState, LeaderThumb, Section, ds } from './ui.jsx';
+import { MatchupMatrix } from './matchup-matrix.jsx';
 
 const number = new Intl.NumberFormat('pt-BR');
 const decimal = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -96,52 +97,19 @@ export function Ranked({ snapshots, cards }) {
       </Section>
 
       <Section title="Confrontos" aside="Taxa de vitória no simulador">
-        <aside aria-label="Legenda dos confrontos" className="mb-3 rounded-box border border-line bg-sheet px-4 py-3 text-data text-ink-2">
-          <p className="font-semibold text-ink">Legenda</p>
-          <p className="mt-1">Cada valor é a taxa de vitória do líder da linha contra o líder da coluna.</p>
-          <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
-            <li><span className="font-semibold text-ink">50%</span> para o mesmo líder</li>
-            <li><span className="font-semibold text-ink">*</span> calculado a partir do confronto inverso</li>
-            <li><span className="font-semibold text-ink">?</span> sem dados</li>
-          </ul>
-          <p className="mt-2 text-meta text-ink-3">Deslize para ver os confrontos.</p>
-        </aside>
-        <div role="region" aria-label="Matriz de confrontos Ranked" tabIndex={0} className="relative overflow-x-auto rounded-box border border-line bg-sheet">
-          <table className="w-full border-collapse text-left text-meta tabular-nums">
-            <caption className="sr-only">Taxa de vitória dos líderes das linhas contra os líderes das colunas</caption>
-            <thead>
-              <tr>
-                <th scope="col" className="sticky left-0 z-10 min-w-20 border-b border-r border-line bg-sheet-2 px-2 py-2 text-center">Líder / contra</th>
-                {leaders.map((code) => (
-                  <th key={code} scope="col" title={`${leaderName(code, cards)} ${code}`} className="min-w-20 border-b border-r border-line bg-sheet-2 px-2 py-2 text-center">
-                    <span className="inline-flex"><LeaderThumb code={code} cards={cards} size="h-12 w-12" /></span>
-                    <span aria-hidden="true" className="block whitespace-nowrap text-meta font-normal text-ink-3">{code}</span>
-                    <span className="sr-only">{leaderName(code, cards)} {code}</span>
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {leaders.map((leader) => (
-                <tr key={leader}>
-                  <th scope="row" title={`${leaderName(leader, cards)} ${leader}`} className="sticky left-0 z-10 border-b border-r border-line bg-sheet px-2 py-2 text-center">
-                    <span className="inline-flex"><LeaderThumb code={leader} cards={cards} size="h-12 w-12" /></span>
-                    <span aria-hidden="true" className="block whitespace-nowrap text-meta font-normal text-ink-3">{leader}</span>
-                    <span className="sr-only">{leaderName(leader, cards)} {leader}</span>
-                  </th>
-                  {leaders.map((opponent) => {
-                    const { value, inferred } = matchup(leader, opponent);
-                    return (
-                      <td key={opponent} className={`border-b border-r border-line px-2 py-3 text-center font-semibold ${value == null || value === 50 ? '' : value > 50 ? 'bg-green-900/35' : 'bg-red-900/35'}`}>
-                        {value == null ? <span aria-label="Sem dados">?</span> : percent(value)}{inferred && <><span aria-hidden="true">*</span><span className="sr-only"> calculado a partir do confronto inverso</span></>}
-                      </td>
-                    );
-                  })}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <MatchupMatrix label="Matriz de confrontos Ranked" columns={leaders} cards={cards} nameOf={(code) => leaderName(code, cards)}
+          notes={[['*', 'calculado a partir do confronto inverso'], ['?', 'sem dados']]}
+          rows={leaders.map((leader) => ({
+            code: leader,
+            cells: leaders.map((opponent) => {
+              const { value, inferred } = matchup(leader, opponent);
+              return {
+                rate: value, mirror: leader === opponent, label: value == null ? '?' : percent(value),
+                marker: inferred ? '*' : null, note: inferred ? 'calculado a partir do confronto inverso' : null,
+              };
+            }),
+          }))} />
+        <p className="mt-2 text-meta text-ink-3">Deslize para ver os confrontos.</p>
       </Section>
     </div>
   );

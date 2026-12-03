@@ -185,6 +185,8 @@ test('matriz OPlay segue as células do OPlay com miniatura, código e 50% no es
   assert.match(html, /aria-label="Buggy contra o top 2: 52%, 62\.739 partidas"/);
   assert.match(html, /aria-label="Saint Gunko contra o top 2: 37%, 100 partidas"/);
   assert.doesNotMatch(html, /vs top 2\.webp/);
+  assert.match(html, />Opp →</);
+  assert.doesNotMatch(html, /Oponente →/);
   assert.match(html, /Como ler uma célula/);
   assert.match(html, /Escala de cores/);
   assert.match(html, /Células especiais/);
@@ -269,12 +271,17 @@ test('matriz Ranked identifica líderes por imagens nas linhas e colunas sem per
     assert.match(header, /aria-hidden="true"[^>]*>OP18-060<\/span>/);
     assert.match(header, /<span class="sr-only">Saint Gunko OP18-060<\/span>/);
   }
-  assert.match(matrix, /<table class="[^"]*\bw-full\b/);
-  assert.match(matrix, /56,7%/);
-  const columnHeaders = [...matrix.matchAll(/<th[^>]*scope="col"[^>]*>/g)].map((match) => match[0]);
-  const matchupCells = [...matrix.matchAll(/<td[^>]*>/g)].map((match) => match[0]);
-  for (const cell of [...columnHeaders, ...matchupCells]) {
-    assert.match(cell, /class="[^"]*\bborder-r\b/);
+  assert.match(matrix, /<table class="[^"]*\bw-full\b[^"]*border-spacing-\[2px\]/);
+  assert.match(matrix, />Opp →</);
+  assert.match(matrix, /aria-label="Saint Gunko contra OP17-039: 56,7%"[^>]*color-mix\(in srgb, #34d399 13%/);
+  assert.doesNotMatch(matrix, />1º</, 'Ranked não tem divisão de primeiro e segundo');
+});
+
+test('OPlay e Ranked usam o mesmo componente de matriz', () => {
+  for (const file of ['oplay.jsx', 'ranked.jsx']) {
+    const source = readFileSync(new URL(`../site/src/${file}`, import.meta.url), 'utf8');
+    assert.match(source, /import \{[^}]*\bMatchupMatrix\b[^}]*\} from '\.\/matchup-matrix\.jsx'/, file);
+    assert.match(source, /<MatchupMatrix\b/, file);
   }
 });
 
@@ -300,20 +307,22 @@ test('matriz Ranked alinha líderes e calcula apenas confrontos inversos dispon�
   const rowCodes = rows.map((row) => row.match(/<th[^>]*title="[^"]+ ([^"]+)"/)[1]);
   assert.deepEqual(columns, ['B', 'A', 'D', 'C']);
   assert.deepEqual(rowCodes, columns);
-  const cells = (row) => [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => m[1]);
+  const cells = (row) => [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => m[1].replace(/<[^>]+>/g, ''));
   assert.match(cells(rows[0])[1], /^67,9%/); // valor informado prevalece sobre o inverso
   assert.match(cells(rows[1])[3], /^40,0%/); // C contra A = 60%
   assert.match(cells(rows[2])[1], /^100,0%/); // A contra D = 0%
-  assert.match(cells(rows[2])[1], /calculado a partir do confronto inverso/i);
+  assert.match(matrix, /aria-label="D contra A: 100,0%, calculado a partir do confronto inverso"/);
   for (const [index, row] of rows.entries()) {
     assert.equal(cells(row)[index], '50,0%');
   }
-  assert.match(cells(rows[2])[0], /aria-label="Sem dados"[^>]*>\?<\/span>/);
-  const legend = html.match(/<aside[^>]*aria-label="Legenda dos confrontos"[\s\S]*?<\/aside>/)?.[0];
+  assert.equal(cells(rows[2])[0], '?');
+  assert.match(matrix, /aria-label="D contra B: sem dados"/);
+  const legend = html.match(/<aside[^>]*aria-label="Legenda da matriz"[\s\S]*?<\/aside>/)?.[0];
   assert.ok(legend);
-  assert.match(legend, /50%<\/[^>]+>[^<]*mesmo líder/i);
+  assert.match(legend, /Mesmo líder: 50%/);
   assert.match(legend, /\?<\/[^>]+>[^<]*sem dados/i);
   assert.match(legend, /\*<\/[^>]+>[^<]*calculado a partir do confronto inverso/i);
+  assert.doesNotMatch(legend, /Menos de 20 partidas|Indo primeiro/);
   assert.match(html, /calculado a partir do confronto inverso/i);
 });
 
