@@ -187,6 +187,10 @@ test('matriz OPlay segue as células do OPlay com miniatura, código e 50% no es
   assert.doesNotMatch(html, /vs top 2\.webp/);
   assert.match(html, />Opp →</);
   assert.doesNotMatch(html, /Oponente →/);
+  for (const sticky of html.match(/<th[^>]*class="[^"]*\bsticky\b[^"]*"/g)) {
+    assert.match(sticky, /shadow-\[0_0_0_2px_var\(--color-sheet\),-8px_0_0_0_var\(--color-sheet\)\]/, 'coluna fixa cobre o espaço entre células');
+    assert.doesNotMatch(sticky, /rounded/, 'coluna fixa sem cantos transparentes');
+  }
   assert.match(html, /Como ler uma célula/);
   assert.match(html, /Escala de cores/);
   assert.match(html, /Células especiais/);

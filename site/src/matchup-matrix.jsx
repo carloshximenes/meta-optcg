@@ -85,7 +85,7 @@ function MatrixLegend({ split, notes }) {
 
 function MatrixLeader({ code, cards, nameOf, scope }) {
   return (
-    <th scope={scope} title={`${nameOf(code)} ${code}`} className={`rounded-md bg-sheet px-1 py-1.5 text-center font-medium ${scope === 'row' ? 'sticky left-0 z-10' : ''}`}>
+    <th scope={scope} title={`${nameOf(code)} ${code}`} className={`bg-sheet px-1 py-1.5 text-center font-medium ${scope === 'row' ? 'sticky left-0 z-10 shadow-[0_0_0_2px_var(--color-sheet),-8px_0_0_0_var(--color-sheet)]' : 'rounded-md'}`}>
       <span className="flex flex-col items-center gap-1">
         <LeaderThumb code={code} cards={cards} size="h-12 w-12" />
         <span aria-hidden="true" className="whitespace-nowrap text-tiny leading-none text-ink-3">{code}</span>
@@ -125,7 +125,7 @@ export function MatchupMatrix({ label, columns, rows, cards, nameOf, totalTitle,
         <table className="w-full border-separate border-spacing-[2px] text-meta">
           <caption className="sr-only">Taxa de vitória dos líderes das linhas contra os líderes das colunas</caption>
           <thead><tr>
-            <th scope="col" className="sticky left-0 z-20 bg-sheet p-0 align-bottom">
+            <th scope="col" className="sticky left-0 z-20 bg-sheet p-0 align-bottom shadow-[0_0_0_2px_var(--color-sheet),-8px_0_0_0_var(--color-sheet)]">
               <span className="relative m-0.5 block h-[92px] min-w-[86px] overflow-hidden rounded-lg border border-line">
                 <span aria-hidden="true" className="absolute inset-0" style={{ background: 'linear-gradient(to top right, color-mix(in srgb, var(--color-accent) 16%, var(--color-sheet)) 49.5%, var(--color-line) 49.5% 50.5%, var(--color-sheet-2) 50.5%)' }} />
                 <span className="absolute right-1.5 top-2 whitespace-nowrap text-meta font-bold text-ink-2"><span aria-hidden="true">Opp →</span><span className="sr-only">Oponente</span></span>
