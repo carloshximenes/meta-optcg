@@ -46,7 +46,9 @@ test('ranking de jogadores separa Global e Brasil e exibe decklist com líder e 
       deck_size: 4, deck_code: '1xOP01-001\n4xEB06-001', cards: [{ card: 'EB06-001', qty: 4 }] }],
   };
   const snapshot = { game_mode: 'Ranked Standard', snapshot_at: '2026-12-03T17:35:46Z',
-    global: { total_ranked_players: 100, top20: [player] },
+    global: { total_ranked_players: 100, snapshot_at: '2026-12-03T20:13:07Z', top100: [
+      player, { ...player, rank: 100, player_id: 100, display_name: 'Último Global', leader_most_played: null, top_leaders: [], decklists: [] },
+    ] },
     brazil: { total_ranked_players: 10, top20: [{ ...player, display_name: 'Jogador Brasil' }] },
   };
   const page = render(pages.Ranked, { snapshots: [], cards, leaderboard: snapshot });
@@ -54,6 +56,9 @@ test('ranking de jogadores separa Global e Brasil e exibe decklist com líder e 
   assert.match(page, />Brasil<\/button>/);
   assert.match(page, />Líderes e confrontos<\/button>/);
   assert.match(page, /Jogador Global/);
+  assert.match(page, /Top 100 global/);
+  assert.match(page, /Último Global/);
+  assert.match(page, />100<\/td>[\s\S]*?Último Global[\s\S]*?<td[^>]*>—<\/td>/);
   assert.doesNotMatch(page, /Jogador Brasil/);
   assert.match(page, /Abrir todas as listas/);
   assert.match(page, /<button[^>]*aria-expanded="false"[^>]*>Ver lista<\/button>/);
@@ -86,22 +91,23 @@ test('ranking de jogadores exibe bandeiras com país acessível e preserva país
     rating: 1000, wins: 1, losses: 0, matches: 1, win_rate: 100, leader_most_played: 'OP01-001',
     top_leaders: [], decklists: [],
   };
-  const players = ['Brazil', 'United States', 'Taiwan, Republic Of China', 'País desconhecido', null]
+  const players = ['Brazil', 'United States', 'Taiwan, Republic Of China', 'Macao', 'País desconhecido', null]
     .map((country, index) => ({ ...player, rank: index + 1, player_id: index + 1, country }));
   const leaderboard = {
     game_mode: 'Ranked', snapshot_at: '2026-12-03T17:35:46Z',
-    global: { total_ranked_players: players.length, top20: players },
+    global: { total_ranked_players: players.length, snapshot_at: '2026-12-03T20:13:07Z', top100: players },
   };
   const html = render(RankedLeaderboard, { leaderboard, scope: 'global', cards });
   assert.match(html, /<img[^>]*BR\.svg[^>]*alt="Brasil"/);
   assert.match(html, /<img[^>]*US\.svg[^>]*alt="United States"/);
   assert.match(html, /<img[^>]*TW\.svg[^>]*alt="Taiwan, Republic Of China"/);
+  assert.match(html, /<img[^>]*MO\.svg[^>]*alt="Macao"/);
   assert.match(html, />País desconhecido<\/td>/);
   assert.match(html, />—<\/td><td[^>]*><button/);
-  const actual = JSON.parse(readFileSync('data/ranked/leaderboard_standard_top20.json', 'utf8'));
+  const actual = JSON.parse(readFileSync('data/ranked/leaderboard_standard.json', 'utf8'));
   for (const scope of ['global', 'brazil']) {
     const table = render(RankedLeaderboard, { leaderboard: actual, scope, cards });
-    for (const country of new Set(actual[scope].top20.map((item) => item.country).filter(Boolean))) {
+    for (const country of new Set((scope === 'global' ? actual[scope].top100 : actual[scope].top20).map((item) => item.country).filter(Boolean))) {
       assert.ok(table.includes(`alt="${country === 'Brazil' ? 'Brasil' : country}"`), `Bandeira ausente para ${country}`);
     }
   }

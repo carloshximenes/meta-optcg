@@ -26,14 +26,15 @@ de cada tipo; não há histórico nem seletor de formato e data.
 
 ### Ranking de jogadores
 
-O arquivo `data/ranked/leaderboard_standard_top20.json` contém rankings
-separados dos 20 primeiros jogadores no mundo e no Brasil, com líderes e
+O arquivo `data/ranked/leaderboard_standard.json` contém rankings
+separados dos 100 primeiros jogadores no mundo e dos 20 primeiros no Brasil, com líderes e
 decklists fornecidas pela fonte. O build valida o arquivo, publica-o em
 `ranked-leaderboard.json` e inclui os metadados disponíveis das cartas usadas.
 O arquivo publicado, inclusive nomes de jogadores e decklists, fica acessível
 aos visitantes do site.
 
-A data de extração do ranking é independente da data dos confrontos. O rating,
+As datas dos rankings global e brasileiro são independentes entre si e da data
+dos confrontos. O rating,
 as posições e as partidas exibidas pertencem ao ranking de jogadores; não são
 estatísticas do ranking de líderes. Cada deck informa suas próprias partidas e
 data da última utilização. A lista estruturada de cartas não inclui o líder,
@@ -45,5 +46,6 @@ para abrir listas individualmente ou todas de uma vez.
 Os países conhecidos são mostrados por bandeiras locais, com o nome acessível.
 Quando a fonte informa um país não reconhecido, seu nome é preservado em texto;
 países não informados aparecem como `—`.
-Para atualizar, substitua o JSON fornecido e execute os testes e o build;
-não há coleta automática.
+Para atualizar, substitua a seção correspondente do JSON e sua data, mantendo
+apenas o levantamento mais recente de cada ranking; execute os testes e o build.
+Não há coleta automática. Um líder ou decklist ausente não é inferido.

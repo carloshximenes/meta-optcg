@@ -14,7 +14,7 @@ const flagImages = import.meta.glob('/node_modules/country-flag-icons/3x2/*.svg'
   eager: true, query: '?url&no-inline', import: 'default',
 });
 const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
-const countryCodes = new Map([['taiwan, republic of china', 'TW']]);
+const countryCodes = new Map([['taiwan, republic of china', 'TW'], ['macao', 'MO']]);
 for (let first = 65; first <= 90; first++) {
   for (let second = 65; second <= 90; second++) {
     const code = String.fromCharCode(first, second);
@@ -96,7 +96,7 @@ function PlayerDetails({ player, cards, headingRef }) {
 
 export function RankedLeaderboard({ leaderboard, scope, cards }) {
   const group = leaderboard[scope];
-  const players = [...group.top20].sort((a, b) => a.rank - b.rank);
+  const players = [...(scope === 'global' ? group.top100 : group.top20)].sort((a, b) => a.rank - b.rank);
   const [selected, setSelected] = useState(() => players[0]?.player_id ?? null);
   const headingRef = useRef(null);
   const player = players.find((item) => item.player_id === selected) ?? players[0];
@@ -108,9 +108,9 @@ export function RankedLeaderboard({ leaderboard, scope, cards }) {
   return (
     <>
       <p className="mt-4 text-meta text-ink-3">
-        {leaderboard.game_mode} · Extraído em {date(leaderboard.snapshot_at)} (Brasília) · {number.format(group.total_ranked_players)} jogadores classificados.
+        {leaderboard.game_mode} · Extraído em {date(scope === 'global' ? group.snapshot_at : leaderboard.snapshot_at)} (Brasília) · {number.format(group.total_ranked_players)} jogadores classificados.
       </p>
-      <Section title={scope === 'global' ? 'Top 20 global' : 'Top 20 Brasil'} aside="Jogadores do simulador">
+      <Section title={scope === 'global' ? 'Top 100 global' : 'Top 20 Brasil'} aside="Jogadores do simulador">
         {players.length ? <>
           <Table label={scope === 'global' ? 'Ranking global de jogadores' : 'Ranking brasileiro de jogadores'}
             headings={['Pos.', 'Jogador', 'Líder mais jogado', 'Rating', 'WR', 'V-D', 'Partidas', 'País', 'Detalhes']}
@@ -121,7 +121,8 @@ export function RankedLeaderboard({ leaderboard, scope, cards }) {
                 <span className="block font-semibold">{item.display_name}</span>
                 <span className="block text-meta text-ink-3">@{item.username}</span>
               </th>
-              <td className={cellClass}><LeaderIdentity code={item.leader_most_played} cards={cards} nameOf={nameOf} compact /></td>
+              <td className={cellClass}>{item.leader_most_played
+                ? <LeaderIdentity code={item.leader_most_played} cards={cards} nameOf={nameOf} compact /> : '—'}</td>
               <td className={`${cellClass} whitespace-nowrap`}>{rating.format(item.rating)}</td>
               <td className={`${cellClass} ${rateText(item.win_rate)}`}>{percent(item.win_rate)}</td>
               <td className={`${cellClass} whitespace-nowrap`}>{number.format(item.wins)}-{number.format(item.losses)}</td>

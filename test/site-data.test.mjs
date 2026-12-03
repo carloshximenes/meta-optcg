@@ -138,10 +138,12 @@ test('publica ranking de jogadores e inclui cartas das decklists sem alterar os 
   const snapshot = {
     source: 'https://stats.tcgmatchmaking.com/api/leaderboard/mode_0',
     game_mode: 'Ranked Standard', snapshot_at: '2026-12-03T17:35:46Z',
-    global: { total_ranked_players: 10, top20: [player] },
+    global: { total_ranked_players: 100, snapshot_at: '2026-12-03T20:13:07Z', top100: [
+      player, { ...player, rank: 100, player_id: 100, leader_most_played: null, top_leaders: [], decklists: [] },
+    ] },
     brazil: { country: 'Brazil', total_ranked_players: 1, top20: [player] },
   };
-  writeFileSync(join(data, 'ranked', 'leaderboard_standard_top20.json'), JSON.stringify(snapshot));
+  writeFileSync(join(data, 'ranked', 'leaderboard_standard.json'), JSON.stringify(snapshot));
   writeFileSync(join(data, 'cards.json'), JSON.stringify([{ card_code: 'OP09-048', name: 'Carta', color: [] }]));
   buildSiteData(data, out);
   assert.deepEqual(JSON.parse(readFileSync(join(out, 'ranked-leaderboard.json'), 'utf8')), snapshot);
@@ -149,6 +151,20 @@ test('publica ranking de jogadores e inclui cartas das decklists sem alterar os 
   assert.deepEqual(JSON.parse(readFileSync(join(out, 'ranked.json'), 'utf8')), []);
 
   player.decklists[0].cards[0].qty = -1;
-  writeFileSync(join(data, 'ranked', 'leaderboard_standard_top20.json'), JSON.stringify(snapshot));
+  writeFileSync(join(data, 'ranked', 'leaderboard_standard.json'), JSON.stringify(snapshot));
   assert.throws(() => buildSiteData(data, out), /ranking.*jogadores/i);
+});
+
+test('cartas estruturadas do ranking global correspondem aos códigos dos decks', () => {
+  const snapshot = JSON.parse(readFileSync('data/ranked/leaderboard_standard.json', 'utf8'));
+  for (const player of snapshot.global.top100) for (const deck of player.decklists) {
+    const expected = new Map();
+    for (const line of deck.deck_code.split('\n')) {
+      const match = /^(\d+)x([A-Za-z0-9-]+)$/.exec(line);
+      assert.ok(match, `Código de carta inválido: ${line}`);
+      const [, quantity, code] = match;
+      if (code !== deck.leader) expected.set(code, (expected.get(code) ?? 0) + Number(quantity));
+    }
+    assert.deepEqual(new Map(deck.cards.map(({ card, qty }) => [card, qty])), expected);
+  }
 });

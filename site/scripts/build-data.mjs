@@ -101,7 +101,7 @@ function loadRanked(dataDir, used) {
 }
 
 function loadRankedLeaderboard(dataDir, used) {
-  const path = join(dataDir, 'ranked', 'leaderboard_standard_top20.json');
+  const path = join(dataDir, 'ranked', 'leaderboard_standard.json');
   if (!existsSync(path)) return null;
   const snapshot = readJson(path);
   const text = (value) => typeof value === 'string' && value.length > 0;
@@ -118,20 +118,21 @@ function loadRankedLeaderboard(dataDir, used) {
     && text(player.username) && text(player.display_name) && optionalText(player.country)
     && typeof player.rating === 'number' && Number.isFinite(player.rating)
     && [player.wins, player.losses, player.matches].every(count) && player.wins + player.losses === player.matches
-    && rate(player.win_rate) && text(player.leader_most_played) && Array.isArray(player.top_leaders)
+    && rate(player.win_rate) && (player.leader_most_played === null || text(player.leader_most_played)) && Array.isArray(player.top_leaders)
     && player.top_leaders.every((leader) => leader && text(leader.leader) && optionalText(leader.name)
       && count(leader.matches) && rate(leader.win_rate))
     && Array.isArray(player.decklists) && player.decklists.every(validDeck);
-  const validScope = (scope) => scope && count(scope.total_ranked_players) && Array.isArray(scope.top20)
-    && scope.top20.length <= 20 && scope.top20.every(validPlayer)
-    && new Set(scope.top20.map((player) => player.rank)).size === scope.top20.length
-    && new Set(scope.top20.map((player) => player.player_id)).size === scope.top20.length;
+  const validScope = (scope, key, limit) => scope && count(scope.total_ranked_players) && Array.isArray(scope[key])
+    && scope[key].length <= limit && scope[key].every(validPlayer)
+    && new Set(scope[key].map((player) => player.rank)).size === scope[key].length
+    && new Set(scope[key].map((player) => player.player_id)).size === scope[key].length;
   if (!snapshot || !text(snapshot.source) || !text(snapshot.game_mode) || !timestamp(snapshot.snapshot_at)
-    || !validScope(snapshot.global) || !validScope(snapshot.brazil)) {
+    || !validScope(snapshot.global, 'top100', 100) || !timestamp(snapshot.global.snapshot_at)
+    || !validScope(snapshot.brazil, 'top20', 20)) {
     throw new Error(`Ranking Ranked de jogadores inválido: ${path}`);
   }
-  for (const player of [...snapshot.global.top20, ...snapshot.brazil.top20]) {
-    used.add(player.leader_most_played);
+  for (const player of [...snapshot.global.top100, ...snapshot.brazil.top20]) {
+    if (player.leader_most_played) used.add(player.leader_most_played);
     for (const leader of player.top_leaders) used.add(leader.leader);
     for (const deck of player.decklists) {
       used.add(deck.leader);
