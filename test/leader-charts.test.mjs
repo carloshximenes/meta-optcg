@@ -501,6 +501,12 @@ test('vencedores e resultados usam miniaturas, mas o detalhe do líder mantém a
   assert.match(detail, /https:\/\/img\.egmanevents\.com\/optcg\/original\.webp/);
 });
 
+test('cartas de deck permitem abrir ampliação pelo teclado ou toque', () => {
+  const html = render(ui.CardTile, { code: 'OP01-001', cards, qty: 4 });
+  assert.match(html, /<button[^>]*type="button"[^>]*aria-label="Ampliar carta Luffy[^"]*"[^>]*>[\s\S]*?<img[^>]*alt="Luffy"/);
+  assert.match(html, />4<\/span>/);
+});
+
 test('curva de custo continua proporcional ao maior valor e mantém mínimo visual', () => {
   const deckCards = {
     A: { category: 'Character', cost: 0, colors: ['Red'] },
@@ -608,6 +614,9 @@ test('seções do líder mostram as cartas com imagem no layout do OPlay', () =>
   assert.match(curve, /1º[\s\S]*?Sem jogada[\s\S]*?40%[\s\S]*?alt="Mr\. 2"[\s\S]*?60%/);
   assert.match(curve, /2º[\s\S]*?alt="Mr\. 3"[\s\S]*?100%/);
   assert.doesNotMatch(curve, /<table/);
+  for (const part of [deckCards, hand, decks, curve]) {
+    assert.match(part, /<button[^>]*aria-label="Ampliar carta Mr\. 2[^"]*"[^>]*>[\s\S]*?<img[^>]*alt="Mr\. 2"/);
+  }
 });
 
 test('abas e ordenação OPlay usam abas acopladas e controle segmentado', () => {

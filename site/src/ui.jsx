@@ -1,5 +1,6 @@
 // Componentes visuais reaproveitados pelas páginas.
 import { useEffect, useId, useState } from 'react';
+import { CardZoom } from './card-zoom.jsx';
 
 /** Estado guardado na URL (#/rota?chave=valor), sem criar entrada nova no histórico. */
 export function useQueryState(key, def) {
@@ -308,8 +309,8 @@ export function CardTile({ code, qty, cards, highlight = false, caption }) {
   const name = cards?.[code]?.name ?? code;
   return (
     <figure className="min-w-0">
-      <div
-        className={`relative aspect-[600/838] overflow-hidden rounded-lg border border-line ${ok ? 'bg-paper' : 'bg-sheet-2'} ${highlight ? 'outline-[3px] outline-offset-1 outline-mark' : ''}`}
+      <CardZoom src={cardImage(code, cards)} name={name} code={code}
+        className={`relative block w-full aspect-[600/838] cursor-zoom-in overflow-hidden rounded-lg border border-line ${ok ? 'bg-paper' : 'bg-sheet-2'} ${highlight ? 'outline-[3px] outline-offset-1 outline-mark' : ''}`}
       >
         {!ok && !erro && (
           <span className="absolute inset-x-1 top-1/2 -translate-y-1/2 px-0.5 text-center text-meta font-semibold leading-tight text-ink-2 [overflow-wrap:anywhere]">
@@ -330,7 +331,7 @@ export function CardTile({ code, qty, cards, highlight = false, caption }) {
             {qty}
           </span>
         )}
-      </div>
+      </CardZoom>
       {caption && <figcaption className="mt-1 truncate text-center text-meta text-ink-2">{caption}</figcaption>}
     </figure>
   );

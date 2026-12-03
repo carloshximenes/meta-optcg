@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { cardImage, leaderName, normalizeSearch } from './data.js';
 import { Block, EmptyState, Icon, Section, ds } from './ui.jsx';
 import { MatchupMatrix } from './matchup-matrix.jsx';
+import { CardZoom } from './card-zoom.jsx';
 import { LeaderIdentity, LeaderTable, Table, cellClass, rateText, rateTone } from './leader-table.jsx';
 
 export { rateTone };
@@ -141,8 +142,11 @@ function CardArt({ code, name, cards, className = '' }) {
   const [error, setError] = useState(false);
   const base = `block aspect-[600/838] w-full rounded-md ${className}`;
   if (error) return <span className={`${base} flex items-center justify-center border border-line bg-sheet-2 p-1 text-center text-micro leading-tight text-ink-2 [overflow-wrap:anywhere]`}>{name}</span>;
-  return <img src={cardImage(code, cards)} alt={name} loading="lazy" decoding="async" draggable={false}
-    onError={() => setError(true)} className={`${base} select-none bg-sheet-2 object-cover`} />;
+  const src = cardImage(code, cards);
+  return <CardZoom src={src} name={name} code={code} className="block w-full cursor-zoom-in">
+    <img src={src} alt={name} loading="lazy" decoding="async" draggable={false}
+      onError={() => setError(true)} className={`${base} select-none bg-sheet-2 object-cover`} />
+  </CardZoom>;
 }
 
 function DeckCards({ deck, leader, cards, nameOf }) {
@@ -157,7 +161,7 @@ function DeckCards({ deck, leader, cards, nameOf }) {
           <li key={item.c} title={`${name} (${item.c}) · em ${usage} dos decks`} className="overflow-hidden rounded-box border border-line bg-sheet transition-colors hover:border-accent">
             <div className="relative">
               <CardArt code={item.c} name={name} cards={cards} />
-              <div className="absolute inset-x-0 bottom-0 flex items-baseline justify-between gap-1 rounded-b-md bg-black/65 px-1.5 py-1 backdrop-blur-[2px]">
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-baseline justify-between gap-1 rounded-b-md bg-black/65 px-1.5 py-1 backdrop-blur-[2px]">
                 <span className="text-ui font-medium leading-none tabular-nums text-white">{usage}</span>
                 <span className="text-meta font-medium leading-none text-white/80">dos decks</span>
               </div>
@@ -230,7 +234,7 @@ function PopularDecks({ decks, cards, nameOf }) {
               {[...counts].map(([code, count]) => (
                 <li key={code} title={`${count}× ${nameOf(code)} (${code})`} className="relative w-12">
                   <CardArt code={code} name={nameOf(code)} cards={cards} />
-                  <span className="absolute -bottom-0.5 -right-0.5 rounded-[4px] bg-sheet-2 px-1 text-meta font-medium tabular-nums text-ink ring-1 ring-line">{count}</span>
+                  <span className="pointer-events-none absolute -bottom-0.5 -right-0.5 rounded-[4px] bg-sheet-2 px-1 text-meta font-medium tabular-nums text-ink ring-1 ring-line">{count}</span>
                 </li>
               ))}
             </ul>
@@ -266,7 +270,7 @@ function CurveGrid({ curve, cards, nameOf }) {
                     <li key={code || 'none'} title={`T${t}: ${name} · ${percent(count, turn.n)}`} className="relative w-full max-w-[2.75rem] overflow-hidden rounded-md sm:w-[calc(50%-0.1875rem)] sm:max-w-[4.25rem]">
                       {code ? <CardArt code={code} name={name} cards={cards} />
                         : <span className="flex aspect-[600/838] w-full items-start justify-center rounded-md border border-dashed border-line px-0.5 pt-1 text-center text-micro font-medium leading-tight text-ink-3 sm:pt-2 sm:text-tiny">Sem jogada</span>}
-                      <span className="absolute inset-x-0 bottom-0 bg-black/65 py-0.5 text-center text-meta font-medium leading-tight tabular-nums text-white backdrop-blur-[2px]">{percent(count, turn.n)}</span>
+                      <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-black/65 py-0.5 text-center text-meta font-medium leading-tight tabular-nums text-white backdrop-blur-[2px]">{percent(count, turn.n)}</span>
                     </li>
                   );
                 }) ?? <li className="text-meta text-ink-3">—</li>}

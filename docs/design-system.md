@@ -59,6 +59,8 @@ Use `<details>` apenas para conteúdo opcional fora dessas seções, como “Com
 
 Quando o texto citar uma carta, mostre a imagem dela (`CardArt` em `oplay.jsx`, com `cardImage` e `alt` igual ao nome). Se a imagem falhar, o nome aparece no lugar. Layouts seguidos do OPlay:
 
+As cartas completas usam `CardZoom`: no desktop, passar o mouse mostra uma prévia; em qualquer dispositivo, clicar ou ativar pelo teclado abre a imagem em um modal. As miniaturas de líderes preservam a navegação existente.
+
 - **Cartas nos decks:** grade de 3 / 4 / 7 colunas; cartão `rounded-box` com a arte em largura total, faixa `bg-black/65` sobre a arte com o percentual (14 px, branco) e “dos decks”; abaixo, nome e código em 11 px e quatro barras de cópias (1–4), com a mais comum em `bg-accent`.
 - **Mão inicial:** duas caixas `rounded-box border-[1.5px]`, verde (“Mantidas ou buscadas”) e vermelha (“Devolvidas no mulligan”), com a borda a 55% e o fundo a 7%; cada carta mostra o percentual após o mulligan e a variação em pontos, colorida.
 - **Decks populares:** miniaturas `w-12` em `flex-wrap`, com o selo de quantidade `bg-sheet-2 ring-1 ring-line` no canto inferior direito.

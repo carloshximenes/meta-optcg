@@ -59,6 +59,13 @@
 }
 
 @layer base {
+  .card-zoom-dialog:modal {
+    overscroll-behavior: contain;
+  }
+  .card-zoom-dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
   html {
     color-scheme: dark;
     background: var(--color-paper);
