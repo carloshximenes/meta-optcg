@@ -32,6 +32,68 @@ const tournament = {
 };
 const data = { stats: { leaders, format: 'OP18', consensus: {} }, tournaments: [tournament], lastDate: '2026-01-01' };
 const render = (component, props) => renderToStaticMarkup(React.createElement(component, props));
+const currentRanked = () => {
+  const simulator = JSON.parse(readFileSync('data/ranked/matchups_lw.json', 'utf8'));
+  return { simulator, format: simulator.format, date: simulator.extracted_at.slice(0, 10), source: 'TCG Matchmaking' };
+};
+
+test('ranking de jogadores separa Global e Brasil e exibe decklist com líder e cartas', async () => {
+  const player = {
+    rank: 1, player_id: 12, username: 'player', display_name: 'Jogador Global', country: null,
+    rating: 1234.5, wins: 6, losses: 4, matches: 10, win_rate: 60, leader_most_played: 'OP01-001',
+    top_leaders: [{ leader: 'OP01-001', name: 'Luffy', matches: 10, win_rate: 60 }],
+    decklists: [{ leader: 'OP01-001', leader_name: 'Luffy', games: 8, last_played: '2026-11-25T12:00:00Z',
+      deck_size: 4, deck_code: '1xOP01-001\n4xEB06-001', cards: [{ card: 'EB06-001', qty: 4 }] }],
+  };
+  const snapshot = { game_mode: 'Ranked Standard', snapshot_at: '2026-12-03T17:35:46Z',
+    global: { total_ranked_players: 100, top20: [player] },
+    brazil: { total_ranked_players: 10, top20: [{ ...player, display_name: 'Jogador Brasil' }] },
+  };
+  const page = render(pages.Ranked, { snapshots: [], cards, leaderboard: snapshot });
+  assert.match(page, /role="tab"[^>]*aria-selected="true"[^>]*>Global/);
+  assert.match(page, />Brasil<\/button>/);
+  assert.match(page, />Líderes e confrontos<\/button>/);
+  assert.match(page, /Jogador Global/);
+  assert.doesNotMatch(page, /Jogador Brasil/);
+  assert.match(page, /<th scope="row"[^>]*>(?:(?!<\/th>)[\s\S])*?Jogador Global(?:(?!<\/th>)[\s\S])*?Ver detalhes<\/button>(?:(?!<\/th>)[\s\S])*?<\/th>/);
+  const rankedLeaderboard = await server.ssrLoadModule('/src/ranked-leaderboard.jsx');
+  const brazil = render(rankedLeaderboard.RankedLeaderboard, { leaderboard: snapshot, scope: 'brazil', cards });
+  assert.match(brazil, /Jogador Brasil/);
+  assert.doesNotMatch(brazil, /Jogador Global/);
+  const details = render(rankedLeaderboard.RankedDeck, { deck: player.decklists[0], cards });
+  assert.match(details, /OP01-001/);
+  assert.match(details, /EB06-001/);
+  assert.match(details, /4xEB06-001/);
+  assert.match(page, /8 partidas/);
+});
+
+test('Ranked exibe top 20 e consulta individual sem inventar rating ou amostras', () => {
+  const leaders = Array.from({ length: 21 }, (_, index) => ({
+    leader: `OP01-${String(index + 1).padStart(3, '0')}`, name: `Líder ${index + 1}`,
+    total_games: 100 - index, wins: 60, losses: 40 - index, overall_wr: 60,
+    popularity: 1, first_games_sample: 7, first_wr: 57.1, second_games_sample: 0, second_wr: null,
+    matchups: index === 0 ? [
+      { opponent: 'OP01-002', games: 8, wins: 1, losses: 7, wr: 12.5,
+        first_games: 2, first_wr: 50, second_games: 0, second_wr: null },
+      { opponent: 'Mobile', opponent_name: null, games: 5, wins: 3, losses: 2,
+        wr: 60, first_games: 2, first_wr: 50, second_games: 0, second_wr: null },
+    ] : [],
+  }));
+  const simulator = { format: 'LW - Standard', extracted_at: '2026-12-03T17:33:11Z', total_matches: 100, leaders };
+  const snapshot = { format: simulator.format, date: '2026-12-03', source: 'TCG Matchmaking', simulator };
+  const html = render(pages.Ranked, { snapshots: [snapshot], cards: {} });
+  assert.match(html, /Top 20/);
+  assert.match(html, /Escolha um líder/);
+  assert.match(html, /Líder 21/);
+  assert.match(html, /Mobile/);
+  assert.match(html, /7 partidas/);
+  assert.match(html, /Data de extração/);
+  assert.doesNotMatch(html, /Formato e data/);
+  assert.doesNotMatch(html, />Rating</);
+  assert.match(html, /Matriz de confrontos Ranked/);
+  assert.match(html, /12,5%, 1º 50,0%, 2º —, 8 partidas, amostra em 1º: 2; em 2º: 0 partidas/);
+  assert.match(html, /Líder 2 contra Líder 1: sem dados/);
+});
 
 test('OPlay começa na tier list com abas acessíveis e sem dados JSON na interface', () => {
   assert.equal(typeof pages.Oplay, 'function');
@@ -211,17 +273,15 @@ test('OPlay identifica quando o formato do retrato difere da edição selecionad
   assert.match(html, /retrato é de OP18/i);
 });
 
-test('Ranked mostra o levantamento mais recente e preserva a matriz por linha', () => {
+test('Ranked mostra o levantamento atual e preserva a matriz por linha', () => {
   assert.equal(typeof pages.Ranked, 'function');
-  const snapshot = JSON.parse(readFileSync('data/ranked/OP18/2026-11-26.json', 'utf8'));
-  const old = { ...snapshot, date: '2026-11-20' };
-  const html = render(pages.Ranked, { snapshots: [old, snapshot], cards: { 'OP17-039': { name: 'Rocks.D.Xebec', colors: ['Blue'] }, 'OP18-060': { name: 'Saint Gunko', colors: ['Purple'] } } });
-  assert.match(html, /OP18 - 26\/11\/2026/);
-  assert.match(html, /OP18 - 20\/11\/2026/);
+  const html = render(pages.Ranked, { snapshots: [currentRanked()], cards: { 'OP17-039': { name: 'Rocks.D.Xebec', colors: ['Blue'] }, 'OP18-060': { name: 'Saint Gunko', colors: ['Purple'] } } });
+  assert.match(html, /Data de extração: 03\/12\/2026/);
+  assert.doesNotMatch(html, /Formato e data/);
   assert.match(html, /Rocks\.D\.Xebec/);
-  assert.match(html, /12\.868/);
-  assert.match(html, /53,4%/);
-  assert.match(html, /56,7%/);
+  assert.match(html, /30\.118/);
+  assert.match(html, /54,4%/);
+  assert.match(html, /56,3%/);
   assert.match(html, /taxa de vitória do líder da linha/i);
   assert.ok(html.indexOf('>WR</th>') < html.indexOf('>Partidas</th>'));
   assert.match(html, /scope="row"/);
@@ -236,22 +296,22 @@ test('tier list do OPlay e ranking do Ranked usam a mesma tabela de líderes', (
     assert.match(source, /import \{[^}]*\bLeaderTable\b[^}]*\} from '\.\/leader-table\.jsx'/, file);
     assert.match(source, /<LeaderTable\b/, file);
   }
-  const snapshot = JSON.parse(readFileSync('data/ranked/OP18/2026-11-26.json', 'utf8'));
+  const snapshot = currentRanked();
   const html = render(pages.Ranked, { snapshots: [snapshot], cards: { 'OP17-039': { name: 'Rocks.D.Xebec', colors: ['Blue'] } } });
-  const table = html.match(/<table[^>]*><caption[^>]*>Ranking de líderes do simulador[\s\S]*?<\/table>/)?.[0];
+  const table = html.match(/<table[^>]*><caption[^>]*>Líderes mais jogados no simulador[\s\S]*?<\/table>/)?.[0];
   assert.ok(table);
   const head = table.match(/<thead>[\s\S]*?<\/thead>/)[0];
   assert.match(head, /class="whitespace-nowrap border-b border-line bg-sheet-2 px-3 py-2 text-label font-medium text-ink-2"/);
   const row = table.match(/<tr>(?:(?!<\/tr>)[\s\S])*?Rocks\.D\.Xebec[\s\S]*?<\/tr>/)[0];
   assert.match(row, /<td class="border-b border-line px-3 py-2[^"]*">1<\/td>/);
   assert.match(row, /h-10 w-10/);
-  assert.match(row, /text-emerald-300[^>]*>53,4%/);
+  assert.match(row, /text-emerald-300[^>]*>54,4%/);
   assert.doesNotMatch(table, /text-accent|font-display|text-right/);
 });
 
 test('rankings compartilham uma coluna de posição com largura fixa', () => {
   const oplaySnapshot = JSON.parse(readFileSync('test/fixtures/oplay.json', 'utf8'));
-  const rankedSnapshot = JSON.parse(readFileSync('data/ranked/OP18/2026-11-26.json', 'utf8'));
+  const rankedSnapshot = currentRanked();
   const rankings = [
     render(pages.Oplay, { snapshot: oplaySnapshot, cards }),
     render(pages.Ranked, { snapshots: [rankedSnapshot], cards }),
@@ -271,12 +331,12 @@ test('Ranked informa quando não há levantamentos', () => {
 });
 
 test('ranking Ranked mostra as cores de cada líder junto ao nome', () => {
-  const snapshot = JSON.parse(readFileSync('data/ranked/OP18/2026-11-26.json', 'utf8'));
+  const snapshot = currentRanked();
   const html = render(pages.Ranked, { snapshots: [snapshot], cards: {
     'OP17-039': { name: 'Rocks.D.Xebec', colors: ['Blue'] },
     'OP18-060': { name: 'Saint Gunko', colors: ['Purple', 'Black'] },
   } });
-  const table = html.match(/<table[^>]*><caption[^>]*>Ranking de líderes do simulador[\s\S]*?<\/table>/)?.[0];
+  const table = html.match(/<table[^>]*><caption[^>]*>Líderes mais jogados no simulador[\s\S]*?<\/table>/)?.[0];
   assert.ok(table);
   const singleColor = table.match(/<tr>(?:(?!<\/tr>)[\s\S])*?Rocks\.D\.Xebec[\s\S]*?<\/tr>/)?.[0];
   const twoColors = table.match(/<tr>(?:(?!<\/tr>)[\s\S])*?Saint Gunko[\s\S]*?<\/tr>/)?.[0];
@@ -298,7 +358,7 @@ test('indicadores e gráficos de cartas pretas usam preto com contorno visível'
 });
 
 test('matriz Ranked identifica líderes por imagens nas linhas e colunas sem perder os nomes acessíveis', () => {
-  const snapshot = JSON.parse(readFileSync('data/ranked/OP18/2026-11-26.json', 'utf8'));
+  const snapshot = currentRanked();
   const html = render(pages.Ranked, { snapshots: [snapshot], cards: { 'OP18-060': { name: 'Saint Gunko', colors: ['Purple'] } } });
   const matrix = html.match(/<table[^>]*><caption[^>]*>Taxa de vitória dos líderes das linhas[\s\S]*?<\/table>/)?.[0];
   assert.ok(matrix);
@@ -312,8 +372,8 @@ test('matriz Ranked identifica líderes por imagens nas linhas e colunas sem per
   }
   assert.match(matrix, /<table class="[^"]*\bw-full\b[^"]*border-spacing-\[2px\]/);
   assert.match(matrix, />Opp →</);
-  assert.match(matrix, /aria-label="Saint Gunko contra OP17-039: 56,7%"[^>]*color-mix\(in srgb, #34d399 13%/);
-  assert.doesNotMatch(matrix, />1º</, 'Ranked não tem divisão de primeiro e segundo');
+  assert.match(matrix, /aria-label="Saint Gunko contra \[OP17\] Rocks\.D\.Xebec - U: 56,3%, 1º 49,4%, 2º 63,5%, 3\.148 partidas/);
+  assert.match(matrix, />1º</);
 });
 
 test('OPlay e Ranked usam o mesmo componente de matriz', () => {
@@ -322,47 +382,6 @@ test('OPlay e Ranked usam o mesmo componente de matriz', () => {
     assert.match(source, /import \{[^}]*\bMatchupMatrix\b[^}]*\} from '\.\/matchup-matrix\.jsx'/, file);
     assert.match(source, /<MatchupMatrix\b/, file);
   }
-});
-
-test('matriz Ranked alinha líderes e calcula apenas confrontos inversos disponíveis', () => {
-  const snapshot = {
-    format: 'OP18', date: '2026-11-26', source: 'Teste', ranking: [],
-    matchups: {
-      columns: ['B', 'A', 'D'],
-      rows: [
-        { leader: 'A', winRates: [32, 33, 0] },
-        { leader: 'B', winRates: [50, 67.9, null] },
-        { leader: 'C', winRates: [80, 60, null] },
-      ],
-    },
-  };
-  const html = render(pages.Ranked, { snapshots: [snapshot], cards: {} });
-  const matrix = html.match(/<table[^>]*><caption[^>]*>Taxa de vitória dos líderes das linhas[\s\S]*?<\/table>/)?.[0];
-  assert.ok(matrix);
-  const head = matrix.match(/<thead>([\s\S]*?)<\/thead>/)[1];
-  const body = matrix.match(/<tbody>([\s\S]*?)<\/tbody>/)[1];
-  const columns = [...head.matchAll(/<th[^>]*title="[^"]+ ([^"]+)"/g)].map((m) => m[1]);
-  const rows = [...body.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((m) => m[1]);
-  const rowCodes = rows.map((row) => row.match(/<th[^>]*title="[^"]+ ([^"]+)"/)[1]);
-  assert.deepEqual(columns, ['B', 'A', 'D', 'C']);
-  assert.deepEqual(rowCodes, columns);
-  const cells = (row) => [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => m[1].replace(/<[^>]+>/g, ''));
-  assert.match(cells(rows[0])[1], /^67,9%/); // valor informado prevalece sobre o inverso
-  assert.match(cells(rows[1])[3], /^40,0%/); // C contra A = 60%
-  assert.match(cells(rows[2])[1], /^100,0%/); // A contra D = 0%
-  assert.match(matrix, /aria-label="D contra A: 100,0%, calculado a partir do confronto inverso"/);
-  for (const [index, row] of rows.entries()) {
-    assert.equal(cells(row)[index], '50,0%');
-  }
-  assert.equal(cells(rows[2])[0], '?');
-  assert.match(matrix, /aria-label="D contra B: sem dados"/);
-  const legend = html.match(/<aside[^>]*aria-label="Legenda da matriz"[\s\S]*?<\/aside>/)?.[0];
-  assert.ok(legend);
-  assert.match(legend, /Mesmo líder: 50%/);
-  assert.match(legend, /\?<\/[^>]+>[^<]*sem dados/i);
-  assert.match(legend, /\*<\/[^>]+>[^<]*calculado a partir do confronto inverso/i);
-  assert.doesNotMatch(legend, /Menos de 20 partidas|Indo primeiro/);
-  assert.match(html, /calculado a partir do confronto inverso/i);
 });
 
 test('ranking é uma lista ordenada com posições e links para cada líder', () => {

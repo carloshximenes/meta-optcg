@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
-import { loadCards, loadEdition, loadEditions, loadOplay, loadRanked } from './data.js';
+import { loadCards, loadEdition, loadEditions, loadOplay, loadRanked, loadRankedLeaderboard } from './data.js';
 import { Link, EmptyState, Icon, ds } from './ui.jsx';
 import { Dashboard, Tournaments, Tournament, Leaders, Leader, Oplay, Ranked } from './pages.jsx';
 
@@ -195,7 +195,9 @@ export default function App() {
 
   useEffect(() => {
     if (route.page === 'ranked' && ranked === null && !rankedError) {
-      loadRanked().then(setRanked).catch((e) => setRankedError(e.message));
+      Promise.all([loadRanked(), loadRankedLeaderboard()])
+        .then(([snapshots, leaderboard]) => setRanked({ snapshots, leaderboard }))
+        .catch((e) => setRankedError(e.message));
     }
   }, [route.page, ranked, rankedError]);
 
@@ -236,7 +238,7 @@ export default function App() {
       lider: <Leader key={route.id} {...ctx} code={route.id} />,
       ranked: rankedError
         ? <EmptyState action={<button type="button" onClick={() => setRankedError(null)} className={ds.buttonOutline}>Tentar de novo</button>}>Não consegui carregar os dados Ranked. ({rankedError})</EmptyState>
-        : ranked === null ? <Loading /> : <Ranked snapshots={ranked} cards={cards} />,
+        : ranked === null ? <Loading /> : <Ranked snapshots={ranked.snapshots} leaderboard={ranked.leaderboard} cards={cards} />,
       oplay: oplayError
         ? <EmptyState action={<button type="button" onClick={() => setOplayError(null)} className={ds.buttonOutline}>Tentar de novo</button>}>Não consegui carregar os dados OPlay. ({oplayError})</EmptyState>
         : oplay === undefined ? <Loading /> : <Oplay snapshot={oplay} cards={cards} edition={edition} />,

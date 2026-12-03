@@ -63,35 +63,82 @@ function loadRanked(dataDir, used) {
   const root = join(dataDir, 'ranked');
   if (!existsSync(root)) return [];
   const snapshots = [];
-  for (const dir of readdirSync(root, { withFileTypes: true }).filter((d) => d.isDirectory())) {
-    const format = dir.name;
-    for (const name of readdirSync(join(root, format)).filter((f) => f.endsWith('.json'))) {
-      const path = join(root, format, name);
-      const snapshot = readJson(path);
-      const { date, ranking, matchups } = snapshot;
-      const percent = (n) => n === null || (typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 100);
-      const timestamp = Date.parse(`${date}T00:00:00Z`);
-      const validDate = /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(timestamp)
-        && new Date(timestamp).toISOString().slice(0, 10) === date;
-      if (snapshot.format !== format || !validDate || name !== `${date}.json`
-        || !snapshot.source || !Array.isArray(ranking) || !Array.isArray(matchups?.columns) || !Array.isArray(matchups?.rows)
-        || matchups.columns.some((code) => typeof code !== 'string' || !code)
-        || new Set(matchups.columns).size !== matchups.columns.length
-        || new Set(matchups.rows.map((row) => row.leader)).size !== matchups.rows.length
-        || matchups.rows.some((row) => typeof row.leader !== 'string' || !row.leader || !Array.isArray(row.winRates)
-          || row.winRates.length !== matchups.columns.length || row.winRates.some((n) => !percent(n)))
-        || ranking.some((r) => !Number.isInteger(r.rank) || r.rank < 1 || typeof r.leader !== 'string' || !r.leader
-          || ![r.matches, r.wins, r.losses].every((n) => Number.isInteger(n) && n >= 0)
-          || r.matches !== r.wins + r.losses || typeof r.rating !== 'number' || !Number.isFinite(r.rating) || !percent(r.winRate))) {
-        throw new Error(`Levantamento Ranked inválido ou matriz inconsistente: ${path}`);
-      }
-      for (const item of ranking) used.add(item.leader);
-      for (const code of matchups.columns) used.add(code);
-      for (const row of matchups.rows) used.add(row.leader);
-      snapshots.push(snapshot);
+  const simulatorPath = join(root, 'matchups_lw.json');
+  if (existsSync(simulatorPath)) {
+    const simulator = readJson(simulatorPath);
+    const count = (n) => Number.isInteger(n) && n >= 0;
+    const rate = (n) => n === null || (typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 100);
+    const text = (s) => typeof s === 'string' && s.length > 0;
+    const optionalText = (s) => s == null || typeof s === 'string';
+    const validRecord = (total, wins, losses) => [total, wins, losses].every(count) && total === wins + losses;
+    const validMatchup = (m) => m && text(m.opponent) && optionalText(m.opponent_name) && validRecord(m.games, m.wins, m.losses)
+      && rate(m.wr) && m.wr !== null && count(m.first_games) && m.first_games <= m.games && rate(m.first_wr)
+      && count(m.second_games) && m.second_games <= m.games && rate(m.second_wr);
+    const validLeader = (l) => l && text(l.leader) && optionalText(l.name) && validRecord(l.total_games, l.wins, l.losses)
+      && rate(l.overall_wr) && l.overall_wr !== null && rate(l.popularity) && l.popularity !== null
+      && count(l.first_games_sample) && l.first_games_sample <= l.total_games && rate(l.first_wr)
+      && count(l.second_games_sample) && l.second_games_sample <= l.total_games && rate(l.second_wr)
+      && Array.isArray(l.matchups) && l.matchups.every(validMatchup)
+      && new Set(l.matchups.map((m) => m.opponent)).size === l.matchups.length;
+    if (!simulator || !text(simulator.source) || !text(simulator.format)
+      || typeof simulator.extracted_at !== 'string' || !/^\d{4}-\d{2}-\d{2}T/.test(simulator.extracted_at)
+      || !Number.isFinite(Date.parse(simulator.extracted_at))
+      || !count(simulator.total_matches) || !Array.isArray(simulator.leaders) || !simulator.leaders.length
+      || !simulator.leaders.every(validLeader)
+      || new Set(simulator.leaders.map((l) => l.leader)).size !== simulator.leaders.length) {
+      throw new Error(`Levantamento Ranked do simulador inválido: ${simulatorPath}`);
+    }
+    for (const leader of simulator.leaders) {
+      used.add(leader.leader);
+      for (const matchup of leader.matchups) used.add(matchup.opponent);
+    }
+    snapshots.push({
+      format: simulator.format, date: simulator.extracted_at.slice(0, 10),
+      source: 'TCG Matchmaking', simulator,
+    });
+  }
+  return snapshots;
+}
+
+function loadRankedLeaderboard(dataDir, used) {
+  const path = join(dataDir, 'ranked', 'leaderboard_standard_top20.json');
+  if (!existsSync(path)) return null;
+  const snapshot = readJson(path);
+  const text = (value) => typeof value === 'string' && value.length > 0;
+  const optionalText = (value) => value == null || typeof value === 'string';
+  const count = (value) => Number.isInteger(value) && value >= 0;
+  const rate = (value) => typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 100;
+  const timestamp = (value) => text(value) && Number.isFinite(Date.parse(value));
+  const validDeck = (deck) => deck && text(deck.leader) && optionalText(deck.leader_name)
+    && count(deck.games) && timestamp(deck.last_played) && count(deck.deck_size) && text(deck.deck_code)
+    && Array.isArray(deck.cards) && deck.cards.every((card) => card && text(card.card) && count(card.qty) && card.qty > 0)
+    && new Set(deck.cards.map((card) => card.card)).size === deck.cards.length
+    && deck.cards.reduce((sum, card) => sum + card.qty, 0) === deck.deck_size;
+  const validPlayer = (player) => player && count(player.rank) && player.rank > 0 && count(player.player_id)
+    && text(player.username) && text(player.display_name) && optionalText(player.country)
+    && typeof player.rating === 'number' && Number.isFinite(player.rating)
+    && [player.wins, player.losses, player.matches].every(count) && player.wins + player.losses === player.matches
+    && rate(player.win_rate) && text(player.leader_most_played) && Array.isArray(player.top_leaders)
+    && player.top_leaders.every((leader) => leader && text(leader.leader) && optionalText(leader.name)
+      && count(leader.matches) && rate(leader.win_rate))
+    && Array.isArray(player.decklists) && player.decklists.every(validDeck);
+  const validScope = (scope) => scope && count(scope.total_ranked_players) && Array.isArray(scope.top20)
+    && scope.top20.length <= 20 && scope.top20.every(validPlayer)
+    && new Set(scope.top20.map((player) => player.rank)).size === scope.top20.length
+    && new Set(scope.top20.map((player) => player.player_id)).size === scope.top20.length;
+  if (!snapshot || !text(snapshot.source) || !text(snapshot.game_mode) || !timestamp(snapshot.snapshot_at)
+    || !validScope(snapshot.global) || !validScope(snapshot.brazil)) {
+    throw new Error(`Ranking Ranked de jogadores inválido: ${path}`);
+  }
+  for (const player of [...snapshot.global.top20, ...snapshot.brazil.top20]) {
+    used.add(player.leader_most_played);
+    for (const leader of player.top_leaders) used.add(leader.leader);
+    for (const deck of player.decklists) {
+      used.add(deck.leader);
+      for (const card of deck.cards) used.add(card.card);
     }
   }
-  return snapshots.sort((a, b) => b.date.localeCompare(a.date) || b.format.localeCompare(a.format));
+  return snapshot;
 }
 
 function slimTournament(t) {
@@ -131,6 +178,7 @@ export function buildSiteData(dataDir, outDir) {
   const used = new Set();
   const editions = [];
   const ranked = loadRanked(dataDir, used);
+  const rankedLeaderboard = loadRankedLeaderboard(dataDir, used);
   const oplay = loadOplay(dataDir, used);
 
   const dirs = existsSync(dataDir)
@@ -176,6 +224,7 @@ export function buildSiteData(dataDir, outDir) {
   }
   writeFileSync(join(outDir, 'cards.json'), JSON.stringify(cards));
   writeFileSync(join(outDir, 'ranked.json'), JSON.stringify(ranked));
+  writeFileSync(join(outDir, 'ranked-leaderboard.json'), JSON.stringify(rankedLeaderboard));
   writeFileSync(join(outDir, 'oplay.json'), JSON.stringify(oplay));
 
   const ordered = editions.sort((a, b) => b.lastDate.localeCompare(a.lastDate) || b.format.localeCompare(a.format)).map((e) => e.format);

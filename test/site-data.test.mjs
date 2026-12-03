@@ -89,62 +89,66 @@ test('recusa tier list OPlay que omite um líder do retrato', () => {
   assert.throws(() => buildSiteData(data, mkdtempSync(join(tmpdir(), 'site-'))), /oplay/i);
 });
 
-test('publica levantamentos Ranked por data sem misturá-los aos torneios', () => {
-  const data = dataDir();
+test('publica dados do simulador com amostras e oponentes fora da lista de líderes', () => {
+  const data = mkdtempSync(join(tmpdir(), 'ranked-'));
   const out = mkdtempSync(join(tmpdir(), 'site-'));
-  const dir = join(data, 'ranked', 'OP18');
-  mkdirSync(dir, { recursive: true });
-  const snapshot = (date) => ({
-    format: 'OP18', date, source: 'Teste',
-    ranking: [{ rank: 1, leader: 'OP09-042', matches: 10, wins: 6, losses: 4, rating: 9, winRate: 60 }],
-    matchups: { columns: ['OP09-042', 'OP11-040'], rows: [{ leader: 'OP09-042', winRates: [50, 60] }] },
-  });
-  for (const date of ['2026-11-20', '2026-11-26']) {
-    writeFileSync(join(dir, `${date}.json`), JSON.stringify(snapshot(date)));
-  }
-  buildSiteData(data, out);
-  const ranked = JSON.parse(readFileSync(join(out, 'ranked.json'), 'utf8'));
-  assert.deepEqual(ranked.map((r) => r.date), ['2026-11-26', '2026-11-20']);
-  assert.deepEqual(ranked[0].matchups.rows[0].winRates, [50, 60]);
-  const op18 = JSON.parse(readFileSync(join(out, 'OP18.json'), 'utf8'));
-  assert.equal(op18.tournaments.length, 2);
-  assert.equal(op18.stats.leaders[0].leader, 'OP09-042');
-  const cards = JSON.parse(readFileSync(join(out, 'cards.json'), 'utf8'));
-  assert.ok(cards['OP11-040']);
-});
-
-test('recusa matriz Ranked com quantidade incorreta de valores', () => {
-  const data = mkdtempSync(join(tmpdir(), 'ranked-'));
-  const dir = join(data, 'ranked', 'OP18');
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, '2026-11-26.json'), JSON.stringify({
+  mkdirSync(join(data, 'ranked'), { recursive: true });
+  const snapshot = {
+    source: 'https://stats.tcgmatchmaking.com/api/matchups/lw', format: 'LW - Standard',
+    extracted_at: '2026-12-03T17:33:11.614Z', total_matches: 10,
+    leaders: [{
+      leader: 'OP09-042', name: 'Buggy', overall_wr: 60, total_games: 10, wins: 6, losses: 4,
+      popularity: 10, first_games_sample: 2, first_wr: 50, second_games_sample: 0, second_wr: null,
+      matchups: [{ opponent: 'Mobile', opponent_name: null, games: 5, wins: 3, losses: 2, wr: 60,
+        first_games: 2, first_wr: 50, second_games: 0, second_wr: null }],
+    }],
+  };
+  writeFileSync(join(data, 'ranked', 'matchups_lw.json'), JSON.stringify(snapshot));
+  const legacyDir = join(data, 'ranked', 'OP18');
+  mkdirSync(legacyDir);
+  writeFileSync(join(legacyDir, '2026-11-26.json'), JSON.stringify({
     format: 'OP18', date: '2026-11-26', source: 'Teste', ranking: [],
-    matchups: { columns: ['OP09-042', 'OP11-040'], rows: [{ leader: 'OP09-042', winRates: [50] }] },
-  }));
-  assert.throws(() => buildSiteData(data, mkdtempSync(join(tmpdir(), 'site-'))), /ranked|matriz/i);
-});
-
-test('recusa datas Ranked inexistentes para não afetar a ordenação', () => {
-  const data = mkdtempSync(join(tmpdir(), 'ranked-'));
-  const dir = join(data, 'ranked', 'OP18');
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, '2026-02-30.json'), JSON.stringify({
-    format: 'OP18', date: '2026-02-30', source: 'Teste', ranking: [],
     matchups: { columns: [], rows: [] },
   }));
-  assert.throws(() => buildSiteData(data, mkdtempSync(join(tmpdir(), 'site-'))), /ranked|data/i);
+  buildSiteData(data, out);
+  const snapshots = JSON.parse(readFileSync(join(out, 'ranked.json'), 'utf8'));
+  assert.equal(snapshots.length, 1);
+  const [ranked] = snapshots;
+  assert.equal(ranked.date, '2026-12-03');
+  assert.equal(ranked.format, 'LW - Standard');
+  assert.deepEqual(ranked.simulator, snapshot);
+
+  snapshot.leaders[0].matchups[0].wins = 9;
+  writeFileSync(join(data, 'ranked', 'matchups_lw.json'), JSON.stringify(snapshot));
+  assert.throws(() => buildSiteData(data, out), /ranked/i);
 });
 
-test('recusa líderes repetidos nas linhas da matriz Ranked', () => {
-  const data = mkdtempSync(join(tmpdir(), 'ranked-'));
-  const dir = join(data, 'ranked', 'OP18');
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, '2026-11-26.json'), JSON.stringify({
-    format: 'OP18', date: '2026-11-26', source: 'Teste', ranking: [],
-    matchups: {
-      columns: ['OP09-042'],
-      rows: [{ leader: 'OP09-042', winRates: [50] }, { leader: 'OP09-042', winRates: [60] }],
-    },
-  }));
-  assert.throws(() => buildSiteData(data, mkdtempSync(join(tmpdir(), 'site-'))), /ranked|matriz/i);
+test('publica ranking de jogadores e inclui cartas das decklists sem alterar os confrontos', () => {
+  const data = mkdtempSync(join(tmpdir(), 'leaderboard-'));
+  const out = mkdtempSync(join(tmpdir(), 'site-'));
+  mkdirSync(join(data, 'ranked'), { recursive: true });
+  const player = {
+    rank: 1, player_id: 1, username: 'jogador', display_name: 'Jogador', country: null,
+    rating: 2000, wins: 3, losses: 2, matches: 5, win_rate: 60, leader_most_played: 'OP09-042',
+    top_leaders: [{ leader: 'OP09-042', name: 'Buggy', matches: 5, win_rate: 60 }],
+    decklists: [{ leader: 'OP09-042', leader_name: 'Buggy', games: 2,
+      last_played: '2026-11-20T12:00:00Z', deck_size: 4, deck_code: '1xOP09-042\n4xOP09-048',
+      cards: [{ card: 'OP09-048', qty: 4 }] }],
+  };
+  const snapshot = {
+    source: 'https://stats.tcgmatchmaking.com/api/leaderboard/mode_0',
+    game_mode: 'Ranked Standard', snapshot_at: '2026-12-03T17:35:46Z',
+    global: { total_ranked_players: 10, top20: [player] },
+    brazil: { country: 'Brazil', total_ranked_players: 1, top20: [player] },
+  };
+  writeFileSync(join(data, 'ranked', 'leaderboard_standard_top20.json'), JSON.stringify(snapshot));
+  writeFileSync(join(data, 'cards.json'), JSON.stringify([{ card_code: 'OP09-048', name: 'Carta', color: [] }]));
+  buildSiteData(data, out);
+  assert.deepEqual(JSON.parse(readFileSync(join(out, 'ranked-leaderboard.json'), 'utf8')), snapshot);
+  assert.equal(JSON.parse(readFileSync(join(out, 'cards.json'), 'utf8'))['OP09-048'].name, 'Carta');
+  assert.deepEqual(JSON.parse(readFileSync(join(out, 'ranked.json'), 'utf8')), []);
+
+  player.decklists[0].cards[0].qty = -1;
+  writeFileSync(join(data, 'ranked', 'leaderboard_standard_top20.json'), JSON.stringify(snapshot));
+  assert.throws(() => buildSiteData(data, out), /ranking.*jogadores/i);
 });
