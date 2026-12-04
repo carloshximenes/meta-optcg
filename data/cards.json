@@ -3429,6 +3429,17 @@
   "_defaultImagePath": "EB06-024.webp"
  },
  {
+  "card_code": "EB06-033",
+  "name": "Kaya & Merry",
+  "category": "Character",
+  "color": [
+   "Purple"
+  ],
+  "cost": 1,
+  "counter": 1000,
+  "_defaultImagePath": "EB06-033.webp"
+ },
+ {
   "card_code": "OP01-001",
   "name": "Roronoa Zoro",
   "category": "Leader",
