@@ -3396,6 +3396,17 @@
   "_defaultImagePath": "EB06-001.webp"
  },
  {
+  "card_code": "EB06-003",
+  "name": "Shanks",
+  "category": "Character",
+  "color": [
+   "Red"
+  ],
+  "cost": 7,
+  "counter": null,
+  "_defaultImagePath": "EB06-003.webp"
+ },
+ {
   "card_code": "EB06-007",
   "name": "Yasopp",
   "category": "Character",
@@ -3407,6 +3418,28 @@
   "_defaultImagePath": "EB06-007.webp"
  },
  {
+  "card_code": "EB06-009",
+  "name": "Roronoa Zoro",
+  "category": "Character",
+  "color": [
+   "Red"
+  ],
+  "cost": 2,
+  "counter": 1000,
+  "_defaultImagePath": "EB06-009.webp"
+ },
+ {
+  "card_code": "EB06-016",
+  "name": "Kuro",
+  "category": "Character",
+  "color": [
+   "Green"
+  ],
+  "cost": 5,
+  "counter": 1000,
+  "_defaultImagePath": "EB06-016.webp"
+ },
+ {
   "card_code": "EB06-017",
   "name": "Makino",
   "category": "Character",
@@ -3416,6 +3449,17 @@
   "cost": 1,
   "counter": 2000,
   "_defaultImagePath": "EB06-017.webp"
+ },
+ {
+  "card_code": "EB06-022",
+  "name": "Arlong",
+  "category": "Character",
+  "color": [
+   "Blue"
+  ],
+  "cost": 7,
+  "counter": null,
+  "_defaultImagePath": "EB06-022.webp"
  },
  {
   "card_code": "EB06-024",
@@ -3438,6 +3482,72 @@
   "cost": 1,
   "counter": 1000,
   "_defaultImagePath": "EB06-033.webp"
+ },
+ {
+  "card_code": "EB06-037",
+  "name": "Smoker",
+  "category": "Character",
+  "color": [
+   "Purple"
+  ],
+  "cost": 4,
+  "counter": 1000,
+  "_defaultImagePath": "EB06-037.webp"
+ },
+ {
+  "card_code": "EB06-042",
+  "name": "Usopp's Pirate Crew",
+  "category": "Character",
+  "color": [
+   "Black"
+  ],
+  "cost": 3,
+  "counter": 1000,
+  "_defaultImagePath": "EB06-042.webp"
+ },
+ {
+  "card_code": "EB06-045",
+  "name": "Nami",
+  "category": "Character",
+  "color": [
+   "Black"
+  ],
+  "cost": 5,
+  "counter": 1000,
+  "_defaultImagePath": "EB06-045.webp"
+ },
+ {
+  "card_code": "EB06-052",
+  "name": "Ushiano",
+  "category": "Character",
+  "color": [
+   "Yellow"
+  ],
+  "cost": 4,
+  "counter": 1000,
+  "_defaultImagePath": "EB06-052.webp"
+ },
+ {
+  "card_code": "EB06-055",
+  "name": "Dracule Mihawk",
+  "category": "Character",
+  "color": [
+   "Yellow"
+  ],
+  "cost": 7,
+  "counter": null,
+  "_defaultImagePath": "EB06-055.webp"
+ },
+ {
+  "card_code": "EB06-058",
+  "name": "Monkey D. Dragon",
+  "category": "Character",
+  "color": [
+   "Yellow"
+  ],
+  "cost": 9,
+  "counter": null,
+  "_defaultImagePath": "EB06-058.webp"
  },
  {
   "card_code": "OP01-001",
@@ -33208,6 +33318,39 @@
   "_defaultImagePath": "ST37-001.webp"
  },
  {
+  "card_code": "ST37-002",
+  "name": "Usopp",
+  "category": "Character",
+  "color": [
+   "Red"
+  ],
+  "cost": 2,
+  "counter": 1000,
+  "_defaultImagePath": "ST37-002-r1796451457157.webp"
+ },
+ {
+  "card_code": "ST37-003",
+  "name": "Sanji",
+  "category": "Character",
+  "color": [
+   "Red"
+  ],
+  "cost": 2,
+  "counter": 2000,
+  "_defaultImagePath": "ST37-003-r1796451470406.webp"
+ },
+ {
+  "card_code": "ST37-004",
+  "name": "Tony Tony. Chopper",
+  "category": "Character",
+  "color": [
+   "Red"
+  ],
+  "cost": 4,
+  "counter": 1000,
+  "_defaultImagePath": "ST37-004-1.webp"
+ },
+ {
   "card_code": "ST37-005",
   "name": "Nami",
   "category": "Character",
@@ -33241,6 +33384,50 @@
   "_defaultImagePath": "ST37-007.webp"
  },
  {
+  "card_code": "ST37-008",
+  "name": "Roronoa Zoro",
+  "category": "Character",
+  "color": [
+   "Red"
+  ],
+  "cost": 2,
+  "counter": null,
+  "_defaultImagePath": "ST37-008-r1796451503354.webp"
+ },
+ {
+  "card_code": "ST37-009",
+  "name": "Igaram",
+  "category": "Character",
+  "color": [
+   "Blue"
+  ],
+  "cost": 1,
+  "counter": 2000,
+  "_defaultImagePath": "ST37-009-r1796451516499.webp"
+ },
+ {
+  "card_code": "ST37-010",
+  "name": "Koza",
+  "category": "Character",
+  "color": [
+   "Blue"
+  ],
+  "cost": 2,
+  "counter": 1000,
+  "_defaultImagePath": "ST37-010-r1796451529951.webp"
+ },
+ {
+  "card_code": "ST37-011",
+  "name": "Smoker",
+  "category": "Character",
+  "color": [
+   "Blue"
+  ],
+  "cost": 6,
+  "counter": 1000,
+  "_defaultImagePath": "ST37-011-r1796451543106.webp"
+ },
+ {
   "card_code": "ST37-013",
   "name": "Nefertari Vivi & Karoo",
   "category": "Character",
@@ -33250,6 +33437,17 @@
   "cost": 3,
   "counter": 1000,
   "_defaultImagePath": "ST37-013.webp"
+ },
+ {
+  "card_code": "ST37-014",
+  "name": "Eyelashes",
+  "category": "Character",
+  "color": [
+   "Blue"
+  ],
+  "cost": 1,
+  "counter": 1000,
+  "_defaultImagePath": "ST37-014-r1796451566129.webp"
  },
  {
   "card_code": "ST37-015",
@@ -33275,6 +33473,17 @@
   "_defaultImagePath": "ST38-001.webp"
  },
  {
+  "card_code": "ST38-002",
+  "name": "Ms. Wednesday",
+  "category": "Character",
+  "color": [
+   "Blue"
+  ],
+  "cost": 5,
+  "counter": 2000,
+  "_defaultImagePath": "ST38-002-r1796451701950.webp"
+ },
+ {
   "card_code": "ST38-003",
   "name": "Ms. All Sunday",
   "category": "Character",
@@ -33297,6 +33506,39 @@
   "_defaultImagePath": "ST38-004.webp"
  },
  {
+  "card_code": "ST38-005",
+  "name": "Miss Doublefinger (Zala)",
+  "category": "Character",
+  "color": [
+   "Blue"
+  ],
+  "cost": 4,
+  "counter": null,
+  "_defaultImagePath": "ST38-005.webp"
+ },
+ {
+  "card_code": "ST38-006",
+  "name": "Miss. Valentine (Mikita)",
+  "category": "Character",
+  "color": [
+   "Blue"
+  ],
+  "cost": 4,
+  "counter": 1000,
+  "_defaultImagePath": "ST38-006-r1796451700963.webp"
+ },
+ {
+  "card_code": "ST38-007",
+  "name": "Miss.MerryChristmas(Drophy)",
+  "category": "Character",
+  "color": [
+   "Blue"
+  ],
+  "cost": 3,
+  "counter": 1000,
+  "_defaultImagePath": "ST38-007-r1796451699971.webp"
+ },
+ {
   "card_code": "ST38-008",
   "name": "Mr. 0 (Crocodile)",
   "category": "Character",
@@ -33308,6 +33550,17 @@
   "_defaultImagePath": "ST38-008.webp"
  },
  {
+  "card_code": "ST38-009",
+  "name": "Mr. 1 (Daz.Bonez)",
+  "category": "Character",
+  "color": [
+   "Black"
+  ],
+  "cost": 5,
+  "counter": null,
+  "_defaultImagePath": "ST38-009-r1796451698887.webp"
+ },
+ {
   "card_code": "ST38-011",
   "name": "Mr. 3 (Galdino)",
   "category": "Character",
@@ -33317,6 +33570,28 @@
   "cost": 3,
   "counter": 2000,
   "_defaultImagePath": "ST38-011.webp"
+ },
+ {
+  "card_code": "ST38-012",
+  "name": "Mr.4 (Babe)",
+  "category": "Character",
+  "color": [
+   "Black"
+  ],
+  "cost": 5,
+  "counter": 1000,
+  "_defaultImagePath": "ST38-012-r1796451697894.webp"
+ },
+ {
+  "card_code": "ST38-014",
+  "name": "Mr. 9",
+  "category": "Character",
+  "color": [
+   "Black"
+  ],
+  "cost": 4,
+  "counter": 4000,
+  "_defaultImagePath": "ST38-014-r1796451696773.webp"
  },
  {
   "card_code": "ST38-015",
