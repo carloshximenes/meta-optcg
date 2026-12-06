@@ -1,0 +1,194 @@
+{
+  "id": "9ad240e6-ca81-4b16-9371-7c0a28d33415",
+  "game_id": "optcg",
+  "tournament_name": "チャンピオンシップ26-27 Season 2 エリア大会 東京会場 Day2",
+  "format": "OP18",
+  "set_group": "OP18",
+  "program_id": null,
+  "start_date": "2026-12-05",
+  "source": "https://d.bandai-tcg-plus.com/opja/tournament/single/01M95C9Y0GE2Z2YC370808CYNC",
+  "player_count": null,
+  "rounds": null,
+  "pie_chart_urls": [
+    "tournament-images/optcg/optcg_9ad240e6-ca81-4b16-9371-7c0a28d33415_1796576103061.png"
+  ],
+  "video_url": null,
+  "video_label": null,
+  "leader_breakdown": [],
+  "top_cut_breakdown": [
+    {
+      "count": 4,
+      "deck_type": "OP18-021"
+    },
+    {
+      "count": 1,
+      "deck_type": "OP18-079"
+    },
+    {
+      "count": 1,
+      "deck_type": "OP05-098"
+    },
+    {
+      "count": 1,
+      "deck_type": "OP09-042"
+    },
+    {
+      "count": 1,
+      "deck_type": "OP13-001"
+    }
+  ],
+  "event_type": "Large Official Event",
+  "created_at": "2026-12-06T13:07:56.146735+00:00",
+  "tournament_results": [
+    {
+      "id": "32a754e0-3e4f-4c5e-9649-ed8ef9dfb940",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP18-079",
+      "placement": 1,
+      "social_url": null,
+      "deck_colors": [
+        "Black",
+        "Yellow"
+      ],
+      "player_name": "さかのこ",
+      "result_order": 1,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP18-079:1,OP18-105:4,OP17-109:4,EB05-051:4,OP17-114:4,OP18-100:4,OP18-103:4,OP18-098:1,OP18-099:4,OP18-104:1,OP18-106:1,OP18-111:1,OP18-112:1,OP16-119:4,OP18-113:4,OP17-112:3,OP18-116:4,OP18-117:2&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "938cbc66-25c9-44b8-8a74-eed87cc555c6",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP05-098",
+      "placement": 2,
+      "social_url": null,
+      "deck_colors": [
+        "Yellow"
+      ],
+      "player_name": "Kyohe",
+      "result_order": 2,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP05-098:1,OP11-106:3,OP15-103:4,OP17-107:4,OP17-109:4,OP07-107:4,OP15-113:1,EB04-058:4,OP17-114:4,OP14-104:4,OP16-119:4,OP17-112:4,OP06-115:4,OP14-118:3,EB04-059:3&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "d3761e90-c5be-4e7b-8cfe-ec04822bbcfd",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP18-021",
+      "placement": 3,
+      "social_url": null,
+      "deck_colors": [
+        "Green",
+        "Purple"
+      ],
+      "player_name": "さわだゆゆうた",
+      "result_order": 3,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP18-021:1,EB02-017:4,OP18-061:4,PRB02-005:3,OP18-027:4,OP18-072:3,EB02-035:3,OP15-032:1,OP18-034:4,EB02-061:1,OP15-078:4,OP09-078:3,OP18-038:2,OP18-075:4,OP18-076:4,OP18-077:2,OP18-078:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "841c926f-af68-4564-b68c-a7302cbed21f",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP18-021",
+      "placement": 3,
+      "social_url": null,
+      "deck_colors": [
+        "Green",
+        "Purple"
+      ],
+      "player_name": "Tomoyo",
+      "result_order": 4,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP18-021:1,OP15-069:1,EB02-017:4,OP18-061:4,OP08-067:1,OP18-031:1,PRB02-005:2,OP18-027:4,OP18-072:3,EB02-035:4,OP18-034:4,OP15-078:4,OP09-078:4,OP18-075:4,OP18-076:4,OP18-077:3,OP18-078:3&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "912712ce-2e9f-46d2-8a8d-95f5fd50bd9a",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP18-021",
+      "placement": 5,
+      "social_url": null,
+      "deck_colors": [
+        "Green",
+        "Purple"
+      ],
+      "player_name": "クマシー",
+      "result_order": 5,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP18-021:1,OP15-069:1,EB02-017:4,OP18-061:4,OP08-067:1,OP18-031:1,PRB02-005:2,OP18-027:4,OP18-072:3,EB02-035:4,OP18-034:4,OP15-078:4,OP09-078:4,OP18-075:4,OP18-076:4,OP18-077:3,OP18-078:3&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "051891c4-3211-48d3-b776-bb9eaea6685b",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP09-042",
+      "placement": 5,
+      "social_url": null,
+      "deck_colors": [
+        "Blue"
+      ],
+      "player_name": "sho",
+      "result_order": 6,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP09-042:1,OP09-056:4,OP18-047:3,OP18-051:2,OP18-053:3,OP17-054:1,ST25-002:4,ST25-004:4,ST25-005:2,OP16-056:4,OP09-048:4,ST25-003:4,EB05-021:4,OP09-051:3,OP18-059:4,OP09-057:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "67fd6e32-7bfc-424f-ae04-2eda1265481f",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP18-021",
+      "placement": 5,
+      "social_url": null,
+      "deck_colors": [
+        "Green",
+        "Purple"
+      ],
+      "player_name": "ポルカ",
+      "result_order": 7,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP18-021:1,EB02-017:4,OP18-061:4,OP18-031:2,PRB02-005:3,OP18-027:4,OP18-072:2,EB02-035:4,OP15-032:1,OP18-034:4,OP15-078:4,OP09-078:3,OP18-038:1,OP18-075:4,OP18-076:4,OP18-077:4,OP18-078:2&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "b7ed70cd-f83f-4eb4-9021-855d2f0af15c",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP13-001",
+      "placement": 5,
+      "social_url": null,
+      "deck_colors": [
+        "Red",
+        "Green"
+      ],
+      "player_name": "しむら",
+      "result_order": 8,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP13-001:1,OP01-016:4,EB02-017:4,EB04-002:4,OP18-026:4,OP14-031:4,OP18-031:4,OP13-027:4,OP15-032:2,OP18-034:4,ST31-004:1,EB04-007:4,OP18-118:3,OP05-038:4,ST31-005:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    }
+  ]
+}

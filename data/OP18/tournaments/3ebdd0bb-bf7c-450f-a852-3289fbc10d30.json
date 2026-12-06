@@ -9,7 +9,9 @@
   "source": "https://d.bandai-tcg-plus.com/opja/tournament/single/01M92XAJRGNY79QT9PQCE7AV20",
   "player_count": null,
   "rounds": null,
-  "pie_chart_urls": [],
+  "pie_chart_urls": [
+    "tournament-images/optcg/optcg_3ebdd0bb-bf7c-450f-a852-3289fbc10d30_1796576083011.png"
+  ],
   "video_url": null,
   "video_label": null,
   "leader_breakdown": [],
