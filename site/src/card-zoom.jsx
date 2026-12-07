@@ -1,6 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
+export function closeOnBackdropClick(event) {
+  const dialog = event.currentTarget;
+  if (event.target !== dialog) return;
+  const rect = dialog.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) {
+    dialog.close();
+  }
+}
+
 function CardDialog({ src, name, onClose }) {
   const ref = useRef(null);
   const [failed, setFailed] = useState(false);
@@ -8,10 +17,14 @@ function CardDialog({ src, name, onClose }) {
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog.open) dialog.showModal();
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      dialog.addEventListener('click', closeOnBackdropClick);
+      return () => dialog.removeEventListener('click', closeOnBackdropClick);
+    }
   }, []);
 
   return createPortal(
-    <dialog ref={ref} aria-label={`Carta ${name}`} onClose={onClose}
+    <dialog ref={ref} closedby="any" aria-label={`Carta ${name}`} onClose={onClose}
       className="card-zoom-dialog m-auto max-h-[95dvh] max-w-[95vw] overflow-auto rounded-box border border-line bg-sheet p-3 text-ink shadow-xl backdrop:bg-black/80">
       <div className="flex items-center justify-between gap-3 pb-2">
         <h1 className="text-ui font-semibold">{name}</h1>
