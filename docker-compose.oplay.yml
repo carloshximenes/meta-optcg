@@ -1,20 +1,4 @@
 services:
-  collector:
-    build:
-      context: .
-      dockerfile: Dockerfile.oplay
-    restart: unless-stopped
-    command: ["xvfb-run", "-a", "node", "scripts/serve-oplay.mjs"]
-    environment:
-      OPLAY_GITHUB_TOKEN: ""
-    init: true
-    shm_size: 1gb
-    security_opt:
-      - seccomp=./third_party/playwright/seccomp_profile.json
-    networks:
-      - private
-      - collector-egress
-
   publisher:
     build:
       context: .
@@ -28,6 +12,6 @@ services:
 
 networks:
   private:
-    internal: true
-  collector-egress:
+    external: true
+    name: meta-optcg-oplay-private
   publisher-egress:

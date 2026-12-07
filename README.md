@@ -106,20 +106,22 @@ contornados.
 
 O agendamento não é ativado por padrão. Para configurá-lo:
 
-1. Publique o código do coletor na branch usada pelo Coolify e crie uma aplicação
-   a partir deste repositório, com build por Docker Compose e caminho
-   `docker-compose.oplay.yml`. A aplicação não precisa de domínio nem porta pública.
+1. Publique o código na branch usada pelo Coolify e crie no servidor a rede
+   Docker interna `meta-optcg-oplay-private` com
+   `docker network create --internal meta-optcg-oplay-private`.
+   Crie duas aplicações separadas deste repositório com build por Docker Compose:
+   o coletor usa `docker-compose.oplay-collector.yml` e o publicador usa
+   `docker-compose.oplay.yml`. Nenhuma precisa de domínio ou porta pública.
 2. O Compose usa o
    [perfil seccomp oficial do Playwright 1.65.2](third_party/playwright/seccomp_profile.json)
    incluído no repositório. Sua licença e avisos estão na mesma pasta. O coletor
    falha se o sandbox não estiver disponível; não o desative.
 3. Crie um token GitHub dedicado, restrito a este repositório, com permissão
    **Contents: read and write**. Configure-o somente como variável de ambiente
-   de execução `OPLAY_GITHUB_TOKEN` no Coolify, sem disponibilizá-lo durante o
-   build; não o inclua no repositório. O Compose o fornece somente ao serviço
-   `publisher`. O Compose define o valor como vazio no `collector`, inclusive
-   quando o Coolify fornece o arquivo de ambiente a todos os serviços. O
-   `collector` recusa iniciar se receber um token não vazio.
+   de execução `OPLAY_GITHUB_TOKEN` na aplicação do publicador no Coolify, sem
+   disponibilizá-lo durante o build; não o inclua no repositório nem o configure
+   como variável compartilhada com o coletor. O `collector` recusa iniciar se
+   receber um token não vazio.
 4. Na aplicação em execução, crie uma tarefa em **Scheduled Tasks** com o comando
    `flock -n /tmp/oplay-refresh.lock npm run schedule:oplay` no serviço
    `publisher`, timeout de 600 segundos e uma única réplica. Para 02:00 no horário de Brasília, com o
@@ -136,7 +138,7 @@ A rotina consulta a revisão atual do GitHub, coleta, executa `npm test` e
 mais antigo nem sobrescreve uma atualização concorrente; nessas situações,
 falha e precisa ser reexecutada após investigação. O token precisa permanecer
 válido e ter permissão de escrita na `main`. O sandbox reduz a exposição do
-navegador; o coletor e o publicador usam contêineres separados, sem portas
+navegador; o coletor e o publicador usam aplicações e contêineres separados, sem portas
 públicas e sem acesso ao socket Docker. Confirme após o deploy que o coletor não
 recebeu o token. O isolamento reduz o risco, mas não impede falhas no Docker,
 no kernel ou no próprio publicador.
