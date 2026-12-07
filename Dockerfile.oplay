@@ -2,8 +2,8 @@ FROM mcr.microsoft.com/playwright:v1.65.2-noble
 
 WORKDIR /app
 COPY package.json package-lock.json ./
-COPY site/package.json site/package-lock.json ./site/
-RUN npm ci --no-audit --no-fund && npm --prefix site ci --no-audit --no-fund
+COPY site/package.json ./site/
+RUN npm ci --no-audit --no-fund && npm --prefix site install --no-audit --no-fund
 
 COPY config.json ./
 COPY src ./src
