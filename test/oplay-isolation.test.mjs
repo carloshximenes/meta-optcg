@@ -16,6 +16,12 @@ test('o coletor recusa iniciar se receber o token do GitHub', () => {
   }), /token/i);
 });
 
+test('o coletor aceita a variável do token explicitamente vazia', (t) => {
+  const server = createOplayService({ env: { OPLAY_GITHUB_TOKEN: '' }, collect: async () => '{}' });
+  t.after(() => server.close());
+  assert.ok(server);
+});
+
 test('o publicador recebe o retrato pelo serviço privado', async (t) => {
   const server = createOplayService({ env: {}, collect: async () => '{"format":"OP18"}' });
   t.after(() => server.close());

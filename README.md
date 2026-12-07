@@ -109,15 +109,17 @@ O agendamento não é ativado por padrão. Para configurá-lo:
 1. Publique o código do coletor na branch usada pelo Coolify e crie uma aplicação
    a partir deste repositório, com build por Docker Compose e caminho
    `docker-compose.oplay.yml`. A aplicação não precisa de domínio nem porta pública.
-2. Instale no servidor o
-   [perfil seccomp oficial do Playwright 1.65.2](https://github.com/microsoft/playwright/blob/v1.65.2/utils/docker/seccomp_profile.json)
-   em `/etc/docker/optcg-playwright-seccomp.json`, antes de iniciar a aplicação.
-   O coletor falha se o sandbox não estiver disponível; não o desative.
+2. O Compose usa o
+   [perfil seccomp oficial do Playwright 1.65.2](third_party/playwright/seccomp_profile.json)
+   incluído no repositório. Sua licença e avisos estão na mesma pasta. O coletor
+   falha se o sandbox não estiver disponível; não o desative.
 3. Crie um token GitHub dedicado, restrito a este repositório, com permissão
    **Contents: read and write**. Configure-o somente como variável de ambiente
    de execução `OPLAY_GITHUB_TOKEN` no Coolify, sem disponibilizá-lo durante o
    build; não o inclua no repositório. O Compose o fornece somente ao serviço
-   `publisher`. O serviço `collector` recusa iniciar se receber essa variável.
+   `publisher`. O Compose define o valor como vazio no `collector`, inclusive
+   quando o Coolify fornece o arquivo de ambiente a todos os serviços. O
+   `collector` recusa iniciar se receber um token não vazio.
 4. Na aplicação em execução, crie uma tarefa em **Scheduled Tasks** com o comando
    `flock -n /tmp/oplay-refresh.lock npm run schedule:oplay` no serviço
    `publisher`, timeout de 600 segundos e uma única réplica. Para 02:00 no horário de Brasília, com o

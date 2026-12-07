@@ -5,10 +5,12 @@ services:
       dockerfile: Dockerfile.oplay
     restart: unless-stopped
     command: ["xvfb-run", "-a", "node", "scripts/serve-oplay.mjs"]
+    environment:
+      OPLAY_GITHUB_TOKEN: ""
     init: true
     shm_size: 1gb
     security_opt:
-      - seccomp=/etc/docker/optcg-playwright-seccomp.json
+      - seccomp=./third_party/playwright/seccomp_profile.json
     networks:
       - private
       - collector-egress

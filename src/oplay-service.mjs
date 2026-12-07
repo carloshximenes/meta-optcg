@@ -1,7 +1,7 @@
 import { createServer } from 'node:http';
 
 export function createOplayService({ collect, env = process.env }) {
-  if (Object.hasOwn(env, 'OPLAY_GITHUB_TOKEN')) {
+  if (env.OPLAY_GITHUB_TOKEN) {
     throw new Error('O token do GitHub não pode estar no ambiente do coletor');
   }
   let busy = false;
