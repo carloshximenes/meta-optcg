@@ -7,6 +7,8 @@
   "engines": { "node": ">=22.5" },
   "scripts": {
     "sync": "node --no-warnings=ExperimentalWarning src/sync.mjs",
+    "sync:oplay": "node scripts/collect-oplay.mjs",
+    "schedule:oplay": "node scripts/schedule-oplay.mjs",
     "test": "node --no-warnings=ExperimentalWarning --test test/*.test.mjs"
   },
   "dependencies": {

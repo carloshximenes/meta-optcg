@@ -8,10 +8,7 @@ import { coverage } from '../../src/stats.mjs';
 
 const readJson = (f) => JSON.parse(readFileSync(f, 'utf8'));
 
-function loadOplay(dataDir, used) {
-  const path = join(dataDir, 'oplay', 'latest.json');
-  if (!existsSync(path)) return null;
-  const snapshot = readJson(path);
+export function validateOplay(snapshot, path = 'retrato OPlay') {
   const { slice, decks, ap, tier, matrix } = snapshot;
   const nonnegative = (n) => typeof n === 'number' && Number.isFinite(n) && n >= 0;
   const validLeader = (leader) => {
@@ -51,6 +48,14 @@ function loadOplay(dataDir, used) {
     || tier.slice(1).some((row) => row.cells.length !== 1 && row.cells.length !== 10)) {
     throw new Error(`Tier list OPlay inválida ou incompleta: ${path}`);
   }
+}
+
+function loadOplay(dataDir, used) {
+  const path = join(dataDir, 'oplay', 'latest.json');
+  if (!existsSync(path)) return null;
+  const snapshot = readJson(path);
+  validateOplay(snapshot, path);
+  const { slice, decks } = snapshot;
   for (const leader of slice.leaders) {
     used.add(leader.l);
     for (const matchup of leader.m) if (matchup.o) used.add(matchup.o);

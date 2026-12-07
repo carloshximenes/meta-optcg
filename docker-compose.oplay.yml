@@ -1,0 +1,31 @@
+services:
+  collector:
+    build:
+      context: .
+      dockerfile: Dockerfile.oplay
+    restart: unless-stopped
+    command: ["xvfb-run", "-a", "node", "scripts/serve-oplay.mjs"]
+    init: true
+    shm_size: 1gb
+    security_opt:
+      - seccomp=/etc/docker/optcg-playwright-seccomp.json
+    networks:
+      - private
+      - collector-egress
+
+  publisher:
+    build:
+      context: .
+      dockerfile: Dockerfile.oplay
+    restart: unless-stopped
+    environment:
+      OPLAY_GITHUB_TOKEN: ${OPLAY_GITHUB_TOKEN:?Token GitHub obrigatório}
+    networks:
+      - private
+      - publisher-egress
+
+networks:
+  private:
+    internal: true
+  collector-egress:
+  publisher-egress:

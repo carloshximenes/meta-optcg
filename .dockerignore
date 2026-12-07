@@ -1,0 +1,6 @@
+.git
+node_modules
+site/node_modules
+out
+**/.env
+**/.env.*

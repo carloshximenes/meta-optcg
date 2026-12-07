@@ -87,14 +87,57 @@ O site (React + Tailwind, pasta `site/`) é publicado no GitHub Pages depois de 
 - **Ranked:** rankings de jogadores global e brasileiro com decklists, além de top 20, matriz e confrontos individuais de líderes do simulador. Esses dados não entram nas estatísticas de torneios; o padrão para adicionar dados está em [docs/ranked.md](docs/ranked.md).
 - **OPlay:** tier list, resumo e confrontos ilustrados por líder e matriz ordenável dos 12 líderes da fonte, separados do Ranked e dos torneios. A página identifica o formato, os filtros e a data da fonte.
 
-O retrato OPlay é **manual** e não possui atualização agendada neste projeto. Ele
-usa o formato vigente da fonte, Ranked e Top 20%, e substitui o retrato anterior
-em `data/oplay/latest.json`. O arquivo preserva os dados carregados pela fonte,
-além da tier list e matriz exibidas no momento da coleta. O build valida o
-retrato e publica `oplay.json`; pushes de usuário com alterações em `data/oplay/`
-na branch principal também disparam a publicação do site. Os testes de acesso direto aos endpoints
-no GitHub Actions retornaram HTTP 403, portanto um futuro agendamento requer
-acesso automatizado autorizado pelo OPlay.
+O retrato OPlay usa o formato vigente da fonte, Ranked e Top 20%, e substitui o
+retrato anterior em `data/oplay/latest.json`. O arquivo preserva os dados
+carregados pela fonte, além da tier list e matriz exibidas no momento da coleta.
+O build valida o retrato e publica `oplay.json`; alterações em `data/oplay/`
+na branch principal também disparam a publicação do site.
+
+O coletor Playwright (`npm run sync:oplay`) requer um navegador gráfico e o
+sandbox do Chromium; em servidores sem interface, use
+`xvfb-run -a npm run sync:oplay`. Ele aceita o aviso de cookies necessários da
+fonte, valida os filtros, compara a tier list e a matriz com os dados da API e
+interrompe a execução se algo divergir. `OPLAY_OUTPUT` permite gravar o
+resultado em outro caminho. A coleta não publica no GitHub. O acesso
+automatizado deve ser autorizado pelo OPlay; bloqueios e desafios não são
+contornados.
+
+### Agendamento do OPlay no Coolify
+
+O agendamento não é ativado por padrão. Para configurá-lo:
+
+1. Publique o código do coletor na branch usada pelo Coolify e crie uma aplicação
+   a partir deste repositório, com build por Docker Compose e caminho
+   `docker-compose.oplay.yml`. A aplicação não precisa de domínio nem porta pública.
+2. Instale no servidor o
+   [perfil seccomp oficial do Playwright 1.65.2](https://github.com/microsoft/playwright/blob/v1.65.2/utils/docker/seccomp_profile.json)
+   em `/etc/docker/optcg-playwright-seccomp.json`, antes de iniciar a aplicação.
+   O coletor falha se o sandbox não estiver disponível; não o desative.
+3. Crie um token GitHub dedicado, restrito a este repositório, com permissão
+   **Contents: read and write**. Configure-o somente como variável de ambiente
+   de execução `OPLAY_GITHUB_TOKEN` no Coolify, sem disponibilizá-lo durante o
+   build; não o inclua no repositório. O Compose o fornece somente ao serviço
+   `publisher`. O serviço `collector` recusa iniciar se receber essa variável.
+4. Na aplicação em execução, crie uma tarefa em **Scheduled Tasks** com o comando
+   `flock -n /tmp/oplay-refresh.lock npm run schedule:oplay` no serviço
+   `publisher`, timeout de 600 segundos e uma única réplica. Para 02:00 no horário de Brasília, com o
+   servidor configurado em UTC, use `0 5 * * *`. Confira o fuso do servidor
+   configurado no Coolify e atualize o cron caso o deslocamento de Brasília mude.
+5. Execute a tarefa manualmente e confira o histórico e o deploy do GitHub Pages
+   antes de confiar no agendamento. No Coolify, configure notificações de
+   **Scheduled task failure** e **Resource status changes**. Uma execução
+   pulada por não haver contêiner ativo não gera notificação de falha da tarefa;
+   monitore também a disponibilidade do servidor.
+
+A rotina consulta a revisão atual do GitHub, coleta, executa `npm test` e
+`npm run data` no site e só então publica o arquivo. Ela não publica retrato
+mais antigo nem sobrescreve uma atualização concorrente; nessas situações,
+falha e precisa ser reexecutada após investigação. O token precisa permanecer
+válido e ter permissão de escrita na `main`. O sandbox reduz a exposição do
+navegador; o coletor e o publicador usam contêineres separados, sem portas
+públicas e sem acesso ao socket Docker. Confirme após o deploy que o coletor não
+recebeu o token. O isolamento reduz o risco, mas não impede falhas no Docker,
+no kernel ou no próprio publicador.
 
 Rodar localmente: `cd site && npm install && npm run dev` (lê os dados de `../data`).
 
