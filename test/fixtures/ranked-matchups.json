@@ -1,0 +1,88 @@
+{
+  "source": "https://stats.tcgmatchmaking.com/api/matchups/lw",
+  "format": "LW - Standard",
+  "extracted_at": "2026-12-03T17:33:11.614Z",
+  "total_matches": 141438,
+  "leaders": [
+    {
+      "leader": "OP17-039",
+      "name": "[OP17] Rocks.D.Xebec - U",
+      "overall_wr": 54.4,
+      "total_games": 30118,
+      "wins": 16376,
+      "losses": 13742,
+      "popularity": 21.3,
+      "avg_duration_s": 719.6,
+      "first_games_sample": 7407,
+      "first_wr": 53.5,
+      "second_games_sample": 8397,
+      "second_wr": 54.9,
+      "matchups": [
+        {
+          "opponent": "OP17-039",
+          "opponent_name": "[OP17] Rocks.D.Xebec - U",
+          "games": 3442,
+          "wins": 1721,
+          "losses": 1721,
+          "wr": 50,
+          "first_games": 933,
+          "first_wr": 48.9,
+          "second_games": 933,
+          "second_wr": 51.1
+        },
+        {
+          "opponent": "OP18-060",
+          "opponent_name": null,
+          "games": 3148,
+          "wins": 1376,
+          "losses": 1772,
+          "wr": 43.7,
+          "first_games": 903,
+          "first_wr": 36.5,
+          "second_games": 777,
+          "second_wr": 50.6
+        }
+      ]
+    },
+    {
+      "leader": "OP18-060",
+      "name": null,
+      "overall_wr": 48.4,
+      "total_games": 29819,
+      "wins": 14432,
+      "losses": 15387,
+      "popularity": 21.1,
+      "avg_duration_s": 648.8,
+      "first_games_sample": 7070,
+      "first_wr": 47.3,
+      "second_games_sample": 8192,
+      "second_wr": 50.7,
+      "matchups": [
+        {
+          "opponent": "OP18-060",
+          "opponent_name": null,
+          "games": 3220,
+          "wins": 1610,
+          "losses": 1610,
+          "wr": 50,
+          "first_games": 800,
+          "first_wr": 46.1,
+          "second_games": 800,
+          "second_wr": 53.9
+        },
+        {
+          "opponent": "OP17-039",
+          "opponent_name": "[OP17] Rocks.D.Xebec - U",
+          "games": 3148,
+          "wins": 1772,
+          "losses": 1376,
+          "wr": 56.3,
+          "first_games": 777,
+          "first_wr": 49.4,
+          "second_games": 903,
+          "second_wr": 63.5
+        }
+      ]
+    }
+  ]
+}

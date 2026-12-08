@@ -35,10 +35,12 @@ const data = { stats: { leaders, format: 'OP18', consensus: {} }, tournaments: [
 const render = (component, props) => renderToStaticMarkup(React.createElement(component, props));
 const renderRankedSections = (snapshot, cards) => ['top20', 'matchups', 'leader']
   .map((section) => render(ranked.RankedStatistics, { snapshots: [snapshot], cards, section })).join('');
-const currentRanked = () => {
-  const simulator = JSON.parse(readFileSync('data/ranked/matchups_lw.json', 'utf8'));
+const rankedSnapshot = (path) => {
+  const simulator = JSON.parse(readFileSync(path, 'utf8'));
   return { simulator, format: simulator.format, date: simulator.extracted_at.slice(0, 10), source: 'TCG Matchmaking' };
 };
+const currentRanked = () => rankedSnapshot('data/ranked/matchups_lw.json');
+const fixtureRanked = () => rankedSnapshot('test/fixtures/ranked-matchups.json');
 
 test('ranking de jogadores separa Global e Brasil e exibe decklist com líder e cartas', async () => {
   const player = {
@@ -402,9 +404,9 @@ test('OPlay identifica quando o formato do retrato difere da edição selecionad
   assert.match(html, /retrato é de OP18/i);
 });
 
-test('Ranked mostra o levantamento atual e preserva a matriz por linha', () => {
+test('Ranked mostra o levantamento e preserva a matriz por linha', () => {
   assert.equal(typeof pages.Ranked, 'function');
-  const html = renderRankedSections(currentRanked(), { 'OP17-039': { name: 'Rocks.D.Xebec', colors: ['Blue'] }, 'OP18-060': { name: 'Saint Gunko', colors: ['Purple'] } });
+  const html = renderRankedSections(fixtureRanked(), { 'OP17-039': { name: 'Rocks.D.Xebec', colors: ['Blue'] }, 'OP18-060': { name: 'Saint Gunko', colors: ['Purple'] } });
   assert.match(html, /Extraído em 03\/12\/2026, 14:33 \(Brasília\)/);
   assert.doesNotMatch(html, /Formato e data/);
   assert.match(html, /Rocks\.D\.Xebec/);
@@ -425,7 +427,7 @@ test('tier list do OPlay e ranking do Ranked usam a mesma tabela de líderes', (
     assert.match(source, /import \{[^}]*\bLeaderTable\b[^}]*\} from '\.\/leader-table\.jsx'/, file);
     assert.match(source, /<LeaderTable\b/, file);
   }
-  const snapshot = currentRanked();
+  const snapshot = fixtureRanked();
   const html = render(pages.Ranked, { snapshots: [snapshot], cards: { 'OP17-039': { name: 'Rocks.D.Xebec', colors: ['Blue'] } } });
   const table = html.match(/<table[^>]*><caption[^>]*>Líderes mais jogados no simulador[\s\S]*?<\/table>/)?.[0];
   assert.ok(table);
@@ -487,7 +489,7 @@ test('indicadores e gráficos de cartas pretas usam preto com contorno visível'
 });
 
 test('matriz Ranked identifica líderes por imagens nas linhas e colunas sem perder os nomes acessíveis', () => {
-  const snapshot = currentRanked();
+  const snapshot = fixtureRanked();
   const html = render(ranked.RankedStatistics, { snapshots: [snapshot], cards: { 'OP18-060': { name: 'Saint Gunko', colors: ['Purple'] } }, section: 'matchups' });
   const matrix = html.match(/<table[^>]*><caption[^>]*>Taxa de vitória dos líderes das linhas[\s\S]*?<\/table>/)?.[0];
   assert.ok(matrix);

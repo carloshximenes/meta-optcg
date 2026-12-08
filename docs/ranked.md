@@ -23,8 +23,10 @@ Entradas com prefixo de quantidade, como `4xOP18-079`, são omitidas do
 simulador e dos confrontos individuais; o arquivo original e os totais
 informados pela fonte não são alterados.
 
-As taxas e amostras de primeiro e segundo vêm diretamente da fonte. Suas
-amostras podem ser menores que o total de partidas, e taxas ausentes aparecem
+As taxas e amostras de primeiro e segundo por confronto vêm da fonte. As
+amostras agregadas de cada líder são somadas e suas taxas são médias ponderadas
+das taxas por confronto, já arredondadas pela fonte; portanto são aproximadas.
+As amostras podem ser menores que o total de partidas, e taxas ausentes aparecem
 como `—`. A matriz não preenche confrontos ausentes com valores calculados.
 O JSON de confrontos não fornece rating. Mantém-se apenas o arquivo mais recente
 de cada tipo; não há histórico nem seletor de formato e data.
@@ -53,7 +55,9 @@ para abrir listas individualmente ou todas de uma vez.
 Os países conhecidos são mostrados por bandeiras locais, com o nome acessível.
 Quando a fonte informa um país não reconhecido, seu nome é preservado em texto;
 países não informados aparecem como `—`.
-Para atualizar, substitua a seção correspondente do JSON e sua data, mantendo
-apenas o levantamento mais recente de cada ranking; execute os testes e o build.
+Para atualizar a Ranked, colete os dois rankings, suas decklists e os confrontos
+na mesma operação. Substitua ambos os arquivos somente quando toda a coleta
+estiver completa, preservando a data real de extração de cada fonte; mantenha
+apenas o levantamento mais recente e execute os testes e o build.
 Alterações em `data/ranked/` na branch principal disparam a publicação do site.
 Não há coleta automática. Um líder ou decklist ausente não é inferido.
