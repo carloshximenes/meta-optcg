@@ -28887,6 +28887,17 @@
   "_defaultImagePath": "P-162.webp"
  },
  {
+  "card_code": "P-163",
+  "name": "Dracule Mihawk",
+  "category": "Leader",
+  "color": [
+   "Green"
+  ],
+  "cost": null,
+  "counter": null,
+  "_defaultImagePath": "P-163.webp"
+ },
+ {
   "card_code": "PRB01-001",
   "name": "Sanji",
   "category": "Leader",

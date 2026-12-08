@@ -1,0 +1,187 @@
+{
+  "id": "0bf6ffd2-1225-4ff9-a98d-bbeba9b17351",
+  "game_id": "optcg",
+  "tournament_name": "Flagship Battle EX in BANDAI CARD GAMES Fest 26-27 in Singapore ",
+  "format": "OP18",
+  "set_group": "OP18",
+  "program_id": null,
+  "start_date": "2026-12-04",
+  "source": "https://d.bandai-tcg-plus.com/opja/tournament/single/01M98FVNCG57SQGB3WSXTRXZ4Y",
+  "player_count": null,
+  "rounds": null,
+  "pie_chart_urls": [],
+  "video_url": null,
+  "video_label": null,
+  "leader_breakdown": [],
+  "top_cut_breakdown": [
+    {
+      "count": 2,
+      "deck_type": "OP09-042"
+    },
+    {
+      "count": 2,
+      "deck_type": "OP15-058"
+    },
+    {
+      "count": 2,
+      "deck_type": "OP17-039"
+    },
+    {
+      "count": 1,
+      "deck_type": "OP14-001"
+    },
+    {
+      "count": 1,
+      "deck_type": "OP18-021"
+    }
+  ],
+  "event_type": "Large Official Event",
+  "created_at": "2026-12-08T11:16:52.37225+00:00",
+  "tournament_results": [
+    {
+      "id": "398579d3-7f6a-4a8e-9a5f-7b28bd173774",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP09-042",
+      "placement": 1,
+      "social_url": null,
+      "deck_colors": [
+        "Blue"
+      ],
+      "player_name": "Shuan Chew",
+      "result_order": 1,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP09-042:1,OP09-056:4,ST33-003:3,OP18-047:2,OP18-051:2,OP17-054:1,ST25-001:2,ST25-002:4,ST25-005:4,OP16-056:3,OP09-048:4,OP12-049:2,P-084:1,ST25-003:4,EB05-021:4,OP09-051:3,OP18-059:2,OP09-057:4,OP06-058:1&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "b7694765-40e0-4eb3-b47e-26c0c381619d",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP15-058",
+      "placement": 2,
+      "social_url": null,
+      "deck_colors": [
+        "Purple"
+      ],
+      "player_name": "FatAndShag",
+      "result_order": 2,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP15-058:1,OP12-071:4,OP15-061:4,OP15-066:4,OP15-067:4,ST10-010:4,OP10-067:1,OP15-060:1,OP15-118:4,OP13-076:1,OP15-074:4,OP15-075:4,OP15-076:4,OP15-077:4,OP15-078:4,OP05-077:3&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "c52602dc-6095-4a75-9404-6516531d4111",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP09-042",
+      "placement": 3,
+      "social_url": null,
+      "deck_colors": [
+        "Blue"
+      ],
+      "player_name": "Ossas",
+      "result_order": 3,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP09-042:1,OP09-056:4,OP18-051:2,ST25-002:4,ST25-004:4,ST25-005:4,OP16-056:4,ST33-004:4,OP09-048:4,OP16-051:2,ST25-003:4,EB05-021:4,OP09-051:3,OP18-059:2,OP09-057:4,OP06-058:1&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "16582f6e-8c76-4322-bb21-9fee2af0accb",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP15-058",
+      "placement": 4,
+      "social_url": null,
+      "deck_colors": [
+        "Purple"
+      ],
+      "player_name": "梁漢弘 Ryuki",
+      "result_order": 4,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP15-058:1,OP12-071:4,OP15-061:4,OP15-066:4,OP15-067:4,ST10-010:2,OP12-063:2,OP10-067:2,OP15-118:4,OP13-076:1,OP15-074:4,OP15-075:4,OP15-076:4,OP15-077:4,OP15-078:4,OP05-077:3&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "eab013ed-5b16-4322-8262-312843241bae",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP17-039",
+      "placement": 5,
+      "social_url": null,
+      "deck_colors": [
+        "Blue"
+      ],
+      "player_name": "Piggy",
+      "result_order": 5,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP17-039:1,OP08-051:4,OP17-045:4,OP17-054:4,OP17-042:4,OP17-044:4,OP17-046:4,OP17-049:4,OP17-040:4,OP17-048:4,OP17-118:4,OP17-055:4,OP17-056:4,EB02-030:2&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "eb09a252-22f8-465f-9d9d-389efacfeee1",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP17-039",
+      "placement": 6,
+      "social_url": null,
+      "deck_colors": [
+        "Blue"
+      ],
+      "player_name": "Wyke_WJ",
+      "result_order": 6,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP17-039:1,OP08-051:4,OP17-050:2,OP17-045:4,OP17-052:2,OP17-054:4,OP17-042:2,OP17-044:2,OP17-046:4,OP17-049:4,OP17-040:4,OP17-048:4,OP14-049:1,OP17-118:4,OP17-055:4,OP17-056:4,OP06-058:1&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "885e7a59-13f3-4edd-9569-b20b38a2a5be",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP14-001",
+      "placement": 7,
+      "social_url": null,
+      "deck_colors": [
+        "Red"
+      ],
+      "player_name": "GGPlx",
+      "result_order": 7,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP14-001:1,OP13-007:2,OP14-010:2,OP14-013:4,OP15-009:4,OP14-004:4,OP07-005:2,OP14-002:4,OP17-016:3,OP14-014:2,PRB02-003:4,EB05-001:4,OP14-007:3,OP14-015:2,OP14-009:2,OP09-118:1,OP17-005:3,OP14-019:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "3ac0cf7c-7dc3-4dbc-bf69-14cb690144ab",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP18-021",
+      "placement": 8,
+      "social_url": null,
+      "deck_colors": [
+        "Green",
+        "Purple"
+      ],
+      "player_name": "WHATS THE NAME? LAM PIN MIN? LAM PA!!!",
+      "result_order": 8,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP18-021:1,OP09-069:2,EB02-017:4,OP18-061:4,ST18-004:2,OP13-037:2,OP18-066:4,OP18-072:4,OP18-034:4,EB02-061:1,OP18-118:3,OP09-078:4,OP18-075:4,OP18-076:4,OP18-077:4,OP18-078:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    }
+  ]
+}
