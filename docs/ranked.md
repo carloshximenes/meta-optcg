@@ -15,7 +15,8 @@ O arquivo publicado fica acessível aos visitantes do site.
 A data apresentada é a de extração, não uma afirmação sobre as datas exatas das
 partidas. O formato é o informado pela fonte. O site mostra os 20 líderes mais
 jogados no ranking e na matriz e oferece uma consulta individual a todos os
-líderes. Cada lista individual permite expandir todos os confrontos, inclusive
+líderes. Top 20 Líderes, confrontos e consulta por líder têm abas próprias. Cada lista
+individual permite expandir todos os confrontos, inclusive
 adversários que não estão na lista de líderes.
 Entradas com prefixo de quantidade, como `4xOP18-079`, são omitidas do
 simulador e dos confrontos individuais; o arquivo original e os totais

@@ -5,12 +5,13 @@ import React from '../site/node_modules/react/index.js';
 import { renderToStaticMarkup } from '../site/node_modules/react-dom/server.node.js';
 import { readFileSync } from 'node:fs';
 
-let server, pages, ui, oplay;
+let server, pages, ui, oplay, ranked;
 before(async () => {
   server = await createServer({ configFile: 'site/vite.config.js', root: 'site', server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' });
   pages = await server.ssrLoadModule('/src/pages.jsx');
   ui = await server.ssrLoadModule('/src/ui.jsx');
   oplay = await server.ssrLoadModule('/src/oplay.jsx');
+  ranked = await server.ssrLoadModule('/src/ranked.jsx');
   globalThis.window = { location: { hash: '' } };
   globalThis.localStorage = { getItem: () => '["OP01-001"]' };
 });
@@ -32,6 +33,8 @@ const tournament = {
 };
 const data = { stats: { leaders, format: 'OP18', consensus: {} }, tournaments: [tournament], lastDate: '2026-01-01' };
 const render = (component, props) => renderToStaticMarkup(React.createElement(component, props));
+const renderRankedSections = (snapshot, cards) => ['top20', 'matchups', 'leader']
+  .map((section) => render(ranked.RankedStatistics, { snapshots: [snapshot], cards, section })).join('');
 const currentRanked = () => {
   const simulator = JSON.parse(readFileSync('data/ranked/matchups_lw.json', 'utf8'));
   return { simulator, format: simulator.format, date: simulator.extracted_at.slice(0, 10), source: 'TCG Matchmaking' };
@@ -52,9 +55,9 @@ test('ranking de jogadores separa Global e Brasil e exibe decklist com líder e 
     brazil: { total_ranked_players: 10, top20: [{ ...player, display_name: 'Jogador Brasil' }] },
   };
   const page = render(pages.Ranked, { snapshots: [], cards, leaderboard: snapshot });
-  assert.match(page, /role="tab"[^>]*aria-selected="true"[^>]*>Global/);
-  assert.match(page, />Brasil<\/button>/);
-  assert.match(page, />Líderes e confrontos<\/button>/);
+  assert.match(page, /role="tab"[^>]*aria-selected="true"[^>]*>Top 100 Global/);
+  assert.match(page, />Top 20 Brasil<\/button>/);
+  assert.match(page, />Por líder<\/button>/);
   assert.match(page, /Jogador Global/);
   assert.match(page, /Top 100 global/);
   assert.match(page, /Último Global/);
@@ -157,7 +160,7 @@ test('Ranked exibe top 20 e consulta individual sem inventar rating ou amostras'
   }));
   const simulator = { format: 'LW - Standard', extracted_at: '2026-12-03T17:33:11Z', total_matches: 100, leaders };
   const snapshot = { format: simulator.format, date: '2026-12-03', source: 'TCG Matchmaking', simulator };
-  const html = render(pages.Ranked, { snapshots: [snapshot], cards: {} });
+  const html = renderRankedSections(snapshot, {});
   assert.match(html, /Top 20/);
   assert.match(html, /Escolha um líder/);
   assert.match(html, /Líder 21/);
@@ -187,7 +190,7 @@ test('Ranked ignora códigos com quantidade sem remover códigos válidos de out
     { ...valid, matchups: [...valid.matchups, { ...valid.matchups[0], opponent: '4xOP18-079' }] },
     { ...valid, leader: 'PRB01-001', name: 'Sanji', total_games: 1, matchups: [] },
   ];
-  const html = render(pages.Ranked, { snapshots: [snapshot], cards: {} });
+  const html = renderRankedSections(snapshot, {});
   assert.equal(html.includes('4xOP18-079'), false);
   assert.match(html, /PRB01-001/);
   assert.match(html, /Resumo de/);
@@ -401,7 +404,7 @@ test('OPlay identifica quando o formato do retrato difere da edição selecionad
 
 test('Ranked mostra o levantamento atual e preserva a matriz por linha', () => {
   assert.equal(typeof pages.Ranked, 'function');
-  const html = render(pages.Ranked, { snapshots: [currentRanked()], cards: { 'OP17-039': { name: 'Rocks.D.Xebec', colors: ['Blue'] }, 'OP18-060': { name: 'Saint Gunko', colors: ['Purple'] } } });
+  const html = renderRankedSections(currentRanked(), { 'OP17-039': { name: 'Rocks.D.Xebec', colors: ['Blue'] }, 'OP18-060': { name: 'Saint Gunko', colors: ['Purple'] } });
   assert.match(html, /Data de extração: 03\/12\/2026/);
   assert.doesNotMatch(html, /Formato e data/);
   assert.match(html, /Rocks\.D\.Xebec/);
@@ -485,7 +488,7 @@ test('indicadores e gráficos de cartas pretas usam preto com contorno visível'
 
 test('matriz Ranked identifica líderes por imagens nas linhas e colunas sem perder os nomes acessíveis', () => {
   const snapshot = currentRanked();
-  const html = render(pages.Ranked, { snapshots: [snapshot], cards: { 'OP18-060': { name: 'Saint Gunko', colors: ['Purple'] } } });
+  const html = render(ranked.RankedStatistics, { snapshots: [snapshot], cards: { 'OP18-060': { name: 'Saint Gunko', colors: ['Purple'] } }, section: 'matchups' });
   const matrix = html.match(/<table[^>]*><caption[^>]*>Taxa de vitória dos líderes das linhas[\s\S]*?<\/table>/)?.[0];
   assert.ok(matrix);
   const column = matrix.match(/<th[^>]*scope="col"[^>]*title="Saint Gunko OP18-060"[\s\S]*?<\/th>/)?.[0];

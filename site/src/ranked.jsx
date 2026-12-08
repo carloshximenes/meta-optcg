@@ -10,7 +10,7 @@ const decimal = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1, maxim
 const percent = (value) => value == null ? '—' : `${decimal.format(value)}%`;
 const isQuantityCode = (code) => /^\s*\d+\s*x\s*[a-z]+\d*-\d+/i.test(code);
 
-function SimulatorRanked({ snapshot, cards }) {
+function SimulatorRanked({ snapshot, cards, section }) {
   const { simulator } = snapshot;
   const ordered = simulator.leaders.filter((item) => !isQuantityCode(item.leader))
     .sort((a, b) => b.total_games - a.total_games || a.leader.localeCompare(b.leader));
@@ -46,7 +46,7 @@ function SimulatorRanked({ snapshot, cards }) {
 
   return (
     <>
-      <Section title="Top 20 do simulador" aside="Ordenado por partidas">
+      {section === 'top20' && <Section title="Top 20 do simulador" aside="Ordenado por partidas">
         <LeaderTable label="Tabela do ranking Ranked" caption="Líderes mais jogados no simulador" className="min-w-[690px]"
           headings={['Pos.', 'Líder', 'WR', 'Partidas', 'Vitórias', 'Derrotas', 'Uso']}
           cards={cards} nameOf={nameOf}
@@ -56,15 +56,15 @@ function SimulatorRanked({ snapshot, cards }) {
               number.format(item.total_games), number.format(item.wins), number.format(item.losses), percent(item.popularity)],
           }))} />
         <p className="mt-2 text-meta text-ink-3">Deslize a tabela para ver todas as colunas.</p>
-      </Section>
+      </Section>}
 
-      <Section title="Confrontos" aside={`Os ${top.length} líderes mais jogados`}>
+      {section === 'matchups' && <Section title="Confrontos" aside={`Os ${top.length} líderes mais jogados`}>
         <MatchupMatrix label="Matriz de confrontos Ranked" columns={columns} rows={rows} cards={cards} nameOf={nameOf}
           notes={[['?', 'sem dados']]} />
         <p className="mt-2 text-meta text-ink-3">Deslize para ver a matriz. As amostras de 1º e 2º podem ser menores que o total de partidas; passe o cursor sobre uma célula para consultá-las.</p>
-      </Section>
+      </Section>}
 
-      <Section title="Confrontos por líder" aside="Todos os líderes disponíveis">
+      {section === 'leader' && <Section title="Confrontos por líder" aside="Todos os líderes disponíveis">
         <LeaderSelector options={ordered.map((item) => ({
           code: item.leader, detail: `${item.leader} · ${number.format(item.total_games)} ${item.total_games === 1 ? 'partida' : 'partidas'}`,
         }))} selected={leader.leader} onSelect={(code) => { setSelected(code); setShowAll(false); }} cards={cards} nameOf={nameOf} />
@@ -95,44 +95,43 @@ function SimulatorRanked({ snapshot, cards }) {
           onClick={() => setShowAll(!showAll)} className={`mt-3 ${ds.buttonOutline}`}>
           {showAll ? 'Mostrar menos' : `Exibir todos (${matchups.length})`}
         </button>}
-      </Section>
+      </Section>}
     </>
   );
 }
 
-function RankedStatistics({ snapshots, cards, embedded = false }) {
+export function RankedStatistics({ snapshots, cards, section }) {
   const current = snapshots[0];
 
   if (!current) return <EmptyState>Nenhum levantamento Ranked disponível ainda.</EmptyState>;
 
   return (
     <div>
-      {!embedded && <>
-        <h1 className="font-display text-display sm:text-hero">Ranked</h1>
-        <p className="mt-1.5 max-w-2xl text-lead text-ink-2">Dados do simulador · {current.source}. Não fazem parte dos resultados de torneios.</p>
-      </>}
       <p className="mt-3 text-meta text-ink-3">Data de extração: {dateBR(current.date)} · {number.format(current.simulator.total_matches)} partidas · {current.format}</p>
-      <SimulatorRanked snapshot={current} cards={cards} />
+      <SimulatorRanked snapshot={current} cards={cards} section={section} />
     </div>
   );
 }
 
-const tabs = [
-  { id: 'global', label: 'Global' },
-  { id: 'brazil', label: 'Brasil' },
-  { id: 'leaders', label: 'Líderes e confrontos' },
+const rankingTabs = [
+  { id: 'global', label: 'Top 100 Global' },
+  { id: 'brazil', label: 'Top 20 Brasil' },
+];
+const simulatorTabs = [
+  { id: 'top20', label: 'Top 20 Líderes' },
+  { id: 'matchups', label: 'Confrontos' },
+  { id: 'leader', label: 'Por líder' },
 ];
 
 export function Ranked({ snapshots, cards, leaderboard = null }) {
-  if (!leaderboard) return <RankedStatistics snapshots={snapshots} cards={cards} />;
   return (
     <div>
       <h1 className="font-display text-display sm:text-hero">Ranked</h1>
-      <p className="mt-1.5 max-w-2xl text-lead text-ink-2">Dados do simulador · TCG Matchmaking. Não fazem parte dos resultados de torneios.</p>
-      <Tabs tabs={tabs} label="Seções Ranked" idPrefix="ranked" renderPanel={(id) =>
-        id === 'leaders'
-          ? <RankedStatistics snapshots={snapshots} cards={cards} embedded />
-          : <RankedLeaderboard key={id} leaderboard={leaderboard} scope={id} cards={cards} />} />
+      <p className="mt-1.5 max-w-2xl text-lead text-ink-2">Dados do simulador · {leaderboard ? 'TCG Matchmaking' : snapshots[0]?.source ?? 'TCG Matchmaking'}. Não fazem parte dos resultados de torneios.</p>
+      <Tabs tabs={leaderboard ? [...rankingTabs, ...simulatorTabs] : simulatorTabs} label="Seções Ranked" idPrefix="ranked" renderPanel={(id) =>
+        id === 'global' || id === 'brazil'
+          ? <RankedLeaderboard key={id} leaderboard={leaderboard} scope={id} cards={cards} />
+          : <RankedStatistics snapshots={snapshots} cards={cards} section={id} />} />
     </div>
   );
 }

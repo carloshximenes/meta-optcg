@@ -115,7 +115,7 @@ export function RankedLeaderboard({ leaderboard, scope, cards }) {
   return (
     <>
       <p className="mt-4 text-meta text-ink-3">
-        {leaderboard.game_mode} · Extraído em {date(scope === 'global' ? group.snapshot_at : leaderboard.snapshot_at)} (Brasília) · {number.format(group.total_ranked_players)} jogadores classificados.
+        Extraído em {date(scope === 'global' ? group.snapshot_at : leaderboard.snapshot_at)} (Brasília) · {number.format(group.total_ranked_players)} jogadores classificados.
       </p>
       <Section title={scope === 'global' ? 'Top 100 global' : 'Top 20 Brasil'} aside="Jogadores do simulador">
         {players.length ? <>
