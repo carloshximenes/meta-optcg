@@ -50,4 +50,5 @@ Quando a fonte informa um país não reconhecido, seu nome é preservado em text
 países não informados aparecem como `—`.
 Para atualizar, substitua a seção correspondente do JSON e sua data, mantendo
 apenas o levantamento mais recente de cada ranking; execute os testes e o build.
+Alterações em `data/ranked/` na branch principal disparam a publicação do site.
 Não há coleta automática. Um líder ou decklist ausente não é inferido.

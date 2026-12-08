@@ -10,6 +10,14 @@ import { buildSiteData } from '../site/scripts/build-data.mjs';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const QUIET = { GITHUB_OUTPUT: '', GITHUB_STEP_SUMMARY: '' };
 
+test('publicação do site acompanha atualizações Ranked na branch principal', () => {
+  const workflow = readFileSync(join(ROOT, '.github/workflows/site.yml'), 'utf8');
+  const push = workflow.match(/^  push:\n((?:    .*\n)+)/m)?.[1];
+  assert.ok(push, 'Gatilho push não encontrado');
+  assert.match(push, /branches:.*\bmain\b/);
+  assert.match(push, /['"]data\/ranked\/\*\*['"]/);
+});
+
 function dataDir() {
   const data = mkdtempSync(join(tmpdir(), 'data-'));
   for (const FORMAT of ['OP18', 'OP17']) {
