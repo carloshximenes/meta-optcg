@@ -43,7 +43,7 @@ Cabeçalho, conteúdo e rodapé usam `mx-auto max-w-[1452px]`, a mesma largura m
 | Controle | `ds.control` | Cartão com borda no tom de destaque ao passar o mouse | Seletor de líder, de edição e do Ranked |
 | Seção | `Block` / `ds.sectionHead` + `ds.sectionTitle` | Barra de destaque de 4×14 px, título de 12 px/600 em maiúsculas, espaçamento de 0.08em, seta, linha inferior e `pb-1.5`; 32 px entre seções; recolhível | Confrontos, Cartas nos decks, Mão inicial, Decks populares, Curva mais comum, Como ler os números |
 
-O seletor de líder compartilhado permite buscar por nome ou código e ordena as opções por série (OP, EB, ST e P) e código decrescente dentro de cada série.
+O seletor de líder compartilhado permite buscar por nome ou código, agrupa as opções por edição e ordena por série (OP, EB, ST e P) e código decrescente dentro de cada série.
 
 ### Seções
 

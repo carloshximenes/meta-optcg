@@ -17,6 +17,9 @@ partidas. O formato é o informado pela fonte. O site mostra os 20 líderes mais
 jogados no ranking e na matriz e oferece uma consulta individual a todos os
 líderes. Cada lista individual permite expandir todos os confrontos, inclusive
 adversários que não estão na lista de líderes.
+Entradas com prefixo de quantidade, como `4xOP18-079`, são omitidas do
+simulador e dos confrontos individuais; o arquivo original e os totais
+informados pela fonte não são alterados.
 
 As taxas e amostras de primeiro e segundo vêm diretamente da fonte. Suas
 amostras podem ser menores que o total de partidas, e taxas ausentes aparecem

@@ -179,6 +179,23 @@ test('Ranked exibe top 20 e consulta individual sem inventar rating ou amostras'
   assert.match(html, /Líder 2 contra Líder 1: sem dados/);
 });
 
+test('Ranked ignora códigos com quantidade sem remover códigos válidos de outras séries', () => {
+  const snapshot = currentRanked();
+  const valid = snapshot.simulator.leaders[0];
+  snapshot.simulator.leaders = [
+    { ...valid, leader: '4xOP18-079', name: null, total_games: valid.total_games + 100 },
+    { ...valid, matchups: [...valid.matchups, { ...valid.matchups[0], opponent: '4xOP18-079' }] },
+    { ...valid, leader: 'PRB01-001', name: 'Sanji', total_games: 1, matchups: [] },
+  ];
+  const html = render(pages.Ranked, { snapshots: [snapshot], cards: {} });
+  assert.equal(html.includes('4xOP18-079'), false);
+  assert.match(html, /PRB01-001/);
+  assert.match(html, /Resumo de/);
+
+  snapshot.simulator.leaders = [snapshot.simulator.leaders[0]];
+  assert.match(render(pages.Ranked, { snapshots: [snapshot], cards: {} }), /Nenhum líder válido disponível/);
+});
+
 test('OPlay começa na tier list com abas acessíveis e sem dados JSON na interface', () => {
   assert.equal(typeof pages.Oplay, 'function');
   const snapshot = JSON.parse(readFileSync('test/fixtures/oplay.json', 'utf8'));

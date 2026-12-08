@@ -52,6 +52,12 @@ export function LeaderSelector({ options, selected, onSelect, cards, nameOf }) {
   };
   const visible = options.filter((item) => normalizeSearch(`${nameOf(item.code)} ${item.code}`).includes(search))
     .sort((a, b) => seriesIndex(a.code) - seriesIndex(b.code) || codeOrder.compare(b.code, a.code));
+  const groups = new Map();
+  for (const item of visible) {
+    const edition = item.code.split('-')[0];
+    if (!groups.has(edition)) groups.set(edition, []);
+    groups.get(edition).push(item);
+  }
   const chooseLeader = (event, code) => {
     const details = event.currentTarget.closest('details');
     onSelect(code);
@@ -79,11 +85,16 @@ export function LeaderSelector({ options, selected, onSelect, cards, nameOf }) {
             className="min-h-11 w-full rounded-lg border border-line bg-sheet px-3 text-input text-ink" />
         </search>
         <div role="group" aria-label="Líderes disponíveis" className="max-h-80 overflow-y-auto p-1">
-          {visible.map((item) => (
-            <button key={item.code} type="button" aria-pressed={selected === item.code} onClick={(event) => chooseLeader(event, item.code)}
-              className={`flex w-full min-h-11 items-center rounded-lg px-2 py-1 text-left hover:bg-sheet-2 ${selected === item.code ? 'bg-sheet-2' : ''}`}>
-              <LeaderIdentity code={item.code} cards={cards} image={item.image} nameOf={nameOf} detail={item.detail} compact />
-            </button>
+          {[...groups].map(([edition, items]) => (
+            <fieldset key={edition} className="border-t border-line">
+              <legend className="px-2 text-label font-semibold text-ink-2">{edition}</legend>
+              {items.map((item) => (
+                <button key={item.code} type="button" aria-pressed={selected === item.code} onClick={(event) => chooseLeader(event, item.code)}
+                  className={`flex w-full min-h-11 items-center rounded-lg px-2 py-1 text-left hover:bg-sheet-2 ${selected === item.code ? 'bg-sheet-2' : ''}`}>
+                  <LeaderIdentity code={item.code} cards={cards} image={item.image} nameOf={nameOf} detail={item.detail} compact />
+                </button>
+              ))}
+            </fieldset>
           ))}
           {visible.length === 0 && <p role="status" className="px-3 py-2 text-data text-ink-2">Nenhum líder encontrado.</p>}
         </div>

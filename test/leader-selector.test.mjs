@@ -19,7 +19,7 @@ before(async () => {
           import { createRoot } from 'react-dom/client';
           import { LeaderSelector } from '/src/leader-table.jsx';
           const names = { 'OP18-002': 'Saint Gunko', 'OP17-039': 'Rocks.D.Xebec', 'OP18-100': 'Buggy',
-            'EB01-001': 'Édward', 'ST10-002': 'Luffy', 'P-099': 'Shanks' };
+            'EB01-001': 'Édward', 'ST10-002': 'Luffy', 'P-099': 'Shanks', 'PRB01-001': 'Sanji' };
           const options = Object.keys(names).reverse().map(code => ({ code, detail: code }));
           function App() {
             const [selected, setSelected] = useState('OP17-039');
@@ -54,11 +54,14 @@ test('seletor busca por nome e código e ordena séries e códigos decrescentes'
   await page.getByLabel('Escolher líder: Rocks.D.Xebec · OP17-039').click();
   const results = page.getByRole('group', { name: 'Líderes disponíveis' });
   const codes = () => results.locator('button').allTextContents();
-  assert.deepEqual((await codes()).map((text) => text.match(/(?:OP|EB|ST)\d+-\d+|P-\d+/)[0]),
-    ['OP18-100', 'OP18-002', 'OP17-039', 'EB01-001', 'ST10-002', 'P-099']);
+  assert.deepEqual((await codes()).map((text) => text.match(/(?:OP|EB|ST|PRB)\d+-\d+|P-\d+/)[0]),
+    ['OP18-100', 'OP18-002', 'OP17-039', 'EB01-001', 'ST10-002', 'P-099', 'PRB01-001']);
+  assert.deepEqual(await results.locator('legend').allTextContents(),
+    ['OP18', 'OP17', 'EB01', 'ST10', 'P', 'PRB01']);
   const search = page.getByRole('searchbox', { name: 'Buscar líder por nome ou código' });
   await search.fill('edward');
   assert.deepEqual((await codes()).map((text) => text.match(/EB01-001/)[0]), ['EB01-001']);
+  assert.deepEqual(await results.locator('legend').allTextContents(), ['EB01']);
   await search.fill('op18-002');
   assert.equal(await results.locator('button').count(), 1);
   await search.press('Tab');

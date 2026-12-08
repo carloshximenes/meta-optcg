@@ -8,12 +8,15 @@ import { RankedLeaderboard } from './ranked-leaderboard.jsx';
 const number = new Intl.NumberFormat('pt-BR');
 const decimal = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const percent = (value) => value == null ? '—' : `${decimal.format(value)}%`;
+const isQuantityCode = (code) => /^\s*\d+\s*x\s*[a-z]+\d*-\d+/i.test(code);
 
 function SimulatorRanked({ snapshot, cards }) {
   const { simulator } = snapshot;
-  const ordered = [...simulator.leaders].sort((a, b) => b.total_games - a.total_games || a.leader.localeCompare(b.leader));
-  const [selected, setSelected] = useState(ordered[0].leader);
+  const ordered = simulator.leaders.filter((item) => !isQuantityCode(item.leader))
+    .sort((a, b) => b.total_games - a.total_games || a.leader.localeCompare(b.leader));
+  const [selected, setSelected] = useState(ordered[0]?.leader ?? '');
   const [showAll, setShowAll] = useState(false);
+  if (!ordered.length) return <EmptyState>Nenhum líder válido disponível no simulador.</EmptyState>;
   const leader = ordered.find((item) => item.leader === selected) ?? ordered[0];
   const names = new Map(ordered.map((item) => [item.leader, item.name]));
   for (const item of ordered) for (const matchup of item.matchups) {
@@ -37,7 +40,8 @@ function SimulatorRanked({ snapshot, cards }) {
       }),
     };
   });
-  const matchups = [...leader.matchups].sort((a, b) => b.games - a.games || a.opponent.localeCompare(b.opponent));
+  const matchups = leader.matchups.filter((item) => !isQuantityCode(item.opponent))
+    .sort((a, b) => b.games - a.games || a.opponent.localeCompare(b.opponent));
   const visible = showAll ? matchups : matchups.slice(0, 20);
 
   return (
