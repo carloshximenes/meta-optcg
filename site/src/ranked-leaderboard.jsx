@@ -10,6 +10,9 @@ const percent = (value) => `${decimal.format(value)}%`;
 const date = (value) => new Date(value).toLocaleString('pt-BR', {
   timeZone: 'America/Sao_Paulo', dateStyle: 'short', timeStyle: 'short',
 });
+export function RankedMetadata({ timestamp, children }) {
+  return <p className="mt-4 text-meta text-ink-3">Extraído em {date(timestamp)} (Brasília) · {children}</p>;
+}
 const flagImages = import.meta.glob('/node_modules/country-flag-icons/3x2/*.svg', {
   eager: true, query: '?url&no-inline', import: 'default',
 });
@@ -114,9 +117,9 @@ export function RankedLeaderboard({ leaderboard, scope, cards }) {
   };
   return (
     <>
-      <p className="mt-4 text-meta text-ink-3">
-        Extraído em {date(scope === 'global' ? group.snapshot_at : leaderboard.snapshot_at)} (Brasília) · {number.format(group.total_ranked_players)} jogadores classificados.
-      </p>
+      <RankedMetadata timestamp={scope === 'global' ? group.snapshot_at : leaderboard.snapshot_at}>
+        {number.format(group.total_ranked_players)} jogadores classificados.
+      </RankedMetadata>
       <Section title={scope === 'global' ? 'Top 100 global' : 'Top 20 Brasil'} aside="Jogadores do simulador">
         {players.length ? <>
           <Table label={scope === 'global' ? 'Ranking global de jogadores' : 'Ranking brasileiro de jogadores'}

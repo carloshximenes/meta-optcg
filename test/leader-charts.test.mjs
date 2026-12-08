@@ -174,7 +174,7 @@ test('Ranked exibe top 20 e consulta individual sem inventar rating ou amostras'
   assert.doesNotMatch(html, /<select/);
   assert.match(html, /Mobile/);
   assert.match(html, /7 partidas/);
-  assert.match(html, /Data de extração/);
+  assert.match(html, /Extraído em 03\/12\/2026, 14:33 \(Brasília\)/);
   assert.doesNotMatch(html, /Formato e data/);
   assert.doesNotMatch(html, />Rating</);
   assert.match(html, /Matriz de confrontos Ranked/);
@@ -405,7 +405,7 @@ test('OPlay identifica quando o formato do retrato difere da edição selecionad
 test('Ranked mostra o levantamento atual e preserva a matriz por linha', () => {
   assert.equal(typeof pages.Ranked, 'function');
   const html = renderRankedSections(currentRanked(), { 'OP17-039': { name: 'Rocks.D.Xebec', colors: ['Blue'] }, 'OP18-060': { name: 'Saint Gunko', colors: ['Purple'] } });
-  assert.match(html, /Data de extração: 03\/12\/2026/);
+  assert.match(html, /Extraído em 03\/12\/2026, 14:33 \(Brasília\)/);
   assert.doesNotMatch(html, /Formato e data/);
   assert.match(html, /Rocks\.D\.Xebec/);
   assert.match(html, /30\.118/);

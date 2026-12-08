@@ -1,9 +1,8 @@
 import { useState } from 'react';
-import { dateBR } from './data.js';
 import { EmptyState, Figure, Section, Tabs, ds } from './ui.jsx';
 import { LeaderIdentity, LeaderSelector, LeaderTable, Table, cellClass, rateText } from './leader-table.jsx';
 import { MatchupMatrix } from './matchup-matrix.jsx';
-import { RankedLeaderboard } from './ranked-leaderboard.jsx';
+import { RankedLeaderboard, RankedMetadata } from './ranked-leaderboard.jsx';
 
 const number = new Intl.NumberFormat('pt-BR');
 const decimal = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -107,7 +106,9 @@ export function RankedStatistics({ snapshots, cards, section }) {
 
   return (
     <div>
-      <p className="mt-3 text-meta text-ink-3">Data de extração: {dateBR(current.date)} · {number.format(current.simulator.total_matches)} partidas · {current.format}</p>
+      <RankedMetadata timestamp={current.simulator.extracted_at}>
+        {number.format(current.simulator.total_matches)} partidas · {current.format}
+      </RankedMetadata>
       <SimulatorRanked snapshot={current} cards={cards} section={section} />
     </div>
   );

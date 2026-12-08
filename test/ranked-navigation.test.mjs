@@ -10,6 +10,9 @@ before(async () => {
   const simulator = JSON.parse(readFileSync('data/ranked/matchups_lw.json', 'utf8'));
   source = simulator.source;
   simulator.leaders = simulator.leaders.slice(0, 2);
+  simulator.extracted_at = '2026-12-03T02:03:00Z';
+  simulator.total_matches = 141438;
+  simulator.format = 'LW - Standard';
   const snapshot = { format: simulator.format, date: simulator.extracted_at.slice(0, 10), source: simulator.source, simulator };
   const leaderboard = {
     game_mode: 'mode_0 (Ranked Standard)', snapshot_at: '2026-12-03T17:35:46Z',
@@ -57,27 +60,33 @@ test('Ranked separa os rankings e as três visões do simulador', async () => {
   assert.deepEqual(await tabs.allTextContents(), ['Top 100 Global', 'Top 20 Brasil', 'Top 20 Líderes', 'Confrontos', 'Por líder']);
   assert.equal(await page.getByText('mode_0 (Ranked Standard)').count(), 0);
   assert.match(await page.locator('body').textContent(), /Extraído em/);
-  const metadataStyle = async () => page.getByText(/^(Extraído em|Data de extração:)/).evaluate((element) => {
+  const metadata = page.getByText(/^(Extraído em|Data de extração:)/);
+  const metadataStyle = async () => metadata.evaluate((element) => {
     const style = getComputedStyle(element);
-    return { fontSize: style.fontSize, fontFamily: style.fontFamily, fontWeight: style.fontWeight, lineHeight: style.lineHeight };
+    return { fontSize: style.fontSize, fontFamily: style.fontFamily, fontWeight: style.fontWeight, lineHeight: style.lineHeight, marginTop: style.marginTop };
   });
   const globalStyle = await metadataStyle();
+  assert.match(await metadata.textContent(), /^Extraído em 03\/12\/2026, 17:13 \(Brasília\) · 100 jogadores classificados\./);
   assert.notEqual(globalStyle.fontSize, await page.locator('body').evaluate((element) => getComputedStyle(element).fontSize));
   await page.getByRole('tab', { name: 'Top 100 Global' }).focus();
   await page.keyboard.press('ArrowRight');
   assert.equal(await page.getByRole('tab', { name: 'Top 20 Brasil' }).getAttribute('aria-selected'), 'true');
+  assert.match(await metadata.textContent(), /^Extraído em 03\/12\/2026, 14:35 \(Brasília\) · 10 jogadores classificados\./);
   assert.deepEqual(await metadataStyle(), globalStyle);
   assert.equal(await page.getByText('mode_0 (Ranked Standard)').count(), 0);
   assert.match(await page.locator('body').textContent(), /Extraído em/);
   await page.getByRole('tab', { name: 'Top 20 Líderes', exact: true }).click();
+  assert.match(await metadata.textContent(), /^Extraído em 02\/12\/2026, 23:03 \(Brasília\) · 141\.438 partidas · LW - Standard/);
   assert.deepEqual(await metadataStyle(), globalStyle);
   assert.equal(await page.getByRole('region', { name: 'Tabela do ranking Ranked' }).count(), 1);
   assert.equal(await page.getByRole('region', { name: 'Matriz de confrontos Ranked' }).count(), 0);
   await page.getByRole('tab', { name: 'Confrontos', exact: true }).click();
+  assert.match(await metadata.textContent(), /^Extraído em 02\/12\/2026, 23:03 \(Brasília\)/);
   assert.deepEqual(await metadataStyle(), globalStyle);
   assert.equal(await page.getByRole('region', { name: 'Matriz de confrontos Ranked' }).count(), 1);
   assert.equal(await page.getByRole('region', { name: 'Tabela do ranking Ranked' }).count(), 0);
   await page.getByRole('tab', { name: 'Por líder' }).click();
+  assert.match(await metadata.textContent(), /^Extraído em 02\/12\/2026, 23:03 \(Brasília\)/);
   assert.deepEqual(await metadataStyle(), globalStyle);
   assert.equal(await page.getByText('Escolha um líder').count(), 1);
   assert.equal(await page.getByRole('region', { name: 'Matriz de confrontos Ranked' }).count(), 0);

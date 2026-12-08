@@ -12,8 +12,9 @@ em `ranked.json`; não há coleta automática. Para atualizar, substitua esse
 arquivo por uma nova extração no mesmo formato e execute os testes e o build.
 O arquivo publicado fica acessível aos visitantes do site.
 
-A data apresentada é a de extração, não uma afirmação sobre as datas exatas das
-partidas. O formato é o informado pela fonte. O site mostra os 20 líderes mais
+A data e a hora apresentadas são as de extração, no horário de Brasília, não
+uma afirmação sobre as datas exatas das partidas. O formato é o informado pela
+fonte. O site mostra os 20 líderes mais
 jogados no ranking e na matriz e oferece uma consulta individual a todos os
 líderes. Top 20 Líderes, confrontos e consulta por líder têm abas próprias. Cada lista
 individual permite expandir todos os confrontos, inclusive
