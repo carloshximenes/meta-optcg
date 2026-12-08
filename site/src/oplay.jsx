@@ -350,7 +350,7 @@ export function Oplay({ snapshot, cards, edition }) {
   if (!snapshot) return <EmptyState>Nenhum retrato OPlay disponível ainda.</EmptyState>;
 
   const leader = snapshot.slice.leaders.find((item) => item.l === selected) ?? snapshot.slice.leaders[0];
-  const updated = new Date(snapshot.generatedAt).toLocaleString('pt-BR', {
+  const formatDate = (date) => new Date(date).toLocaleString('pt-BR', {
     timeZone: 'America/Sao_Paulo', dateStyle: 'short', timeStyle: 'short',
   });
   return (
@@ -361,7 +361,8 @@ export function Oplay({ snapshot, cards, edition }) {
         Dados independentes dos torneios e do Ranked deste site.
       </p>
       <p className="mt-2 text-meta text-ink-3">
-        Atualizado na fonte em {updated} (Brasília).{' '}
+        Atualizado na fonte em {formatDate(snapshot.generatedAt)} (Brasília).{' '}
+        {snapshot.collectedAt ? `Extraído em ${formatDate(snapshot.collectedAt)} (Brasília).` : 'Data de extração indisponível.'}{' '}
         <a href={snapshot.url} className="font-semibold text-accent underline">Ver fonte</a>
       </p>
       {edition && edition !== snapshot.format && <p className="mt-2 text-data text-ink-2">{`A edição selecionada é ${edition}; o retrato é de ${snapshot.format}.`}</p>}

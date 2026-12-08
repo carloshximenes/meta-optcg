@@ -200,6 +200,17 @@ test('OPlay começa na tier list com abas acessíveis e sem dados JSON na interf
   assert.doesNotMatch(html, /Baixar dados completos|Dados completos do líder|data\/oplay\.json/);
 });
 
+test('OPlay distingue atualização na fonte da extração em Brasília', () => {
+  const snapshot = JSON.parse(readFileSync('test/fixtures/oplay.json', 'utf8'));
+  snapshot.generatedAt = '2026-12-06T15:00:00Z';
+  snapshot.collectedAt = '2026-12-08T02:05:00Z';
+  const html = render(pages.Oplay, { snapshot, cards: {} });
+  assert.match(html, /Atualizado na fonte em.*06\/12\/2026, 12:00.*\(Brasília\)/);
+  assert.match(html, /Extraído em.*07\/12\/2026, 23:05.*\(Brasília\)/);
+  delete snapshot.collectedAt;
+  assert.match(render(pages.Oplay, { snapshot, cards: {} }), /Data de extração indisponível/);
+});
+
 test('abas compartilhadas mantêm painéis identificados e só montam o painel ativo', () => {
   assert.equal(typeof ui.Tabs, 'function');
   const html = render(ui.Tabs, {

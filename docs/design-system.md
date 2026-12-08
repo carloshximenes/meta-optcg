@@ -43,6 +43,8 @@ Cabeçalho, conteúdo e rodapé usam `mx-auto max-w-[1452px]`, a mesma largura m
 | Controle | `ds.control` | Cartão com borda no tom de destaque ao passar o mouse | Seletor de líder, de edição e do Ranked |
 | Seção | `Block` / `ds.sectionHead` + `ds.sectionTitle` | Barra de destaque de 4×14 px, título de 12 px/600 em maiúsculas, espaçamento de 0.08em, seta, linha inferior e `pb-1.5`; 32 px entre seções; recolhível | Confrontos, Cartas nos decks, Mão inicial, Decks populares, Curva mais comum, Como ler os números |
 
+O seletor de líder compartilhado permite buscar por nome ou código e ordena as opções por série (OP, EB, ST e P) e código decrescente dentro de cada série.
+
 ### Seções
 
 Cada seção é um acordeão, aberto por padrão. O rótulo fica dentro de um `h3` e é um botão com `aria-expanded` e `aria-controls`: barra de destaque, título em maiúsculas e uma seta que gira quando aberta. Ao recolher, o conteúdo recebe `hidden`. O texto auxiliar vai à direita do rótulo, em `text-meta text-ink-3`; omita-o quando o título já for longo, para não apertar o celular.

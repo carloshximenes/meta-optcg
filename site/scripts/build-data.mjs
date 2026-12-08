@@ -32,6 +32,8 @@ export function validateOplay(snapshot, path = 'retrato OPlay') {
   };
   if (!snapshot.format || snapshot.source !== 'OPlayTCG' || snapshot.scope !== 'top20'
     || !snapshot.url || !Number.isFinite(Date.parse(snapshot.generatedAt))
+    || (snapshot.collectedAt !== undefined && (typeof snapshot.collectedAt !== 'string'
+      || !Number.isFinite(Date.parse(snapshot.collectedAt))))
     || !Number.isFinite(slice?.n) || slice.n <= 0 || !Array.isArray(slice.leaders) || !slice.leaders.length
     || !decks || !ap || !snapshot.cards || !Array.isArray(tier) || tier.length < 2
     || !Array.isArray(matrix) || matrix.length < 2 || !Array.isArray(matrix[0])

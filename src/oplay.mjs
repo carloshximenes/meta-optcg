@@ -107,10 +107,10 @@ export async function collectOplay(page) {
   const matrix = await matrixTable.locator('tr').evaluateAll((rows) =>
     rows.map((row) => [...row.children].map((cell) => cell.innerText.trim())));
   if (await selectedFilters(page) !== format) throw new Error('OPlay: filtros mudaram durante a coleta');
-  return { format, sliceResponse, decksResponse, tier, matrix };
+  return { format, sliceResponse, decksResponse, tier, matrix, collectedAt: new Date().toISOString() };
 }
 
-export function createOplaySnapshot({ format, sliceResponse, decksResponse, tier, matrix }) {
+export function createOplaySnapshot({ format, sliceResponse, decksResponse, tier, matrix, collectedAt }) {
   const leaders = sliceResponse?.slice?.leaders;
   if (!Array.isArray(leaders) || leaders.length < 12) {
     throw new Error('OPlay: lista de líderes inválida ou insuficiente para a matriz');
@@ -148,6 +148,7 @@ export function createOplaySnapshot({ format, sliceResponse, decksResponse, tier
     url: SOURCE_URL,
     scope: 'top20',
     generatedAt: sliceResponse.gen,
+    ...(collectedAt !== undefined && { collectedAt }),
     slice: sliceResponse.slice,
     decks,
     ap,
@@ -191,6 +192,7 @@ export function parseCollectedOplay(content) {
   if (snapshot.url !== SOURCE_URL) throw new Error('OPlay: URL da fonte inválida');
   return createOplaySnapshot({
     format: snapshot.format,
+    collectedAt: snapshot.collectedAt,
     sliceResponse: { gen: snapshot.generatedAt, slice: snapshot.slice },
     decksResponse: { decks: snapshot.decks, ap: snapshot.ap, cards: snapshot.cards },
     tier: snapshot.tier,

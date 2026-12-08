@@ -89,9 +89,11 @@ test('não substitui o retrato anterior quando faltam dados ou a matriz está in
 });
 
 test('o publicador confere os dados recebidos novamente antes de gravá-los', () => {
-  const snapshot = createOplaySnapshot(collection());
+  const snapshot = createOplaySnapshot({ ...collection(), collectedAt: '2026-12-08T02:05:00.000Z' });
   assert.equal(typeof collector.parseCollectedOplay, 'function');
+  assert.equal(snapshot.collectedAt, '2026-12-08T02:05:00.000Z');
   assert.deepEqual(collector.parseCollectedOplay(JSON.stringify(snapshot)), snapshot);
+  assert.throws(() => collector.parseCollectedOplay(JSON.stringify({ ...snapshot, collectedAt: 'inválido' })), /inválido/i);
   snapshot.matrix[1][2] = '50%\n1st\n50%\n2nd\n50%\n999';
   assert.throws(() => collector.parseCollectedOplay(JSON.stringify(snapshot)), /matriz.*jogos/i);
 });
@@ -171,7 +173,10 @@ test('coleta filtros, endpoints, tier e matriz no navegador', async (t) => {
   const input = collection();
   const page = await browserPage(t, input);
   assert.equal(typeof collector.collectOplay, 'function');
+  const started = Date.now();
   const collected = await collector.collectOplay(page);
+  assert.ok(Date.parse(collected.collectedAt) >= started && Date.parse(collected.collectedAt) <= Date.now());
+  assert.equal(createOplaySnapshot(collected).collectedAt, collected.collectedAt);
   assert.deepEqual(createOplaySnapshot(collected).matrix, input.matrix);
   assert.deepEqual(collected.tier, input.tier);
   assert.equal(collected.format, 'OP18');
