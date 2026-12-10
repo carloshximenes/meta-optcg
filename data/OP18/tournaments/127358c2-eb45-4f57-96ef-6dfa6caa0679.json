@@ -1,0 +1,191 @@
+{
+  "id": "127358c2-eb45-4f57-96ef-6dfa6caa0679",
+  "game_id": "optcg",
+  "tournament_name": "BANDAI CARD GAMES Fest 26-27 in Singapore Championship2026 -1on1 ",
+  "format": "OP18",
+  "set_group": "OP18",
+  "program_id": null,
+  "start_date": "2026-12-05",
+  "source": "https://d.bandai-tcg-plus.com/opja/tournament/single/01M9B27XQ929G82DPC95RHG9YM",
+  "player_count": null,
+  "rounds": null,
+  "pie_chart_urls": [],
+  "video_url": null,
+  "video_label": null,
+  "leader_breakdown": [],
+  "top_cut_breakdown": [
+    {
+      "count": 3,
+      "deck_type": "OP18-021"
+    },
+    {
+      "count": 2,
+      "deck_type": "OP17-039"
+    },
+    {
+      "count": 1,
+      "deck_type": "ST10-002"
+    },
+    {
+      "count": 1,
+      "deck_type": "EB05-010"
+    },
+    {
+      "count": 1,
+      "deck_type": "OP17-099"
+    }
+  ],
+  "event_type": "Large Official Event",
+  "created_at": "2026-12-09T16:15:15.218832+00:00",
+  "tournament_results": [
+    {
+      "id": "485b3bfe-9ba1-4a4e-839d-37294aa2acb0",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP17-039",
+      "placement": 1,
+      "social_url": null,
+      "deck_colors": [
+        "Blue"
+      ],
+      "player_name": "Ng Zheng Wei Gerrard (nuewbii)",
+      "result_order": 1,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP17-039:1,OP08-051:4,OP17-045:4,OP17-052:4,OP17-054:4,OP17-042:3,OP17-044:3,OP17-046:4,OP17-049:4,OP17-040:4,OP17-048:4,OP17-118:4,OP17-055:4,OP17-056:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "3bfbd681-97cf-4b05-91de-4c87a9603425",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "ST10-002",
+      "placement": 2,
+      "social_url": null,
+      "deck_colors": [
+        "Red",
+        "Purple"
+      ],
+      "player_name": "GL",
+      "result_order": 2,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=ST10-002:1,OP01-016:4,EB04-002:4,EB05-033:4,ST21-003:2,ST18-001:2,OP05-067:4,OP17-074:4,EB01-061:4,EB04-007:4,P-107:2,OP05-119:4,OP15-078:4,OP09-078:4,ST31-005:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "ab3c742f-f84a-431a-adf8-7421d7ed437a",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "EB05-010",
+      "placement": 3,
+      "social_url": null,
+      "deck_colors": [
+        "Green",
+        "Yellow"
+      ],
+      "player_name": "J999",
+      "result_order": 3,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=EB05-010:1,OP09-102:4,OP13-113:4,EB05-050:3,EB05-057:4,OP17-109:4,EB04-018:4,EB05-052:3,EB04-058:4,EB05-055:4,OP17-114:4,EB05-016:4,OP17-022:3,OP17-112:1,OP14-118:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "34b7aeed-c391-40eb-a78f-8dc8f05cada7",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP18-021",
+      "placement": 3,
+      "social_url": null,
+      "deck_colors": [
+        "Green",
+        "Purple"
+      ],
+      "player_name": "吴杨喜 Alfred Goh Yung Hee",
+      "result_order": 4,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP18-021:1,OP09-069:3,EB02-017:4,OP18-061:4,ST18-004:1,OP13-037:3,OP18-027:2,OP18-066:2,OP18-072:4,OP18-034:4,EB02-061:1,OP18-118:3,OP09-078:4,OP18-075:4,OP18-076:4,OP18-077:4,OP18-078:3&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "774b213b-d124-44f6-9275-6015a73a9d07",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP18-021",
+      "placement": 5,
+      "social_url": null,
+      "deck_colors": [
+        "Green",
+        "Purple"
+      ],
+      "player_name": "Julien",
+      "result_order": 5,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP18-021:1,EB02-017:4,OP18-061:4,OP18-031:2,PRB02-005:3,OP18-027:4,OP18-072:3,EB02-035:3,OP18-034:4,OP15-078:4,OP09-078:3,OP18-038:2,OP18-075:4,OP18-076:4,OP18-077:3,OP18-078:3&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "bfc10646-79e1-436c-b528-ddca771cbc96",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP18-021",
+      "placement": 5,
+      "social_url": null,
+      "deck_colors": [
+        "Green",
+        "Purple"
+      ],
+      "player_name": "安哲明Benjamin Isa Roberts",
+      "result_order": 6,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP18-021:1,EB02-017:4,OP18-061:4,OP18-031:2,PRB02-005:3,OP18-027:4,OP18-072:3,EB02-035:3,OP18-034:4,OP15-078:4,OP09-078:3,OP18-038:2,OP18-075:4,OP18-076:4,OP18-077:3,OP18-078:3&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "3b923bbe-d11c-40ca-becd-cb60698db866",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP17-099",
+      "placement": 5,
+      "social_url": null,
+      "deck_colors": [
+        "Yellow"
+      ],
+      "player_name": "ethan",
+      "result_order": 7,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP17-099:1,OP13-113:2,OP17-113:4,OP06-101:4,OP11-106:4,OP17-109:4,EB05-051:4,OP17-103:4,OP17-114:4,OP17-110:4,OP14-104:4,OP17-112:4,OP17-117:4,EB05-059:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "3564df34-60cb-410f-b91f-d63ea744b7bd",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP17-039",
+      "placement": 5,
+      "social_url": null,
+      "deck_colors": [
+        "Blue"
+      ],
+      "player_name": "Eugene",
+      "result_order": 8,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP17-039:1,OP08-051:2,OP17-045:4,OP17-052:4,OP17-054:4,OP17-041:3,OP17-042:2,OP17-044:2,OP17-046:4,OP17-049:4,OP17-040:4,OP17-048:4,OP17-118:4,OP17-055:4,OP17-056:4,EB02-030:1&type=optcg"
+      ],
+      "deck_type_secondary": null
+    }
+  ]
+}
