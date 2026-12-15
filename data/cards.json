@@ -3418,6 +3418,17 @@
   "_defaultImagePath": "EB06-007.webp"
  },
  {
+  "card_code": "EB06-008",
+  "name": "Lucky.Roux",
+  "category": "Character",
+  "color": [
+   "Red"
+  ],
+  "cost": 5,
+  "counter": 2000,
+  "_defaultImagePath": "EB06-008.webp"
+ },
+ {
   "card_code": "EB06-009",
   "name": "Roronoa Zoro",
   "category": "Character",
@@ -3427,6 +3438,17 @@
   "cost": 2,
   "counter": 1000,
   "_defaultImagePath": "EB06-009.webp"
+ },
+ {
+  "card_code": "EB06-013",
+  "name": "Alvida",
+  "category": "Character",
+  "color": [
+   "Green"
+  ],
+  "cost": 2,
+  "counter": 1000,
+  "_defaultImagePath": "EB06-013.webp"
  },
  {
   "card_code": "EB06-016",
@@ -28884,7 +28906,7 @@
   ],
   "cost": 1,
   "counter": 2000,
-  "_defaultImagePath": "P-162.webp"
+  "_defaultImagePath": "P-162-r1797043517863.webp"
  },
  {
   "card_code": "P-163",
@@ -33318,15 +33340,15 @@
  },
  {
   "card_code": "ST37-001",
-  "name": "Monkey D. Luffy",
+  "name": "Monkey.D.Luffy",
   "category": "Leader",
   "color": [
    "Red",
    "Blue"
   ],
   "cost": null,
-  "counter": null,
-  "_defaultImagePath": "ST37-001.webp"
+  "counter": 0,
+  "_defaultImagePath": "ST37-001-r1797043498267.webp"
  },
  {
   "card_code": "ST37-002",
@@ -33337,7 +33359,7 @@
   ],
   "cost": 2,
   "counter": 1000,
-  "_defaultImagePath": "ST37-002-r1796451457157.webp"
+  "_defaultImagePath": "ST37-002-r1797043499086.webp"
  },
  {
   "card_code": "ST37-003",
@@ -33348,7 +33370,7 @@
   ],
   "cost": 2,
   "counter": 2000,
-  "_defaultImagePath": "ST37-003-r1796451470406.webp"
+  "_defaultImagePath": "ST37-003-r1797043500056.webp"
  },
  {
   "card_code": "ST37-004",
@@ -33359,7 +33381,7 @@
   ],
   "cost": 4,
   "counter": 1000,
-  "_defaultImagePath": "ST37-004-1.webp"
+  "_defaultImagePath": "ST37-004-1-r1797043500963.webp"
  },
  {
   "card_code": "ST37-005",
@@ -33370,7 +33392,7 @@
   ],
   "cost": 1,
   "counter": 2000,
-  "_defaultImagePath": "ST37-005.webp"
+  "_defaultImagePath": "ST37-005-r1797043501930.webp"
  },
  {
   "card_code": "ST37-006",
@@ -33380,8 +33402,8 @@
    "Red"
   ],
   "cost": 8,
-  "counter": null,
-  "_defaultImagePath": "ST37-006.webp"
+  "counter": 0,
+  "_defaultImagePath": "ST37-006-r1797043502765.webp"
  },
  {
   "card_code": "ST37-007",
@@ -33391,8 +33413,8 @@
    "Red"
   ],
   "cost": 7,
-  "counter": null,
-  "_defaultImagePath": "ST37-007.webp"
+  "counter": 0,
+  "_defaultImagePath": "ST37-007-r1797043503728.webp"
  },
  {
   "card_code": "ST37-008",
@@ -33402,8 +33424,8 @@
    "Red"
   ],
   "cost": 2,
-  "counter": null,
-  "_defaultImagePath": "ST37-008-r1796451503354.webp"
+  "counter": 0,
+  "_defaultImagePath": "ST37-008-r1797043504653.webp"
  },
  {
   "card_code": "ST37-009",
@@ -33414,7 +33436,7 @@
   ],
   "cost": 1,
   "counter": 2000,
-  "_defaultImagePath": "ST37-009-r1796451516499.webp"
+  "_defaultImagePath": "ST37-009-r1797043505531.webp"
  },
  {
   "card_code": "ST37-010",
@@ -33425,7 +33447,7 @@
   ],
   "cost": 2,
   "counter": 1000,
-  "_defaultImagePath": "ST37-010-r1796451529951.webp"
+  "_defaultImagePath": "ST37-010-r1797043506395.webp"
  },
  {
   "card_code": "ST37-011",
@@ -33436,18 +33458,29 @@
   ],
   "cost": 6,
   "counter": 1000,
-  "_defaultImagePath": "ST37-011-r1796451543106.webp"
+  "_defaultImagePath": "ST37-011-r1797043507323.webp"
+ },
+ {
+  "card_code": "ST37-012",
+  "name": "Chaka & Pell",
+  "category": "Character",
+  "color": [
+   "Blue"
+  ],
+  "cost": 5,
+  "counter": 0,
+  "_defaultImagePath": "ST37-012-r1797043508312.webp"
  },
  {
   "card_code": "ST37-013",
-  "name": "Nefertari Vivi & Karoo",
+  "name": "Nefeltari Vivi & Karoo",
   "category": "Character",
   "color": [
    "Blue"
   ],
   "cost": 3,
   "counter": 1000,
-  "_defaultImagePath": "ST37-013.webp"
+  "_defaultImagePath": "ST37-013-r1797043509188.webp"
  },
  {
   "card_code": "ST37-014",
@@ -33458,18 +33491,40 @@
   ],
   "cost": 1,
   "counter": 1000,
-  "_defaultImagePath": "ST37-014-r1796451566129.webp"
+  "_defaultImagePath": "ST37-014-r1797043510051.webp"
  },
  {
   "card_code": "ST37-015",
-  "name": "Oh yeah?! You're the one who's a minnow!!",
+  "name": "You're the One Who's a Minnow!!!",
   "category": "Event",
   "color": [
    "Red"
   ],
   "cost": 1,
-  "counter": null,
-  "_defaultImagePath": "ST37-015.webp"
+  "counter": 0,
+  "_defaultImagePath": "ST37-015-r1797043510864.webp"
+ },
+ {
+  "card_code": "ST37-016",
+  "name": "You Still Don't Get It!!",
+  "category": "Event",
+  "color": [
+   "Red"
+  ],
+  "cost": 1,
+  "counter": 0,
+  "_defaultImagePath": "ST37-016-r1797043511754.webp"
+ },
+ {
+  "card_code": "ST37-017",
+  "name": "I'm Gonna Defeat You!!!",
+  "category": "Event",
+  "color": [
+   "Red"
+  ],
+  "cost": 6,
+  "counter": 0,
+  "_defaultImagePath": "ST37-017-r1797043512601.webp"
  },
  {
   "card_code": "ST38-001",
@@ -33480,8 +33535,8 @@
    "Black"
   ],
   "cost": null,
-  "counter": null,
-  "_defaultImagePath": "ST38-001.webp"
+  "counter": 0,
+  "_defaultImagePath": "ST38-001-r1797043477233.webp"
  },
  {
   "card_code": "ST38-002",
@@ -33492,7 +33547,7 @@
   ],
   "cost": 5,
   "counter": 2000,
-  "_defaultImagePath": "ST38-002-r1796451701950.webp"
+  "_defaultImagePath": "ST38-002-r1797043478285.webp"
  },
  {
   "card_code": "ST38-003",
@@ -33502,8 +33557,8 @@
    "Blue"
   ],
   "cost": 5,
-  "counter": null,
-  "_defaultImagePath": "ST38-003.webp"
+  "counter": 0,
+  "_defaultImagePath": "ST38-003-r1797043479266.webp"
  },
  {
   "card_code": "ST38-004",
@@ -33514,7 +33569,7 @@
   ],
   "cost": 4,
   "counter": 1000,
-  "_defaultImagePath": "ST38-004.webp"
+  "_defaultImagePath": "ST38-004-r1797043480314.webp"
  },
  {
   "card_code": "ST38-005",
@@ -33524,8 +33579,8 @@
    "Blue"
   ],
   "cost": 4,
-  "counter": null,
-  "_defaultImagePath": "ST38-005.webp"
+  "counter": 0,
+  "_defaultImagePath": "ST38-005-r1797043481332.webp"
  },
  {
   "card_code": "ST38-006",
@@ -33536,7 +33591,7 @@
   ],
   "cost": 4,
   "counter": 1000,
-  "_defaultImagePath": "ST38-006-r1796451700963.webp"
+  "_defaultImagePath": "ST38-006-r1797043482267.webp"
  },
  {
   "card_code": "ST38-007",
@@ -33547,7 +33602,7 @@
   ],
   "cost": 3,
   "counter": 1000,
-  "_defaultImagePath": "ST38-007-r1796451699971.webp"
+  "_defaultImagePath": "ST38-007-r1797043483231.webp"
  },
  {
   "card_code": "ST38-008",
@@ -33557,8 +33612,8 @@
    "Black"
   ],
   "cost": 7,
-  "counter": null,
-  "_defaultImagePath": "ST38-008.webp"
+  "counter": 0,
+  "_defaultImagePath": "ST38-008-r1797043484201.webp"
  },
  {
   "card_code": "ST38-009",
@@ -33568,8 +33623,19 @@
    "Black"
   ],
   "cost": 5,
-  "counter": null,
-  "_defaultImagePath": "ST38-009-r1796451698887.webp"
+  "counter": 0,
+  "_defaultImagePath": "ST38-009-r1797043485181.webp"
+ },
+ {
+  "card_code": "ST38-010",
+  "name": "Mr.2.Bon.Kurei(Bentham)",
+  "category": "Character",
+  "color": [
+   "Black"
+  ],
+  "cost": 4,
+  "counter": 2000,
+  "_defaultImagePath": "ST38-010-r1797043486178.webp"
  },
  {
   "card_code": "ST38-011",
@@ -33580,7 +33646,7 @@
   ],
   "cost": 3,
   "counter": 2000,
-  "_defaultImagePath": "ST38-011.webp"
+  "_defaultImagePath": "ST38-011-r1797043487217.webp"
  },
  {
   "card_code": "ST38-012",
@@ -33591,7 +33657,18 @@
   ],
   "cost": 5,
   "counter": 1000,
-  "_defaultImagePath": "ST38-012-r1796451697894.webp"
+  "_defaultImagePath": "ST38-012-r1797043488173.webp"
+ },
+ {
+  "card_code": "ST38-013",
+  "name": "Mr.5(Gem)",
+  "category": "Character",
+  "color": [
+   "Black"
+  ],
+  "cost": 6,
+  "counter": 1000,
+  "_defaultImagePath": "ST38-013-r1797043489113.webp"
  },
  {
   "card_code": "ST38-014",
@@ -33601,19 +33678,41 @@
    "Black"
   ],
   "cost": 4,
-  "counter": 4000,
-  "_defaultImagePath": "ST38-014-r1796451696773.webp"
+  "counter": 1000,
+  "_defaultImagePath": "ST38-014-r1797043490130.webp"
  },
  {
   "card_code": "ST38-015",
-  "name": "Don’t Be so Full of Yourself Fishbait",
+  "name": "Don't Be So Full of Yourself. Fish Bait.",
   "category": "Event",
   "color": [
    "Blue"
   ],
   "cost": 1,
-  "counter": null,
-  "_defaultImagePath": "ST38-015.webp"
+  "counter": 0,
+  "_defaultImagePath": "ST38-015-r1797043491081.webp"
+ },
+ {
+  "card_code": "ST38-016",
+  "name": "Do You Realize Who I Am?!",
+  "category": "Event",
+  "color": [
+   "Black"
+  ],
+  "cost": 1,
+  "counter": 0,
+  "_defaultImagePath": "ST38-016-r1797043492051.webp"
+ },
+ {
+  "card_code": "ST38-017",
+  "name": "I've Won. Soon the Poison Will Start to Take Effect.",
+  "category": "Event",
+  "color": [
+   "Black"
+  ],
+  "cost": 5,
+  "counter": 0,
+  "_defaultImagePath": "ST38-017-r1797043493048.webp"
  },
  {
   "card_code": "WT100-001",
