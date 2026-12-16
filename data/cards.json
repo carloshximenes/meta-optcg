@@ -3495,6 +3495,17 @@
   "_defaultImagePath": "EB06-024.webp"
  },
  {
+  "card_code": "EB06-025",
+  "name": "Hatchan",
+  "category": "Character",
+  "color": [
+   "Blue"
+  ],
+  "cost": 1,
+  "counter": 2000,
+  "_defaultImagePath": "EB06-025.webp"
+ },
+ {
   "card_code": "EB06-033",
   "name": "Kaya & Merry",
   "category": "Character",

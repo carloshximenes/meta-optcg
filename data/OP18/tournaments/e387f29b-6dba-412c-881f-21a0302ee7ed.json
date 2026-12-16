@@ -1,0 +1,194 @@
+{
+  "id": "e387f29b-6dba-412c-881f-21a0302ee7ed",
+  "game_id": "optcg",
+  "tournament_name": "Bandai Card Games Fest 26-27 Kuala Lumpur Championship 2026 -1on1 ",
+  "format": "OP18",
+  "set_group": "OP18",
+  "program_id": null,
+  "start_date": "2026-12-12",
+  "source": "https://d.bandai-tcg-plus.com/opja/tournament/single/01M9X318FXA46H7A6G4PZR0J6S",
+  "player_count": null,
+  "rounds": null,
+  "pie_chart_urls": [],
+  "video_url": null,
+  "video_label": null,
+  "leader_breakdown": [],
+  "top_cut_breakdown": [
+    {
+      "count": 3,
+      "deck_type": "OP15-058"
+    },
+    {
+      "count": 1,
+      "deck_type": "OP18-079"
+    },
+    {
+      "count": 1,
+      "deck_type": "OP13-001"
+    },
+    {
+      "count": 1,
+      "deck_type": "OP17-039"
+    },
+    {
+      "count": 1,
+      "deck_type": "OP18-021"
+    },
+    {
+      "count": 1,
+      "deck_type": "ST10-002"
+    }
+  ],
+  "event_type": "Large Official Event",
+  "created_at": "2026-12-16T19:22:17.350522+00:00",
+  "tournament_results": [
+    {
+      "id": "91951565-66e6-48bd-84d0-b90696731fc9",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP15-058",
+      "placement": 1,
+      "social_url": null,
+      "deck_colors": [
+        "Purple"
+      ],
+      "player_name": "YJ",
+      "result_order": 1,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP15-058:1,OP12-071:4,OP15-061:4,OP15-066:3,OP15-067:4,ST10-010:2,OP09-072:1,OP12-063:2,OP10-067:1,OP15-060:1,OP15-118:4,OP13-076:1,OP15-074:4,OP15-075:4,OP15-076:4,OP15-077:4,OP15-078:4,OP05-077:3&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "a1beb693-f2a9-4849-97c4-fdbce9156f40",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP18-079",
+      "placement": 1,
+      "social_url": null,
+      "deck_colors": [
+        "Black",
+        "Yellow"
+      ],
+      "player_name": "Tee Tha Pong ",
+      "result_order": 2,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP18-079:1,OP18-105:4,OP17-109:4,EB05-051:4,OP17-114:4,OP18-100:4,OP18-103:4,OP18-098:1,OP18-099:4,OP18-104:1,OP18-106:1,OP18-111:1,OP18-112:1,OP16-119:4,OP18-113:4,OP17-112:3,OP18-116:4,OP18-117:2&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "3181ee66-aefa-4cdd-86fa-bfa7d0ca6207",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP13-001",
+      "placement": 3,
+      "social_url": null,
+      "deck_colors": [
+        "Red",
+        "Green"
+      ],
+      "player_name": "Professor Bee",
+      "result_order": 3,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP13-001:1,OP01-016:4,EB02-017:4,EB04-002:2,OP18-026:4,OP14-031:3,OP18-031:4,OP13-027:4,OP15-032:2,OP18-034:3,ST31-004:2,EB04-007:4,OP18-118:3,OP17-022:2,OP04-016:1,OP05-038:4,ST31-005:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "b2f6dfc0-c6c6-4191-b549-55b77489d884",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP17-039",
+      "placement": 3,
+      "social_url": null,
+      "deck_colors": [
+        "Blue"
+      ],
+      "player_name": "Wasinha",
+      "result_order": 4,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP17-039:1,OP08-051:3,OP17-045:4,OP17-052:4,OP17-054:4,OP16-056:1,OP17-042:3,OP17-044:3,OP17-046:4,OP17-049:4,OP17-040:4,OP17-048:4,OP17-118:4,OP17-055:4,OP17-056:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "460ee907-347b-4063-82aa-258f40c578c8",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP18-021",
+      "placement": 5,
+      "social_url": null,
+      "deck_colors": [
+        "Green",
+        "Purple"
+      ],
+      "player_name": "GGPlx",
+      "result_order": 5,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP18-021:1,OP09-069:2,EB02-017:4,OP18-061:4,OP18-031:2,PRB02-005:3,OP18-027:4,OP18-072:4,OP18-034:4,EB02-061:1,OP18-118:3,OP09-078:4,OP18-075:4,OP18-076:4,OP18-077:4,OP18-078:3&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "c219f500-1c59-4778-a57b-6633859260c3",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "ST10-002",
+      "placement": 5,
+      "social_url": null,
+      "deck_colors": [
+        "Red",
+        "Purple"
+      ],
+      "player_name": "Sun",
+      "result_order": 6,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=ST10-002:1,OP01-016:4,OP13-016:4,EB05-033:4,ST21-003:2,ST18-001:3,OP05-067:2,OP17-074:4,EB01-061:4,EB04-007:4,P-107:3,OP05-119:4,OP15-078:4,OP09-078:4,ST31-005:4&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "dff260f6-6e6b-416a-b5bd-d44ced9017bb",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP15-058",
+      "placement": 5,
+      "social_url": null,
+      "deck_colors": [
+        "Purple"
+      ],
+      "player_name": "Burin The Invincible",
+      "result_order": 7,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP15-058:1,OP12-071:4,OP15-061:4,OP15-066:4,OP15-067:4,ST10-010:2,OP09-072:1,OP12-063:1,OP10-067:1,OP15-060:1,OP15-118:4,OP13-076:1,OP15-074:4,OP15-075:4,OP15-076:4,OP15-077:4,OP15-078:4,OP05-077:3&type=optcg"
+      ],
+      "deck_type_secondary": null
+    },
+    {
+      "id": "3b5df03d-4227-4bbd-a3c6-f89f29a45420",
+      "ties": null,
+      "wins": null,
+      "losses": null,
+      "deck_type": "OP15-058",
+      "placement": 5,
+      "social_url": null,
+      "deck_colors": [
+        "Purple"
+      ],
+      "player_name": "Leka",
+      "result_order": 8,
+      "deck_list_url": [
+        "https://deckbuilder.egmanevents.com/?deck=OP15-058:1,OP12-071:4,OP15-061:4,OP15-066:4,OP15-067:4,ST10-010:4,OP09-072:1,OP10-067:2,OP15-118:4,OP13-076:1,OP15-074:3,OP15-075:4,OP15-076:4,OP15-077:4,OP15-078:4,OP05-077:3&type=optcg"
+      ],
+      "deck_type_secondary": null
+    }
+  ]
+}
