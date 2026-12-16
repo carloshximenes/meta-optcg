@@ -12,8 +12,11 @@
   "pie_chart_urls": [
     "tournament-images/optcg/optcg_6400437e-a20b-402e-b583-552ba5cfbdfa_1797273035552.png"
   ],
-  "video_url": null,
-  "video_label": null,
+  "video_url": [
+    "https://www.youtube.com/live/FxJz_wtsvTo?si=DmsZY_1qkgSuDRNF",
+    "https://www.youtube.com/live/9TXVPAKsfxY?si=GMCqYcY-yQ4LVQzs"
+  ],
+  "video_label": "Tournament Livestream",
   "leader_breakdown": [],
   "top_cut_breakdown": [
     {
@@ -502,7 +505,7 @@
         "Red",
         "Purple"
       ],
-      "player_name": "Nico@@@1",
+      "player_name": "Nico",
       "result_order": 11,
       "deck_list_url": [
         "https://deckbuilder.egmanevents.com/?deck=OP15-078:4,OP09-078:4,ST31-005:4,OP01-016:4,EB04-002:2,EB05-033:4,OP13-015:2,OP05-067:2,OP17-074:4,ST18-001:2,EB01-061:4,EB03-010:4,EB04-007:4,P-107:2,OP05-119:4,ST10-002:1&type=optcg"
