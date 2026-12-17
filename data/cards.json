@@ -3517,6 +3517,17 @@
   "_defaultImagePath": "EB06-033.webp"
  },
  {
+  "card_code": "EB06-034",
+  "name": "Crocus",
+  "category": "Character",
+  "color": [
+   "Purple"
+  ],
+  "cost": 2,
+  "counter": 1000,
+  "_defaultImagePath": "EB06-034.webp"
+ },
+ {
   "card_code": "EB06-037",
   "name": "Smoker",
   "category": "Character",
