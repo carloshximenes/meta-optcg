@@ -3572,6 +3572,17 @@
   "_defaultImagePath": "EB06-042.webp"
  },
  {
+  "card_code": "EB06-044",
+  "name": "Koby",
+  "category": "Character",
+  "color": [
+   "Black"
+  ],
+  "cost": 3,
+  "counter": 1000,
+  "_defaultImagePath": "EB06-044.webp"
+ },
+ {
   "card_code": "EB06-045",
   "name": "Nami",
   "category": "Character",
