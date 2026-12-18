@@ -3396,6 +3396,17 @@
   "_defaultImagePath": "EB06-001.webp"
  },
  {
+  "card_code": "EB06-002",
+  "name": "Sanji",
+  "category": "Character",
+  "color": [
+   "Red"
+  ],
+  "cost": 4,
+  "counter": 2000,
+  "_defaultImagePath": "EB06-002.webp"
+ },
+ {
   "card_code": "EB06-003",
   "name": "Shanks",
   "category": "Character",
@@ -3528,6 +3539,17 @@
   "_defaultImagePath": "EB06-034.webp"
  },
  {
+  "card_code": "EB06-036",
+  "name": "Scopper Gaban",
+  "category": "Character",
+  "color": [
+   "Purple"
+  ],
+  "cost": 7,
+  "counter": null,
+  "_defaultImagePath": "EB06-036.webp"
+ },
+ {
   "card_code": "EB06-037",
   "name": "Smoker",
   "category": "Character",
@@ -3561,6 +3583,17 @@
   "_defaultImagePath": "EB06-045.webp"
  },
  {
+  "card_code": "EB06-047",
+  "name": "Monkey.D.Luffy",
+  "category": "Character",
+  "color": [
+   "Black"
+  ],
+  "cost": 1,
+  "counter": 2000,
+  "_defaultImagePath": "EB06-047.webp"
+ },
+ {
   "card_code": "EB06-052",
   "name": "Ushiano",
   "category": "Character",
@@ -3570,6 +3603,17 @@
   "cost": 4,
   "counter": 1000,
   "_defaultImagePath": "EB06-052.webp"
+ },
+ {
+  "card_code": "EB06-053",
+  "name": "Gan.Fall & Pierre",
+  "category": "Character",
+  "color": [
+   "Yellow"
+  ],
+  "cost": 4,
+  "counter": null,
+  "_defaultImagePath": "EB06-053.webp"
  },
  {
   "card_code": "EB06-055",
